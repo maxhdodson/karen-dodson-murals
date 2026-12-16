@@ -51,9 +51,16 @@
     window.gtag("config", site.googleAnalyticsId);
   }
 
-  // Hero: the featured mural, full bleed.
+  // Museum label: title in italic, category in small capitals.
+  const label = (m) => `<i>${esc(m.title)}</i><span>${esc(m.category)}</span>`;
+
+  // Opening: the featured mural, hung large with its label.
   const hero = murals.find((m) => m.featured) || murals[0];
-  if (hero) { $("hero-photo").src = hero.image; $("hero-photo").alt = hero.title; }
+  if (hero) {
+    $("hero-photo").src = hero.image;
+    $("hero-photo").alt = hero.title;
+    $("hero-label").innerHTML = label(hero);
+  }
 
   // Category filter: plain words, only categories that have murals.
   const cats = (site.categories || []).filter((c) => murals.some((m) => m.category === c));
@@ -71,16 +78,19 @@
     renderBoard();
   });
 
-  // The board: first photo leads, the rest are pinned up around it.
-  const board = $("board");
+  // The hang: a five-piece rhythm of sizes and places, like a salon wall.
+  const board = $("hang");
+  const shapes = ["wide", "", "square", "wide", "wide"];
   const renderBoard = () => {
     const shown = murals.filter((m) => active === "All" || m.category === active);
     board.innerHTML = shown.map((m, n) => {
       const i = murals.indexOf(m);
-      return `<button class="pin taped${n === 0 ? " lead" : ""}" type="button" data-i="${i}">
+      const no = String(i + 1).padStart(2, "0");
+      return `<button class="piece p${n % 5} ${shapes[n % 5]}" type="button" data-i="${i}" aria-label="${esc(m.title)}, ${esc(m.category)}: view large">
         <img src="${esc(m.image)}" alt="${esc(m.title)}" loading="lazy">
-        <span class="cap">${esc(m.title)}</span><span class="cat">${esc(m.category)}</span></button>`;
+        <span class="label"><span class="no">${no}</span>${label(m)}</span></button>`;
     }).join("");
+    $("count").textContent = `${shown.length} ${shown.length === 1 ? "work" : "works"}`;
   };
   renderFilters();
   renderBoard();
@@ -88,12 +98,12 @@
   // Viewer
   const viewer = $("viewer");
   board.addEventListener("click", (e) => {
-    const pin = e.target.closest(".pin");
-    if (!pin) return;
-    const m = murals[Number(pin.dataset.i)];
+    const piece = e.target.closest(".piece");
+    if (!piece) return;
+    const m = murals[Number(piece.dataset.i)];
     $("viewer-img").src = m.image;
     $("viewer-img").alt = m.title;
-    $("viewer-cap").textContent = [m.title, m.caption].filter(Boolean).join(": ");
+    $("viewer-cap").innerHTML = `<i>${esc(m.title)}</i>${m.caption ? ` · ${esc(m.caption)}` : ""}<span>${esc(m.category)}</span>`;
     viewer.showModal();
   });
   $("viewer-close").addEventListener("click", () => viewer.close());

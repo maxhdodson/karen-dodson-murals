@@ -45,7 +45,7 @@ content:
     fields:
       - { name: name, label: Name, type: string }
       - { name: where, label: "Where I paint (town, state)", type: string }
-      - { name: note, label: Handwritten line under my name, type: string }
+      - { name: note, label: Short line under my name (what I paint), type: string }
       - { name: intro, label: Short welcome, type: text }
       - { name: bio, label: "About me (leave a blank line between paragraphs)", type: text }
       - { name: photoOfKaren, label: Photo of me, type: image }
