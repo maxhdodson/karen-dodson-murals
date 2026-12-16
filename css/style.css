@@ -187,4 +187,29 @@ h2 { font-size: clamp(1.9rem, 6vw, 2.9rem); line-height: 1.1; }
   border: 0; cursor: pointer;
 }
 
+/* Big pictures (Max, 15 Dec 2026): the work is the page.
+   Phones: every image runs edge to edge. Desktop: one work at a time, as large as the screen allows.
+   Images keep their own shape (no cropping), so a tall mural stays tall. */
+.opening-work img, .piece img, .about-photo img { aspect-ratio: auto !important; height: auto; object-fit: contain; }
+@media (max-width: 899px) {
+  .opening { padding-top: 0; }
+  .opening-work, .piece img, .about-photo {
+    width: calc(100% + 2 * var(--gut)); max-width: none; margin-left: calc(-1 * var(--gut)); margin-right: calc(-1 * var(--gut));
+  }
+  .opening-work .label { padding: 0 var(--gut); }
+  .about-photo figcaption, .about-photo .label { padding: 0 var(--gut); }
+}
+@media (min-width: 900px) {
+  .opening { grid-template-columns: 1fr; gap: 2.5rem; padding-top: 0; padding-left: 0; padding-right: 0; }
+  .opening-work { order: 0; }
+  .opening-work img { width: 100%; max-height: 92vh; object-fit: cover; }
+  .opening-work .label { padding: 0 var(--gut); }
+  .opening-text { order: 1; max-width: 46rem; padding: 0 var(--gut); }
+  .hang { grid-template-columns: 1fr; gap: 7rem; }
+  .piece.p0, .piece.p1, .piece.p2, .piece.p3, .piece.p4 { grid-column: auto; margin-top: 0; }
+  .piece img { width: auto; max-width: 100%; max-height: 88vh; margin: 0 auto; }
+  .piece .label { max-width: 46rem; margin-left: auto; margin-right: auto; }
+  .about-photo { max-width: 560px; }
+}
+
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
