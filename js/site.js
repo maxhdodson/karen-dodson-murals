@@ -34,6 +34,7 @@
   const tel = String(site.phone || "").replace(/[^\d+]/g, "");
   if (tel) { $("call").href = `tel:${tel}`; $("call").textContent = `Call ${site.phone}`; } else $("call").remove();
   if (site.facebook) $("fb").href = site.facebook; else $("fb").remove();
+  if (site.thumbtack) $("tt").href = site.thumbtack; else $("tt").remove();
   if (site.formspreeId) {
     $("form").action = `https://formspree.io/f/${encodeURIComponent(site.formspreeId)}`;
     $("form").hidden = false;

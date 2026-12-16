@@ -61,6 +61,7 @@ content:
       - { name: email, label: Email, type: string }
       - { name: phone, label: Phone, type: string }
       - { name: facebook, label: Facebook page link, type: string }
+      - { name: thumbtack, label: Thumbtack page link, type: string }
       - name: categories
         label: Categories (the order of the filter words)
         type: string
