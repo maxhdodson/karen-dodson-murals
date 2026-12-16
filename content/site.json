@@ -1,12 +1,20 @@
 {
   "name": "Karen Dodson",
-  "tagline": "Hand-painted murals for nurseries, playrooms, homes and businesses",
-  "intro": "PLACEHOLDER: a short welcome in Karen's own words, about two sentences. For example, what she loves painting and where she works.",
-  "bio": "PLACEHOLDER: Karen's bio. A few short paragraphs about her, how she got started, the kinds of walls she paints and what working with her is like.",
+  "where": "PLACEHOLDER town, state",
+  "note": "murals & paintings, by hand, one wall at a time",
+  "intro": "PLACEHOLDER: one or two sentences in Karen's own words. For example: \"I paint the walls kids grow up looking at.\"",
+  "bio": "PLACEHOLDER: Karen's bio, in her voice. How she started painting, the walls she loves most, what it's like to have her in your house for a week.\n\nPLACEHOLDER second paragraph.",
+  "photoOfKaren": "images/placeholders/karen.svg",
+  "steps": [
+    { "title": "We talk", "text": "PLACEHOLDER: you send a photo of the wall and what you're dreaming of. I come take a look." },
+    { "title": "I sketch it", "text": "PLACEHOLDER: a drawing and colors to approve before any paint goes up." },
+    { "title": "I paint", "text": "PLACEHOLDER: usually a few days on site, depending on the wall." }
+  ],
+  "quote": "PLACEHOLDER: a real line from a happy client, with their first name and town.",
+  "quoteBy": "PLACEHOLDER first name, town",
   "email": "PLACEHOLDER@example.com",
   "phone": "PLACEHOLDER 555-555-5555",
   "facebook": "https://www.facebook.com/",
-  "serviceArea": "PLACEHOLDER: where she works (city, region)",
   "categories": ["Nurseries", "Kids' rooms", "Superheroes", "Businesses", "Paintings"],
   "googleAnalyticsId": "",
   "formspreeId": ""

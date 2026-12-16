@@ -1,13 +1,13 @@
 {
   "murals": [
-    { "title": "PLACEHOLDER: Woodland nursery", "category": "Nurseries", "image": "images/placeholders/mural-1.svg", "caption": "PLACEHOLDER caption: where it is, what the family asked for.", "featured": true },
-    { "title": "PLACEHOLDER: Sky and hot-air balloons", "category": "Nurseries", "image": "images/placeholders/mural-2.svg", "caption": "PLACEHOLDER caption.", "featured": false },
-    { "title": "PLACEHOLDER: City skyline hero wall", "category": "Superheroes", "image": "images/placeholders/mural-3.svg", "caption": "PLACEHOLDER caption.", "featured": false },
-    { "title": "PLACEHOLDER: Under the sea", "category": "Kids' rooms", "image": "images/placeholders/mural-4.svg", "caption": "PLACEHOLDER caption.", "featured": false },
-    { "title": "PLACEHOLDER: Café wall", "category": "Businesses", "image": "images/placeholders/mural-5.svg", "caption": "PLACEHOLDER caption.", "featured": false },
-    { "title": "PLACEHOLDER: Garden study", "category": "Paintings", "image": "images/placeholders/mural-6.svg", "caption": "PLACEHOLDER caption.", "featured": false },
-    { "title": "PLACEHOLDER: Jungle playroom", "category": "Kids' rooms", "image": "images/placeholders/mural-7.svg", "caption": "PLACEHOLDER caption.", "featured": false },
-    { "title": "PLACEHOLDER: Comic-panel bedroom", "category": "Superheroes", "image": "images/placeholders/mural-8.svg", "caption": "PLACEHOLDER caption.", "featured": false },
-    { "title": "PLACEHOLDER: Still life on canvas", "category": "Paintings", "image": "images/placeholders/mural-9.svg", "caption": "PLACEHOLDER caption.", "featured": false }
+    { "title": "Woodland nursery", "category": "Nurseries", "image": "images/placeholders/mural-1.svg", "caption": "PLACEHOLDER caption: where it is, what the family asked for.", "featured": true },
+    { "title": "Sky and hot-air balloons", "category": "Nurseries", "image": "images/placeholders/mural-2.svg", "caption": "PLACEHOLDER caption.", "featured": false },
+    { "title": "City skyline hero wall", "category": "Superheroes", "image": "images/placeholders/mural-3.svg", "caption": "PLACEHOLDER caption.", "featured": false },
+    { "title": "Under the sea", "category": "Kids' rooms", "image": "images/placeholders/mural-4.svg", "caption": "PLACEHOLDER caption.", "featured": false },
+    { "title": "Café wall", "category": "Businesses", "image": "images/placeholders/mural-5.svg", "caption": "PLACEHOLDER caption.", "featured": false },
+    { "title": "Garden study", "category": "Paintings", "image": "images/placeholders/mural-6.svg", "caption": "PLACEHOLDER caption.", "featured": false },
+    { "title": "Jungle playroom", "category": "Kids' rooms", "image": "images/placeholders/mural-7.svg", "caption": "PLACEHOLDER caption.", "featured": false },
+    { "title": "Comic-panel bedroom", "category": "Superheroes", "image": "images/placeholders/mural-8.svg", "caption": "PLACEHOLDER caption.", "featured": false },
+    { "title": "Still life on canvas", "category": "Paintings", "image": "images/placeholders/mural-9.svg", "caption": "PLACEHOLDER caption.", "featured": false }
   ]
 }

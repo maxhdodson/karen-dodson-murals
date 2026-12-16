@@ -10,30 +10,33 @@
   ]);
   const murals = (data.murals || []).filter((m) => m && m.image);
 
-  // Text
+  // Words
   document.title = `${site.name} Murals`;
   $("name").textContent = site.name;
-  $("tagline").textContent = site.tagline || "";
+  $("note").textContent = site.note || "";
+  $("where").textContent = site.where || "";
   $("intro").textContent = site.intro || "";
   $("bio").innerHTML = String(site.bio || "").split(/\n\s*\n/).map((p) => `<p>${esc(p)}</p>`).join("");
-  $("area").textContent = site.serviceArea || "";
+  $("karen-photo").src = site.photoOfKaren || "";
+  $("steps").innerHTML = (site.steps || []).map((s) => `<li><b>${esc(s.title)}</b><span>${esc(s.text)}</span></li>`).join("");
+  $("quote").textContent = site.quote || "";
+  $("quote-by").textContent = site.quoteBy ? `${site.quoteBy}` : "";
+  if (!site.quote) document.querySelector(".quote").hidden = true;
   $("year").textContent = new Date().getFullYear();
 
   // Contact
-  const subject = encodeURIComponent("Mural inquiry");
-  const body = encodeURIComponent("Hi Karen,\n\nI'd love to talk about a mural.\n\nRoom / wall:\nRough size:\nIdeas:\nCity:\n\nThanks!");
+  const subject = encodeURIComponent("Mural question");
+  const body = encodeURIComponent("Hi Karen,\n\nI have a wall I'd love to talk about.\n\nWhere:\nRough size:\nWhat I'm picturing:\n\n(I'll attach a photo of the wall.)");
   const mailto = `mailto:${site.email}?subject=${subject}&body=${body}`;
-  $("email-btn").href = mailto;
+  $("email-big").href = mailto;
+  $("email-big").textContent = site.email;
   $("hero-email").href = mailto;
-  $("email-text").innerHTML = `<a href="${esc(mailto)}">${esc(site.email)}</a>`;
   const tel = String(site.phone || "").replace(/[^\d+]/g, "");
-  if (tel) { $("call-btn").href = `tel:${tel}`; $("phone-text").innerHTML = `<a href="tel:${esc(tel)}">${esc(site.phone)}</a>`; }
-  else { $("call-btn").remove(); }
-  if (site.facebook) $("fb-btn").href = site.facebook; else $("fb-btn").remove();
+  if (tel) { $("call").href = `tel:${tel}`; $("call").textContent = `Call ${site.phone}`; } else $("call").remove();
+  if (site.facebook) $("fb").href = site.facebook; else $("fb").remove();
   if (site.formspreeId) {
-    const f = $("form");
-    f.action = `https://formspree.io/f/${encodeURIComponent(site.formspreeId)}`;
-    f.hidden = false;
+    $("form").action = `https://formspree.io/f/${encodeURIComponent(site.formspreeId)}`;
+    $("form").hidden = false;
   }
 
   // Google Analytics: only loads once an ID is filled in.
@@ -48,46 +51,46 @@
     window.gtag("config", site.googleAnalyticsId);
   }
 
-  // Hero: the featured mural, or the first one.
+  // Hero: the featured mural, full bleed.
   const hero = murals.find((m) => m.featured) || murals[0];
-  if (hero) $("hero-figure").innerHTML = `<img class="painted" src="${esc(hero.image)}" alt="${esc(hero.title)}" fetchpriority="high">`;
+  if (hero) { $("hero-photo").src = hero.image; $("hero-photo").alt = hero.title; }
 
-  // Category filters: only categories that have murals.
+  // Category filter: plain words, only categories that have murals.
   const cats = (site.categories || []).filter((c) => murals.some((m) => m.category === c));
   let active = "All";
   const filters = $("filters");
   const renderFilters = () => {
     filters.innerHTML = ["All", ...cats].map((c) =>
-      `<button class="chip" type="button" aria-pressed="${c === active}" data-c="${esc(c)}">${esc(c)}</button>`).join("");
+      `<button type="button" aria-pressed="${c === active}" data-c="${esc(c)}">${esc(c)}</button>`).join("");
   };
   filters.addEventListener("click", (e) => {
     const b = e.target.closest("button[data-c]");
     if (!b) return;
     active = b.dataset.c;
     renderFilters();
-    renderGrid();
+    renderBoard();
   });
 
-  // Grid
-  const grid = $("grid");
-  const renderGrid = () => {
+  // The board: first photo leads, the rest are pinned up around it.
+  const board = $("board");
+  const renderBoard = () => {
     const shown = murals.filter((m) => active === "All" || m.category === active);
-    grid.innerHTML = shown.map((m) => {
+    board.innerHTML = shown.map((m, n) => {
       const i = murals.indexOf(m);
-      return `<button class="card" type="button" data-i="${i}">
-        <img class="painted" src="${esc(m.image)}" alt="${esc(m.title)}" loading="lazy">
-        <span class="t">${esc(m.title)}</span><span class="c">${esc(m.category)}</span></button>`;
+      return `<button class="pin taped${n === 0 ? " lead" : ""}" type="button" data-i="${i}">
+        <img src="${esc(m.image)}" alt="${esc(m.title)}" loading="lazy">
+        <span class="cap">${esc(m.title)}</span><span class="cat">${esc(m.category)}</span></button>`;
     }).join("");
   };
   renderFilters();
-  renderGrid();
+  renderBoard();
 
   // Viewer
   const viewer = $("viewer");
-  grid.addEventListener("click", (e) => {
-    const card = e.target.closest(".card");
-    if (!card) return;
-    const m = murals[Number(card.dataset.i)];
+  board.addEventListener("click", (e) => {
+    const pin = e.target.closest(".pin");
+    if (!pin) return;
+    const m = murals[Number(pin.dataset.i)];
     $("viewer-img").src = m.image;
     $("viewer-img").alt = m.title;
     $("viewer-cap").textContent = [m.title, m.caption].filter(Boolean).join(": ");

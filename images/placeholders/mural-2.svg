@@ -1,5 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
-<defs><filter id="r"><feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="3" seed="2"/><feDisplacementMap in="SourceGraphic" scale="90"/></filter></defs>
-<rect width="100%" height="100%" fill="#98c1d9"/><ellipse cx="115" cy="93" rx="193" ry="284" fill="#3d5a80" opacity="0.68" filter="url(#r)"/><ellipse cx="631" cy="257" rx="460" ry="208" fill="#3d5a80" opacity="0.37" filter="url(#r)"/><ellipse cx="324" cy="441" rx="476" ry="301" fill="#3d5a80" opacity="0.74" filter="url(#r)"/><ellipse cx="1042" cy="380" rx="428" ry="327" fill="#3d5a80" opacity="0.47" filter="url(#r)"/><ellipse cx="73" cy="891" rx="164" ry="286" fill="#ee6c4d" opacity="0.77" filter="url(#r)"/><ellipse cx="778" cy="433" rx="419" ry="184" fill="#3d5a80" opacity="0.43" filter="url(#r)"/><ellipse cx="472" cy="24" rx="240" ry="266" fill="#3d5a80" opacity="0.41" filter="url(#r)"/>
-<text x="50%" y="50%" text-anchor="middle" font-family="Georgia, serif" font-size="56" fill="#ffffff" opacity=".9">Placeholder 2</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1500" width="1200" height="1500">
+<rect width="100%" height="100%" fill="#e7e1d8"/>
+<rect x="24" y="24" width="1152" height="1452" fill="none" stroke="#b9ae9f" stroke-width="4" stroke-dasharray="18 14"/>
+<text x="50%" y="48%" text-anchor="middle" font-family="Georgia, serif" font-size="54" fill="#7a6e60">Photo to come</text>
+<text x="50%" y="56%" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="40" fill="#958877">Hot-air balloon nursery</text>
 </svg>
