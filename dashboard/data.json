@@ -1,0 +1,134 @@
+{
+ "_note": "Karen's dashboard. PUBLIC for now: names and public links only. No prices, renewal dates, emails or account details here.",
+ "checked": "16 Dec 2026",
+ "links": [
+  {"name": "Google Ads", "url": "https://ads.google.com/"},
+  {"name": "Facebook & Instagram insights", "url": "https://business.facebook.com/latest/insights/"},
+  {"name": "Google Business Profile", "url": "https://business.google.com/"},
+  {"name": "Thumbtack", "url": "https://www.thumbtack.com/login"},
+  {"name": "Squarespace billing", "url": "https://account.squarespace.com/"}
+ ],
+ "subscriptions": [
+  {
+   "id": "google-workspace",
+   "name": "Google Workspace",
+   "what": "Her email (karen@karendodson.com)",
+   "warnings": [
+    "Cancelling stops her email. Gmail, Calendar and Meet stop working, and Google deletes the data. It can't be brought back. Export first (Google's Data Export tool).",
+    "First check who bills it. In Squarespace, open Billing → Subscriptions. If Google Workspace is listed there, it's billed through Squarespace: use the Squarespace steps below, not Google's."
+   ],
+   "routes": [
+    {
+     "title": "If Google bills it directly",
+     "steps": [
+      "Sign in to admin.google.com with her admin account.",
+      "Menu → Billing → Subscriptions.",
+      "Click the subscription → More → Cancel Subscription. (\"More\" may not show.)",
+      "Pick a reason → Continue → Continue to cancel.",
+      "Tick the box, type the email address, then click Cancel My Subscription."
+     ],
+     "source": {"title": "Cancel Google Workspace", "url": "https://knowledge.workspace.google.com/admin/billing/cancel-google-workspace", "updated": "10 Dec 2026"}
+    },
+    {
+     "title": "If Squarespace bills it",
+     "steps": [
+      "Squarespace → Billing → Subscriptions → Google Workspace.",
+      "Click her Google Workspace domain → Cancel Subscription → Cancel Google Workspace subscription → confirm.",
+      "Or, to stop at the end of the period: Domains → karendodson.com → Email → Manage Plan → Billing: View → switch off Renew automatically."
+     ],
+     "note": "Squarespace's page says cancelling there hands the account over to Google: her email content stays, and she then has 7 days to set up billing with Google, or it stops. Monthly plans aren't refunded.",
+     "source": {"title": "Cancel your Google Workspace subscription (Squarespace)", "url": "https://support.squarespace.com/hc/en-us/articles/206542007-Cancel-your-Google-Workspace-subscription", "updated": "30 Oct 2026"}
+    }
+   ]
+  },
+  {
+   "id": "google-ads",
+   "name": "Google Ads",
+   "what": "Her ads on Google",
+   "warnings": [
+    "To stop for a while, Google suggests pausing the campaigns instead of cancelling. Cancelling stops all ads within 24 hours.",
+    "Costs already run up are still charged. Unused prepaid money is refunded to the card on its own, usually in 4–12 weeks."
+   ],
+   "routes": [
+    {
+     "title": "Cancel the account",
+     "steps": [
+      "Sign in at ads.google.com (an admin of the account).",
+      "Admin → Account settings.",
+      "Open Account status → Cancel my account."
+     ],
+     "source": {"title": "Canceling your Google Ads account", "url": "https://support.google.com/google-ads/answer/2424604", "updated": "no date shown"}
+    }
+   ]
+  },
+  {
+   "id": "chatgpt",
+   "name": "ChatGPT",
+   "what": "Her paid ChatGPT plan",
+   "warnings": [
+    "Cancel the same way it was bought (website, iPhone or Android). Deleting the app doesn't cancel it.",
+    "Cancel at least a day before the next billing date. It keeps working until the end of the paid period. Past charges aren't refunded automatically."
+   ],
+   "routes": [
+    {"title": "Bought on chatgpt.com", "steps": ["Sign in at chatgpt.com.", "Settings → Billing.", "Under Cancel plan, click Cancel."]},
+    {"title": "Bought on an iPhone or iPad", "steps": ["Open the Settings app → her name → Subscriptions.", "ChatGPT → Cancel Subscription → confirm."]},
+    {"title": "Bought on an Android phone", "steps": ["Open the Play Store app → Subscriptions.", "ChatGPT → Cancel subscription → follow the prompts."],
+     "source": {"title": "Canceling your ChatGPT subscription", "url": "https://help.openai.com/en/articles/7232927-canceling-your-chatgpt-subscription", "updated": "\"2 days ago\" on 16 Dec 2026"}}
+   ]
+  },
+  {
+   "id": "squarespace",
+   "name": "Squarespace",
+   "what": "Her old website (being replaced)",
+   "warnings": [
+    "Before anything: check whether Google Workspace (her email) is billed through Squarespace. Billing → Subscriptions: if Google Workspace is listed, cancelling the website does NOT cancel it, but sort it out first (see the Google Workspace page).",
+    "Don't cancel until the new site is live on karendodson.com.",
+    "Cancelling the website does not cancel the domain. The domain keeps renewing until it's moved or switched off (see the domain page)."
+   ],
+   "routes": [
+    {
+     "title": "Cancel the website plan",
+     "steps": [
+      "Sign in at account.squarespace.com and open the site's Billing panel.",
+      "Under Subscriptions, click the website plan → Cancel subscription.",
+      "On a yearly plan still in its refund window, pick Retain Access or Get Refund Immediately.",
+      "Read the cancellation details → Continue → pick a reason → Next.",
+      "If it lists other subscriptions, read them → Continue.",
+      "Click Cancel subscription to confirm."
+     ],
+     "note": "The old site then shows \"Website expired\" and goes private. Don't delete the site itself; that removes its content for good.",
+     "source": {"title": "Cancel your website subscription", "url": "https://support.squarespace.com/hc/en-us/articles/205810508-Cancel-your-website-subscription", "updated": "15 Oct 2026"}
+    }
+   ]
+  },
+  {
+   "id": "domain",
+   "name": "Domain: karendodson.com",
+   "what": "Her web address and her email address",
+   "warnings": [
+    "Don't let this lapse. Her website AND her email (karen@karendodson.com) stop working without it.",
+    "To stop paying Squarespace for it, move it to Cloudflare instead (the plan in the site's hosting steps). Don't switch it off."
+   ],
+   "routes": [
+    {
+     "title": "While it's at Squarespace: switch off auto-renew (only if she's giving the address up)",
+     "steps": [
+      "Sign in at account.squarespace.com/domains.",
+      "Click karendodson.com.",
+      "Switch off Auto-renew. The domain ends on its next charge date."
+     ],
+     "source": {"title": "Cancel your Squarespace domain", "url": "https://support.squarespace.com/hc/en-us/articles/218813967-Cancel-your-Squarespace-domain", "updated": "30 Nov 2026"}
+    },
+    {
+     "title": "After the move to Cloudflare: switch off auto-renew (only if she's giving the address up)",
+     "steps": [
+      "Sign in to Cloudflare → Manage domains.",
+      "Find karendodson.com and switch off Auto-renew, at least 30 days before it expires.",
+      "Cloudflare renewals are final: no refunds."
+     ],
+     "source": {"title": "Renew domains (Cloudflare Registrar)", "url": "https://developers.cloudflare.com/registrar/account-options/renew-domains/", "updated": "24 Apr 2026"}
+    }
+   ]
+  }
+ ]
+}

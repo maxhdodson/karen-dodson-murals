@@ -1,0 +1,36 @@
+/* Karen's dashboard: same quiet look as the site, built for one-thumb use on a phone. */
+.dash-main { max-width: 44rem; margin: 0 auto; padding: clamp(1.5rem, 5vw, 3rem) var(--gut) 4rem; }
+.dash h1 { font-size: clamp(2.2rem, 8vw, 3.4rem); line-height: 1.05; margin: .4rem 0 1.5rem; }
+.dash h2 { font-family: var(--text); font-size: .78rem; font-weight: 500; text-transform: uppercase; letter-spacing: .14em; color: var(--grey); margin: 2.5rem 0 .9rem; }
+.dash section:first-of-type h2 { margin-top: 1rem; }
+
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(12.5rem, 1fr)); gap: .6rem; }
+.tile {
+  display: flex; justify-content: space-between; align-items: center; gap: .8rem;
+  min-height: 56px; padding: .8rem 1rem; text-decoration: none;
+  background: #fff; border: 1px solid var(--line); border-radius: 6px; font-weight: 500;
+}
+.tile span { color: var(--grey); }
+.tile:hover { border-color: var(--slate); }
+
+.subs { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.subs li { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .9rem 0; border-bottom: 1px solid var(--line); }
+.subs b { display: block; font-weight: 600; }
+.subs span { display: block; font-size: .88rem; color: var(--grey); }
+.btn-cancel {
+  flex: none; display: inline-flex; align-items: center; min-height: 44px; padding: 0 .95rem;
+  border: 1px solid var(--ink); border-radius: 999px; font-size: .85rem; text-decoration: none; white-space: nowrap;
+}
+.btn-cancel:hover { background: var(--ink); color: var(--wall); }
+
+.what { color: var(--grey); margin: -.8rem 0 1.5rem; }
+.warn { background: var(--wall-2); border-left: 3px solid var(--slate); padding: 1rem 1.1rem; border-radius: 0 6px 6px 0; }
+.warn b { display: block; font-size: .78rem; text-transform: uppercase; letter-spacing: .14em; }
+.warn ul { margin: .5rem 0 0; padding-left: 1.1rem; }
+.warn li + li { margin-top: .4rem; }
+.route h2 { font-family: var(--display); font-size: 1.35rem; font-weight: 400; text-transform: none; letter-spacing: 0; color: var(--ink); margin: 2rem 0 .6rem; }
+.route ol { margin: 0; padding-left: 1.3rem; }
+.route li + li { margin-top: .45rem; }
+.note { font-size: .92rem; color: var(--grey); }
+.src { font-size: .82rem; color: var(--grey); margin-top: .8rem; overflow-wrap: anywhere; }
+.dash-foot { font-size: .82rem; color: var(--grey); margin-top: 3rem; border-top: 1px solid var(--line); padding-top: 1rem; }
