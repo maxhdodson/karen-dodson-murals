@@ -14,17 +14,32 @@
 ---
 
 ## What Max or Karen must do (summary)
-1. **Check her Instagram is a professional account** (Business or Creator). Switch if not. *(Karen, on her phone, 2 min.)*
-2. **Check it's linked to her Facebook Page** (not just to her personal Facebook). Link it if not. *(Karen, 2 min.)*
+1. **Switch her Instagram to a free professional account** (Business or Creator). *(Karen, on her phone, step 0A.)*
+2. **Link it to the KarenDodsonMurals Facebook Page** (not just to her personal Facebook). *(Karen, on her phone, step 0B.)*
 3. **Make the private Meta app** and **approve the permissions** for her Page and her Instagram account. *(Karen logged in, Max clicking, 15 min.)*
 4. **Paste the token into GitHub** as `FB_PAGE_TOKEN`. *(Max, 2 min.)*
 5. **Run it once** to check. *(Max, 2 min.)*
 
 Claude doesn't do any of these: they're her accounts and her settings.
 
-## 0. Her Instagram account (Karen, in the Instagram app)
-1. **Professional account?** Open her profile. If it shows things like **Professional dashboard** or a category under her name, it already is. If not: profile → menu (☰) → **Account type and tools** → **Switch to professional account** → pick **Business** (or Creator; both work, Meta's docs say). It's free and can be switched back. [Unverified: menu names, the Instagram help pages didn't load for checking]
-2. **Linked to her Facebook Page?** Meta's docs require the Instagram account to be connected *to the Page*, not just to her personal Facebook. Since her posts already appear on the Page, it's probably linked [Unverified]. To check: on Facebook, switch into the *Karen Dodson Murals* Page → **Settings** → **Linked accounts** (may be under "Professional dashboard") → **Instagram** should show her account as connected. If not, click **Connect** and log in to Instagram there. [Unverified: menu names]
+## 0. Her Instagram, on her phone (Karen, about 5 minutes)
+Her Instagram (@karendodsonmurals) looks like a personal account, so it needs two free changes first. Her posts, followers and name stay the same. [Unverified: button names, Instagram's help pages didn't load for checking; Instagram moves them now and then]
+
+**A. Switch to a professional account**
+1. Open Instagram → tap her picture (bottom right) → **☰** (top right).
+2. Tap **Account type and tools** → **Switch to professional account**.
+3. Tap **Continue** through the screens. Pick a category such as **Artist**.
+4. Choose **Business** (Creator also works, Meta's docs say). Tap **Done**.
+5. If it offers to connect a Facebook Page, do it: pick **KarenDodsonMurals**, and skip **B**.
+
+**B. Link it to her Facebook Page**
+1. On her profile tap **Edit profile**.
+2. Under **Public business information**, tap **Page** → **Connect existing Page**.
+3. Log in to Facebook if asked, pick **KarenDodsonMurals**, tap **Done**.
+
+**Check:** her profile shows **Professional dashboard**, and **Edit profile → Page** shows **KarenDodsonMurals**.
+
+**Good to know:** a professional account can't be set to private (hers is already public). She can switch back any time: ☰ → **Account type and tools** → **Switch to personal account**. Switching back stops the photo sync (it then reads the Facebook Page instead).
 
 ## 1. Make a Meta app (stays private, no review)
 1. Karen logs in to Facebook on her computer (she must be an admin of the *Karen Dodson Murals* Page).
@@ -43,7 +58,7 @@ Claude doesn't do any of these: they're her accounts and her settings.
 4. Make it long-lived: open **Access Token Debugger** (developers.facebook.com/tools/debug/accesstoken), paste the token, click **Debug**, then **Extend Access Token** at the bottom. Copy the new token.
 5. Back in Graph API Explorer: paste the extended token in the token box, type `me/accounts` in the query box, click **Submit**. In the answer, find her Page and copy its `access_token` (the long string next to her Page's name).
 6. Check it: paste that Page token into the Access Token Debugger. It should say **Type: Page**, **Expires: Never**, and list `instagram_basic` under Scopes.
-7. Optional check in Graph API Explorer, with the Page token in the box: query `me?fields=instagram_business_account`. It should answer with an `id`. No `instagram_business_account` in the answer means step 0.2 isn't done.
+7. Optional check in Graph API Explorer, with the Page token in the box: query `me?fields=instagram_business_account`. It should answer with an `id`. No `instagram_business_account` in the answer means step 0B isn't done.
 
 Don't paste the token into chats, emails or files. It goes only into GitHub, next step.
 
@@ -54,7 +69,7 @@ Don't paste the token into chats, emails or files. It goes only into GitHub, nex
 ## 4. Test it
 1. Repo → **Actions → Update site → Run workflow**. (To bring in her recent posts too, not just new ones, tick **Also add her recent posts** before **Run workflow**. This only matters on the very first run.)
 2. Open the run → "Add new Instagram photo posts". It should say `Read 25 recent Instagram posts.` (or similar) and then how many were added or noted.
-   If it says `Instagram couldn't be read (…). Reading the Facebook Page instead.`, the brackets say why: usually step 0.2 or the `instagram_basic` permission in step 2. It still works through Facebook in the meantime.
+   If it says `Instagram couldn't be read (…). Reading the Facebook Page instead.`, the brackets say why: usually step 0B or the `instagram_basic` permission in step 2. It still works through Facebook in the meantime.
 3. Have Karen post on Instagram as usual, and run it again (or wait for the next morning). The photos appear in the editor under **New photos**. She picks the category, switches on **Show on site** and saves; a minute or two later they're on the site.
 
 ## 5. Tell Karen
