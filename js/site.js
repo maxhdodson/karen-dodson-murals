@@ -8,10 +8,33 @@
   const src = (p) => (/^(https?:)?\/\//.test(p) ? p : root + p);
   const slug = (s) => String(s).toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
-  const [site, data] = await Promise.all([
+  const [site, data, sizes] = await Promise.all([
     fetch(root + "content/site.json").then((r) => r.json()),
     fetch(root + "content/murals.json").then((r) => r.json()),
+    fetch(root + "content/images.json").then((r) => r.json()).catch(() => ({})),
   ]);
+
+  // Lighter copies (tools/make_web_images.py): phones get the 1200 px one, laptops the 2000 px
+  // (Max, 16 Dec 2026). The full-size original opens when a photo is tapped (viewer).
+  // Pictures are one column: full width, and on laptops at most 88% of the screen height,
+  // so `sizes` says how wide each one really shows.
+  const pic = (p, vh = 88) => {
+    const e = sizes[p];
+    if (!e || !e.web || !e.web.length) return `src="${esc(src(p))}"`;
+    const set = e.web.map(([f, w]) => `${src(f)} ${w}w`);
+    if (e.web.length < 2) set.push(`${src(p)} ${e.w}w`);   // original under ~2200 px stands in for the 2000 copy
+    const fit = vh ? `(min-width: 900px) min(100vw, ${((vh * e.w) / e.h).toFixed(1)}vh), ` : "";
+    return `src="${esc(src(e.web[e.web.length - 1][0]))}" srcset="${esc(set.join(", "))}" ` +
+      `sizes="${fit}100vw" width="${e.w}" height="${e.h}"`;
+  };
+  const setPic = (img, p, vh) => {
+    const t = document.createElement("template");
+    t.innerHTML = `<img ${pic(p, vh)}>`;
+    for (const a of ["srcset", "sizes", "width", "height", "src"]) {
+      const v = t.content.firstChild.getAttribute(a);
+      if (v) img.setAttribute(a, v); else img.removeAttribute(a);
+    }
+  };
   const murals = (data.murals || []).filter((m) => m && m.image && m.category && !m.hidden);   // hidden: never shown
   const cats = (site.categories || []).filter((c) => murals.some((m) => m.category === c));
   const pageCat = cats.find((c) => slug(c) === document.body.dataset.category);
@@ -58,14 +81,14 @@
     // Home: the featured photo at the top, then one cover per category.
     const hero = murals.find((m) => m.featured) || murals[0];
     if (hero) {
-      $("hero-photo").src = src(hero.image);
+      setPic($("hero-photo"), hero.image, 0);   // always full width
       $("hero-photo").alt = hero.title || hero.category;
     }
     hang.innerHTML = cats.map((c) => {
       const inCat = murals.filter((m) => m.category === c);
       const cover = inCat.find((m) => m.cover) || inCat[0];
       return `<a class="cover" href="${root}${slug(c)}/">
-        <img src="${esc(src(cover.image))}" alt="${esc(c)}" loading="lazy">
+        <img ${pic(cover.image)} alt="${esc(c)}" loading="lazy">
         <span class="cover-name">${esc(c)}</span></a>`;
     }).join("");
     return;
@@ -78,7 +101,7 @@
     const i = murals.indexOf(m);
     const alt = m.title || `${pageCat} mural`;
     return `<button class="piece" type="button" data-i="${i}" aria-label="${esc(alt)}: view full screen">
-      <img src="${esc(src(m.image))}" alt="${esc(alt)}" loading="lazy">${m.title ? `<span class="label">${label(m)}</span>` : ""}</button>`;
+      <img ${pic(m.image)} alt="${esc(alt)}" loading="lazy">${m.title ? `<span class="label">${label(m)}</span>` : ""}</button>`;
   }).join("");
 
   // Viewer
@@ -87,7 +110,9 @@
     const piece = e.target.closest(".piece");
     if (!piece) return;
     const m = murals[Number(piece.dataset.i)];
-    $("viewer-img").src = src(m.image);
+    const v = $("viewer-img");
+    v.removeAttribute("srcset"); v.removeAttribute("sizes");
+    v.src = src(m.image);                    // the full-size original
     $("viewer-img").alt = m.title || pageCat;
     $("viewer-cap").innerHTML = m.title ? `<i>${esc(m.title)}</i>${m.caption ? ` · ${esc(m.caption)}` : ""}` : "";
     viewer.showModal();
