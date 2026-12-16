@@ -20,13 +20,13 @@ content:
           - name: title
             label: Title
             type: string
-            required: true
+            required: false
           - name: category
             label: Category
             type: select
             required: true
             options:
-              values: ["Nurseries", "Kids' rooms", "Superheroes", "Businesses", "Paintings"]
+              values: ["Nurseries", "Superheroes", "Jungle & safari", "Sports", "Paris", "Under the sea", "Disney favorites", "Stripes", "Schools", "Storybook characters", "Modern murals", "Castles", "Words & names", "Skies & stars", "Teen rooms", "Dr. Seuss", "Abstract paintings"]
           - name: image
             label: Photo
             type: image
@@ -36,6 +36,9 @@ content:
             type: text
           - name: featured
             label: Big photo at the top of the page
+            type: boolean
+          - name: cover
+            label: Cover photo for its category
             type: boolean
 
   - name: site

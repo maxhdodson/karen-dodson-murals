@@ -1,34 +1,39 @@
 // Karen Dodson Murals. Fills the page from content/site.json and content/murals.json,
-// the two files Karen edits through Pages CMS.
+// the two files Karen edits through Pages CMS (and that the Facebook sync adds to).
+// Home page: one big cover photo per category. Category pages (/<slug>/): every photo in that category.
 (async function () {
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const root = document.body.dataset.root || "";          // "" on the home page, "../" on a category page
+  const src = (p) => (/^(https?:)?\/\//.test(p) ? p : root + p);
+  const slug = (s) => String(s).toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
   const [site, data] = await Promise.all([
-    fetch("content/site.json").then((r) => r.json()),
-    fetch("content/murals.json").then((r) => r.json()),
+    fetch(root + "content/site.json").then((r) => r.json()),
+    fetch(root + "content/murals.json").then((r) => r.json()),
   ]);
-  const murals = (data.murals || []).filter((m) => m && m.image);
+  const murals = (data.murals || []).filter((m) => m && m.image && m.category);
+  const cats = (site.categories || []).filter((c) => murals.some((m) => m.category === c));
+  const pageCat = cats.find((c) => slug(c) === document.body.dataset.category);
 
   // Words
-  document.title = `${site.name} Murals`;
-  $("name").textContent = site.name;
-  $("note").textContent = site.note || "";
-  $("where").textContent = site.where || "";
-  $("bio").innerHTML = String(site.bio || "").split(/\n\s*\n/).map((p) => `<p>${esc(p)}</p>`).join("");
-  $("karen-photo").src = site.photoOfKaren || "";
+  document.title = pageCat ? `${pageCat} · ${site.name}` : `${site.name} Murals`;
+  if ($("name")) $("name").textContent = site.name;
+  if ($("note")) $("note").textContent = site.note || "";
+  if ($("where")) $("where").textContent = site.where || "";
+  if ($("bio")) $("bio").innerHTML = String(site.bio || "").split(/\n\s*\n/).map((p) => `<p>${esc(p)}</p>`).join("");
+  if ($("karen-photo")) $("karen-photo").src = src(site.photoOfKaren || "");
   $("year").textContent = new Date().getFullYear();
 
   // Contact
-  const subject = encodeURIComponent("Mural");
-  const mailto = `mailto:${site.email}?subject=${subject}`;
+  const mailto = `mailto:${site.email}?subject=${encodeURIComponent("Mural")}`;
   $("email-big").href = mailto;
   $("email-big").textContent = site.email;
   const tel = String(site.phone || "").replace(/[^\d+]/g, "");
   if (tel) { $("call").href = `tel:${tel}`; $("call").textContent = site.phone; } else $("call").remove();
-  if (site.facebook) $("fb").href = site.facebook; else $("fb").remove();
-  if (site.instagram) $("ig").href = site.instagram; else $("ig").remove();
-  if (site.thumbtack) $("tt").href = site.thumbtack; else $("tt").remove();
+  for (const [id, key] of [["fb", "facebook"], ["ig", "instagram"], ["tt", "thumbtack"]]) {
+    if (site[key]) $(id).href = site[key]; else $(id).remove();
+  }
   if (site.formspreeId) {
     $("form").action = `https://formspree.io/f/${encodeURIComponent(site.formspreeId)}`;
     $("form").hidden = false;
@@ -46,58 +51,46 @@
     window.gtag("config", site.googleAnalyticsId);
   }
 
-  // Museum label: title in italic, category in small capitals.
-  const label = (m) => `<i>${esc(m.title)}</i><span>${esc(m.category)}</span>`;
+  const label = (m) => (m.title ? `<i>${esc(m.title)}</i>` : "") + `<span>${esc(m.category)}</span>`;
+  const hang = $("hang");
 
-  // Opening: the featured mural, hung large with its label.
-  const hero = murals.find((m) => m.featured) || murals[0];
-  if (hero) {
-    $("hero-photo").src = hero.image;
-    $("hero-photo").alt = hero.title;
-    $("hero-label").innerHTML = label(hero);
+  if (!pageCat) {
+    // Home: the featured photo at the top, then one cover per category.
+    const hero = murals.find((m) => m.featured) || murals[0];
+    if (hero) {
+      $("hero-photo").src = src(hero.image);
+      $("hero-photo").alt = hero.title || hero.category;
+      $("hero-label").innerHTML = label(hero);
+    }
+    hang.innerHTML = cats.map((c) => {
+      const inCat = murals.filter((m) => m.category === c);
+      const cover = inCat.find((m) => m.cover) || inCat[0];
+      return `<a class="cover" href="${root}${slug(c)}/">
+        <img src="${esc(src(cover.image))}" alt="${esc(c)}" loading="lazy">
+        <span class="cover-name">${esc(c)}</span></a>`;
+    }).join("");
+    return;
   }
 
-  // Category filter: plain words, only categories that have murals.
-  const cats = (site.categories || []).filter((c) => murals.some((m) => m.category === c));
-  let active = "All";
-  const filters = $("filters");
-  const renderFilters = () => {
-    filters.innerHTML = ["All", ...cats].map((c) =>
-      `<button type="button" aria-pressed="${c === active}" data-c="${esc(c)}">${esc(c)}</button>`).join("");
-  };
-  filters.addEventListener("click", (e) => {
-    const b = e.target.closest("button[data-c]");
-    if (!b) return;
-    active = b.dataset.c;
-    renderFilters();
-    renderBoard();
-  });
-
-  // The hang: a five-piece rhythm of sizes and places, like a salon wall.
-  const board = $("hang");
-  const shapes = ["wide", "", "square", "wide", "wide"];
-  const renderBoard = () => {
-    const shown = murals.filter((m) => active === "All" || m.category === active);
-    board.innerHTML = shown.map((m, n) => {
-      const i = murals.indexOf(m);
-      const no = String(i + 1).padStart(2, "0");
-      return `<button class="piece p${n % 5} ${shapes[n % 5]}" type="button" data-i="${i}" aria-label="${esc(m.title)}, ${esc(m.category)}: view large">
-        <img src="${esc(m.image)}" alt="${esc(m.title)}" loading="lazy">
-        <span class="label"><span class="no">${no}</span>${label(m)}</span></button>`;
-    }).join("");
-  };
-  renderFilters();
-  renderBoard();
+  // Category page: every photo in this category, big, one after another.
+  $("cat-h").textContent = pageCat;
+  const shown = murals.filter((m) => m.category === pageCat);
+  hang.innerHTML = shown.map((m) => {
+    const i = murals.indexOf(m);
+    const alt = m.title || `${pageCat} mural`;
+    return `<button class="piece" type="button" data-i="${i}" aria-label="${esc(alt)}: view full screen">
+      <img src="${esc(src(m.image))}" alt="${esc(alt)}" loading="lazy">${m.title ? `<span class="label">${label(m)}</span>` : ""}</button>`;
+  }).join("");
 
   // Viewer
   const viewer = $("viewer");
-  board.addEventListener("click", (e) => {
+  hang.addEventListener("click", (e) => {
     const piece = e.target.closest(".piece");
     if (!piece) return;
     const m = murals[Number(piece.dataset.i)];
-    $("viewer-img").src = m.image;
-    $("viewer-img").alt = m.title;
-    $("viewer-cap").innerHTML = `<i>${esc(m.title)}</i>${m.caption ? ` · ${esc(m.caption)}` : ""}<span>${esc(m.category)}</span>`;
+    $("viewer-img").src = src(m.image);
+    $("viewer-img").alt = m.title || pageCat;
+    $("viewer-cap").innerHTML = m.title ? `<i>${esc(m.title)}</i>${m.caption ? ` · ${esc(m.caption)}` : ""}` : "";
     viewer.showModal();
   });
   $("viewer-close").addEventListener("click", () => viewer.close());

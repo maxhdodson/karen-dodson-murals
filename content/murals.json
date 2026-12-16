@@ -1,13 +1,84 @@
 {
-  "murals": [
-    { "title": "Woodland nursery", "category": "Nurseries", "image": "images/placeholders/mural-1.svg", "caption": "PLACEHOLDER caption: where it is, what the family asked for.", "featured": true },
-    { "title": "Sky and hot-air balloons", "category": "Nurseries", "image": "images/placeholders/mural-2.svg", "caption": "PLACEHOLDER caption.", "featured": false },
-    { "title": "City skyline hero wall", "category": "Superheroes", "image": "images/placeholders/mural-3.svg", "caption": "PLACEHOLDER caption.", "featured": false },
-    { "title": "Under the sea", "category": "Kids' rooms", "image": "images/placeholders/mural-4.svg", "caption": "PLACEHOLDER caption.", "featured": false },
-    { "title": "Café wall", "category": "Businesses", "image": "images/placeholders/mural-5.svg", "caption": "PLACEHOLDER caption.", "featured": false },
-    { "title": "Garden study", "category": "Paintings", "image": "images/placeholders/mural-6.svg", "caption": "PLACEHOLDER caption.", "featured": false },
-    { "title": "Jungle playroom", "category": "Kids' rooms", "image": "images/placeholders/mural-7.svg", "caption": "PLACEHOLDER caption.", "featured": false },
-    { "title": "Comic-panel bedroom", "category": "Superheroes", "image": "images/placeholders/mural-8.svg", "caption": "PLACEHOLDER caption.", "featured": false },
-    { "title": "Still life on canvas", "category": "Paintings", "image": "images/placeholders/mural-9.svg", "caption": "PLACEHOLDER caption.", "featured": false }
-  ]
+ "murals": [
+  {
+   "title": "",
+   "category": "Nurseries",
+   "image": "images/work/nurseries/01.jpg",
+   "caption": "",
+   "featured": true,
+   "cover": false
+  },
+  {
+   "title": "",
+   "category": "Nurseries",
+   "image": "images/work/nurseries/02.jpg",
+   "caption": "",
+   "featured": false,
+   "cover": true
+  },
+  {
+   "title": "",
+   "category": "Superheroes",
+   "image": "images/work/superheroes/01.jpg",
+   "caption": "",
+   "featured": false,
+   "cover": false
+  },
+  {
+   "title": "",
+   "category": "Jungle & safari",
+   "image": "images/work/jungle-and-safari/01.jpg",
+   "caption": "",
+   "featured": false,
+   "cover": false
+  },
+  {
+   "title": "",
+   "category": "Sports",
+   "image": "images/work/sports/01.jpg",
+   "caption": "",
+   "featured": false,
+   "cover": false
+  },
+  {
+   "title": "",
+   "category": "Paris",
+   "image": "images/work/paris/01.jpg",
+   "caption": "",
+   "featured": false,
+   "cover": false
+  },
+  {
+   "title": "",
+   "category": "Under the sea",
+   "image": "images/work/under-the-sea/01.jpg",
+   "caption": "",
+   "featured": false,
+   "cover": false
+  },
+  {
+   "title": "",
+   "category": "Disney favorites",
+   "image": "images/work/disney-favorites/01.jpg",
+   "caption": "",
+   "featured": false,
+   "cover": false
+  },
+  {
+   "title": "",
+   "category": "Stripes",
+   "image": "images/work/stripes/01.jpg",
+   "caption": "",
+   "featured": false,
+   "cover": false
+  },
+  {
+   "title": "",
+   "category": "Schools",
+   "image": "images/work/schools/01.jpg",
+   "caption": "",
+   "featured": false,
+   "cover": false
+  }
+ ]
 }
