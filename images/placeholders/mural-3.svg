@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1500" width="1200" height="1500">
+<defs><filter id="r"><feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="3" seed="3"/><feDisplacementMap in="SourceGraphic" scale="90"/></filter></defs>
+<rect width="100%" height="100%" fill="#f2e8cf"/><ellipse cx="487" cy="1213" rx="428" ry="166" fill="#bc4749" opacity="0.76" filter="url(#r)"/><ellipse cx="970" cy="1281" rx="447" ry="133" fill="#6a994e" opacity="0.36" filter="url(#r)"/><ellipse cx="960" cy="531" rx="432" ry="219" fill="#6a994e" opacity="0.80" filter="url(#r)"/><ellipse cx="963" cy="1107" rx="431" ry="343" fill="#bc4749" opacity="0.64" filter="url(#r)"/><ellipse cx="308" cy="474" rx="475" ry="177" fill="#6a994e" opacity="0.53" filter="url(#r)"/><ellipse cx="31" cy="1375" rx="182" ry="181" fill="#6a994e" opacity="0.37" filter="url(#r)"/><ellipse cx="63" cy="551" rx="392" ry="298" fill="#6a994e" opacity="0.70" filter="url(#r)"/>
+<text x="50%" y="50%" text-anchor="middle" font-family="Georgia, serif" font-size="56" fill="#ffffff" opacity=".9">Placeholder 3</text>
+</svg>

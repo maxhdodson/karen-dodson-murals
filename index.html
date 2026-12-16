@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Karen Dodson Murals</title>
+  <meta name="description" content="Hand-painted murals for nurseries, playrooms, homes and businesses by Karen Dodson.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#work">Skip to the murals</a>
+
+  <header class="top">
+    <a class="top-name" href="#">Karen Dodson <span>Murals</span></a>
+    <nav>
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a class="nav-cta" href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-text">
+        <h1 id="name">Karen Dodson</h1>
+        <svg class="stroke" viewBox="0 0 600 40" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M8 26 C 120 6, 260 34, 380 16 S 560 30, 594 14" fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round" opacity=".9"/>
+          <path d="M30 30 C 160 18, 300 36, 470 22" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" opacity=".45"/>
+        </svg>
+        <p class="tagline" id="tagline"></p>
+        <p class="intro" id="intro"></p>
+        <div class="hero-actions">
+          <a class="btn btn-paint" id="hero-email" href="#contact">Email me about a wall</a>
+          <a class="btn btn-line" href="#work">See the murals</a>
+        </div>
+      </div>
+      <figure class="hero-image" id="hero-figure"></figure>
+    </section>
+
+    <section id="work" class="work">
+      <h2>Murals &amp; paintings</h2>
+      <div class="filters" id="filters" role="toolbar" aria-label="Show a category"></div>
+      <div class="grid" id="grid"></div>
+    </section>
+
+    <section id="about" class="about">
+      <h2>About Karen</h2>
+      <div class="about-body" id="bio"></div>
+      <p class="area" id="area"></p>
+    </section>
+
+    <section id="contact" class="contact">
+      <h2>Let's paint your wall</h2>
+      <p>Tell me about the room, the size of the wall and what you're dreaming of. Photos help.</p>
+      <div class="contact-actions">
+        <a class="btn btn-paint btn-big" id="email-btn" href="#">Email me</a>
+        <a class="btn btn-line btn-big" id="call-btn" href="#">Call</a>
+        <a class="btn btn-line btn-big" id="fb-btn" href="#" target="_blank" rel="noopener">Facebook</a>
+      </div>
+      <p class="contact-plain"><span id="email-text"></span> · <span id="phone-text"></span></p>
+      <form class="form" id="form" method="POST" hidden>
+        <label>Your name <input name="name" required autocomplete="name"></label>
+        <label>Your email <input name="email" type="email" required autocomplete="email"></label>
+        <label>About your wall <textarea name="message" rows="5" required></textarea></label>
+        <button class="btn btn-paint" type="submit">Send</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>© <span id="year"></span> Karen Dodson Murals</p>
+  </footer>
+
+  <dialog class="viewer" id="viewer" aria-label="Mural">
+    <button class="viewer-close" id="viewer-close" aria-label="Close">×</button>
+    <img id="viewer-img" alt="">
+    <p id="viewer-cap"></p>
+  </dialog>
+
+  <script src="js/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "name": "Karen Dodson",
+  "tagline": "Hand-painted murals for nurseries, playrooms, homes and businesses",
+  "intro": "PLACEHOLDER: a short welcome in Karen's own words, about two sentences. For example, what she loves painting and where she works.",
+  "bio": "PLACEHOLDER: Karen's bio. A few short paragraphs about her, how she got started, the kinds of walls she paints and what working with her is like.",
+  "email": "PLACEHOLDER@example.com",
+  "phone": "PLACEHOLDER 555-555-5555",
+  "facebook": "https://www.facebook.com/",
+  "serviceArea": "PLACEHOLDER: where she works (city, region)",
+  "categories": ["Nurseries", "Kids' rooms", "Superheroes", "Businesses", "Paintings"],
+  "googleAnalyticsId": "",
+  "formspreeId": ""
+}

@@ -1,0 +1,59 @@
+# Pages CMS config (https://pagescms.org). Lets Karen edit the site from a web page:
+# upload a photo, pick a category, write a caption. Saving commits to the repo, and the site updates.
+# Syntax checked against Pages CMS docs from memory: [Unverified] until the first real login test.
+
+media:
+  input: images/uploads
+  output: images/uploads
+
+content:
+  - name: murals
+    label: Murals
+    type: file
+    path: content/murals.json
+    fields:
+      - name: murals
+        label: Murals (top of the list shows first)
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: Title
+            type: string
+            required: true
+          - name: category
+            label: Category
+            type: select
+            required: true
+            options:
+              values: ["Nurseries", "Kids' rooms", "Superheroes", "Businesses", "Paintings"]
+          - name: image
+            label: Photo
+            type: image
+            required: true
+          - name: caption
+            label: Caption
+            type: text
+          - name: featured
+            label: Big photo at the top of the page
+            type: boolean
+
+  - name: site
+    label: About me & contact
+    type: file
+    path: content/site.json
+    fields:
+      - { name: name, label: Name, type: string }
+      - { name: tagline, label: Tagline, type: string }
+      - { name: intro, label: Short welcome, type: text }
+      - { name: bio, label: "About me (leave a blank line between paragraphs)", type: text }
+      - { name: email, label: Email, type: string }
+      - { name: phone, label: Phone, type: string }
+      - { name: facebook, label: Facebook page link, type: string }
+      - { name: serviceArea, label: Where I paint, type: string }
+      - name: categories
+        label: Categories (the order of the buttons)
+        type: string
+        list: true
+      - { name: googleAnalyticsId, label: "Google Analytics ID (Max fills this in)", type: string }
+      - { name: formspreeId, label: "Contact form ID (optional, Max fills this in)", type: string }
