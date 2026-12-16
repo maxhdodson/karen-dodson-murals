@@ -1,0 +1,41 @@
+{
+ "_note": "Made-up posts shaped like Facebook's answer, for testing tools/facebook_sync.py without a token.",
+ "posts": [
+  {
+   "id": "100000000000001_200000000000001",
+   "message": "A sweet garden for a new baby girl 🌸 #nursery",
+   "created_time": "2026-12-10T15:00:00+0000",
+   "attachments": {"data": [{"media_type": "photo", "type": "photo",
+     "target": {"id": "300000000000001"},
+     "media": {"image": {"src": "https://example.invalid/small-1.jpg"}}}]}
+  },
+  {
+   "id": "100000000000001_200000000000002",
+   "message": "Gotham skyline for a big Batman fan. #Superheroes #frisco",
+   "created_time": "2026-12-08T15:00:00+0000",
+   "attachments": {"data": [{"media_type": "album", "type": "album", "subattachments": {"data": [
+     {"media_type": "photo", "type": "photo", "target": {"id": "300000000000002"}, "media": {"image": {"src": "https://example.invalid/small-2.jpg"}}},
+     {"media_type": "photo", "type": "photo", "target": {"id": "300000000000003"}, "media": {"image": {"src": "https://example.invalid/small-3.jpg"}}}
+   ]}}]}
+  },
+  {
+   "id": "100000000000001_200000000000003",
+   "message": "Merry Christmas from our family!",
+   "created_time": "2026-12-05T15:00:00+0000",
+   "attachments": {"data": [{"media_type": "photo", "type": "photo",
+     "target": {"id": "300000000000004"},
+     "media": {"image": {"src": "https://example.invalid/small-4.jpg"}}}]}
+  },
+  {
+   "id": "100000000000001_200000000000004",
+   "message": "Booking spring 2027 now! #nursery",
+   "created_time": "2026-12-01T15:00:00+0000"
+  }
+ ],
+ "photos": {
+  "300000000000001": "https://example.invalid/full-1.jpg",
+  "300000000000002": "https://example.invalid/full-2.jpg",
+  "300000000000003": "https://example.invalid/full-3.jpg",
+  "300000000000004": "https://example.invalid/full-4.jpg"
+ }
+}

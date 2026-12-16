@@ -1,0 +1,68 @@
+# Keeps the site up to date on its own:
+#  - every morning: adds Karen's new tagged Facebook photo posts (tools/facebook_sync.py)
+#  - after Karen changes her category list (a Pages CMS save): remakes the category pages (tools/make_pages.py)
+# With no FB_PAGE_TOKEN secret set, it finds nothing to change and ends quietly (no commit).
+# Run it by hand: GitHub → Actions → "Update site" → Run workflow.
+name: Update site
+
+on:
+  schedule:
+    - cron: "0 12 * * *"        # 12:00 UTC = 6 am in Frisco (7 am in summer)
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "content/site.json"
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: update-site
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Add new Facebook photo posts
+        env:
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+        run: python tools/facebook_sync.py
+
+      - name: Make the category pages
+        run: python tools/make_pages.py
+
+      - name: Save the changes
+        id: save
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add content images/facebook 2>/dev/null || git add content
+          for d in */; do [ -f "$d.category-page" ] && git add "$d"; done
+          git add -u .
+          if git diff --cached --quiet; then
+            echo "Nothing new."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            git commit -m "Site update: new photos and pages"
+            git pull --rebase origin main
+            git push origin HEAD:main
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      # A push made by this workflow may not start a Pages build on its own [Unverified],
+      # so ask for one. Harmless if a build is already running.
+      - name: Rebuild the site
+        if: steps.save.outputs.changed == 'true'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds"

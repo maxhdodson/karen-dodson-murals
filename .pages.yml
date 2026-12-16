@@ -60,5 +60,16 @@ content:
         label: Categories (the order of the filter words)
         type: string
         list: true
+      - name: facebookTags
+        label: "Facebook tags (a #tag on a Facebook photo post puts it in this category)"
+        type: object
+        list: true
+        fields:
+          - { name: tag, label: "Tag (without the #)", type: string }
+          - name: category
+            label: Category
+            type: select
+            options:
+              values: ["Nurseries", "Superheroes", "Jungle & safari", "Sports", "Paris", "Under the sea", "Disney favorites", "Stripes", "Schools", "Storybook characters", "Modern murals", "Castles", "Words & names", "Skies & stars", "Teen rooms", "Dr. Seuss", "Abstract paintings"]
       - { name: googleAnalyticsId, label: "Google Analytics ID (Max fills this in)", type: string }
       - { name: formspreeId, label: "Contact form ID (optional, Max fills this in)", type: string }

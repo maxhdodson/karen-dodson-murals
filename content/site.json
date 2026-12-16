@@ -28,6 +28,112 @@
     "Dr. Seuss",
     "Abstract paintings"
   ],
+  "facebookTags": [
+    {
+      "tag": "nursery",
+      "category": "Nurseries"
+    },
+    {
+      "tag": "nurseries",
+      "category": "Nurseries"
+    },
+    {
+      "tag": "superheroes",
+      "category": "Superheroes"
+    },
+    {
+      "tag": "superhero",
+      "category": "Superheroes"
+    },
+    {
+      "tag": "jungle",
+      "category": "Jungle & safari"
+    },
+    {
+      "tag": "safari",
+      "category": "Jungle & safari"
+    },
+    {
+      "tag": "sports",
+      "category": "Sports"
+    },
+    {
+      "tag": "paris",
+      "category": "Paris"
+    },
+    {
+      "tag": "underthesea",
+      "category": "Under the sea"
+    },
+    {
+      "tag": "ocean",
+      "category": "Under the sea"
+    },
+    {
+      "tag": "disney",
+      "category": "Disney favorites"
+    },
+    {
+      "tag": "stripes",
+      "category": "Stripes"
+    },
+    {
+      "tag": "school",
+      "category": "Schools"
+    },
+    {
+      "tag": "schools",
+      "category": "Schools"
+    },
+    {
+      "tag": "storybook",
+      "category": "Storybook characters"
+    },
+    {
+      "tag": "modern",
+      "category": "Modern murals"
+    },
+    {
+      "tag": "castle",
+      "category": "Castles"
+    },
+    {
+      "tag": "castles",
+      "category": "Castles"
+    },
+    {
+      "tag": "words",
+      "category": "Words & names"
+    },
+    {
+      "tag": "names",
+      "category": "Words & names"
+    },
+    {
+      "tag": "sky",
+      "category": "Skies & stars"
+    },
+    {
+      "tag": "stars",
+      "category": "Skies & stars"
+    },
+    {
+      "tag": "teen",
+      "category": "Teen rooms"
+    },
+    {
+      "tag": "drseuss",
+      "category": "Dr. Seuss"
+    },
+    {
+      "tag": "seuss",
+      "category": "Dr. Seuss"
+    },
+    {
+      "tag": "abstract",
+      "category": "Abstract paintings"
+    }
+  ],
   "googleAnalyticsId": "",
   "formspreeId": ""
 }
