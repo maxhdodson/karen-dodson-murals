@@ -17,7 +17,7 @@
   const pageCat = cats.find((c) => slug(c) === document.body.dataset.category);
 
   // Words
-  document.title = pageCat ? `${pageCat} · ${site.name}` : `${site.name} Murals`;
+  document.title = pageCat ? `${pageCat} · ${site.name}` : site.name;
   if ($("name")) $("name").textContent = site.name;
   if ($("note")) $("note").textContent = site.note || "";
   if ($("where")) $("where").textContent = site.where || "";
@@ -60,7 +60,6 @@
     if (hero) {
       $("hero-photo").src = src(hero.image);
       $("hero-photo").alt = hero.title || hero.category;
-      $("hero-label").innerHTML = label(hero);
     }
     hang.innerHTML = cats.map((c) => {
       const inCat = murals.filter((m) => m.category === c);
