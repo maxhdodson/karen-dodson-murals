@@ -1,8 +1,9 @@
 # Keeps the site up to date on its own:
-#  - every morning: puts Karen's new tagged Facebook photos in "New from Facebook" (tools/facebook_sync.py)
+#  - every morning: puts Karen's new Instagram photos in "New photos" (tools/facebook_sync.py;
+#    the Facebook Page is the backup)
 #  - after she sorts them in the editor: moves the ones she picked into the gallery (tools/sort_inbox.py)
 #  - after Karen changes her category list (a Pages CMS save): remakes the category pages (tools/make_pages.py)
-#  - after any new photo (Facebook or an editor upload): makes its 1200/2000 px web copies (tools/make_web_images.py)
+#  - after any new photo (Instagram or an editor upload): makes its 1200/2000 px web copies (tools/make_web_images.py)
 # With no FB_PAGE_TOKEN secret set, it finds nothing to change and ends quietly (no commit).
 # Run it by hand: GitHub → Actions → "Update site" → Run workflow.
 name: Update site
@@ -11,6 +12,11 @@ on:
   schedule:
     - cron: "0 12 * * *"        # 12:00 UTC = 6 am in Frisco (7 am in summer)
   workflow_dispatch:
+    inputs:
+      backfill:
+        description: "Also add her recent posts (first run only)"
+        type: boolean
+        default: false
   push:
     branches: [main]
     paths:
@@ -40,12 +46,13 @@ jobs:
       - name: Install the photo tool
         run: pip install pillow
 
-      - name: Add new Facebook photo posts
+      - name: Add new Instagram photo posts
         env:
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
-        run: python tools/facebook_sync.py
+          BACKFILL: ${{ inputs.backfill && '--backfill' || '' }}
+        run: python tools/facebook_sync.py $BACKFILL
 
-      - name: Move sorted Facebook photos into the gallery
+      - name: Move sorted new photos into the gallery
         run: python tools/sort_inbox.py
 
       - name: Make light web copies of new photos

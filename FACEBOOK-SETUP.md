@@ -1,28 +1,49 @@
-# Facebook auto-post: one-time setup (Max, at Karen's computer)
+# New Instagram photos on the site: one-time setup (Max, at Karen's computer)
 
-**What it does:** every morning a GitHub Action looks at Karen's Facebook Page. The photos of a post with a tag like **#nursery** land in the editor under **New from Facebook**, marked "To sort", with the tag's category as the suggestion. Nothing shows on the site until Karen picks a category and switches on **Show on site** (or picks **Don't add**). Posts without a tag are left out. Nothing is ever posted *to* Facebook; it only reads.
+**What it does:** Karen posts on Instagram, and Instagram copies each post to her Facebook Page. Every morning a GitHub Action reads her recent Instagram posts. The photos of each new post land in the editor under **New photos**, marked "To sort". Nothing shows on the site until Karen picks a category and switches on **Show on site** (or picks **Don't add**).
+- **Every photo post comes in**, tagged or not. If the caption has a tag from her list (e.g. **#nursery**), its category is filled in as a suggestion. Her other hashtags (#mural etc.) are ignored.
+- **Videos and reels are left out.** In a post with several photos and a video, the photos come in and the video doesn't.
+- **Never twice:** the Facebook copy of an Instagram post is recognized (same caption, posted within two days) and skipped.
+- **Backup:** if Instagram can't be read (not linked yet, or the permission is missing), it reads the Facebook Page's posts instead, and says so in the run's log.
+- **The first run only takes note** of her recent posts (most are on the site already). Posts after that come in. To pull in the recent ones too, see step 4.
+- It only reads. Nothing is ever posted to Instagram or Facebook.
 
-**Time:** about 20 minutes, once. **Cost:** free.
-**Checked against Meta's docs on 16 Dec 2026.** Meta changes its screens often, so button names below may differ a little. Anything marked [Unverified] wasn't checked.
+**Time:** about 25 minutes, once. **Cost:** free.
+**Checked against Meta's developer docs on 16 Dec 2026.** Meta changes its screens often, so button names may differ a little. Anything marked [Unverified] wasn't checked.
 
 ---
+
+## What Max or Karen must do (summary)
+1. **Check her Instagram is a professional account** (Business or Creator). Switch if not. *(Karen, on her phone, 2 min.)*
+2. **Check it's linked to her Facebook Page** (not just to her personal Facebook). Link it if not. *(Karen, 2 min.)*
+3. **Make the private Meta app** and **approve the permissions** for her Page and her Instagram account. *(Karen logged in, Max clicking, 15 min.)*
+4. **Paste the token into GitHub** as `FB_PAGE_TOKEN`. *(Max, 2 min.)*
+5. **Run it once** to check. *(Max, 2 min.)*
+
+Claude doesn't do any of these: they're her accounts and her settings.
+
+## 0. Her Instagram account (Karen, in the Instagram app)
+1. **Professional account?** Open her profile. If it shows things like **Professional dashboard** or a category under her name, it already is. If not: profile → menu (☰) → **Account type and tools** → **Switch to professional account** → pick **Business** (or Creator; both work, Meta's docs say). It's free and can be switched back. [Unverified: menu names, the Instagram help pages didn't load for checking]
+2. **Linked to her Facebook Page?** Meta's docs require the Instagram account to be connected *to the Page*, not just to her personal Facebook. Since her posts already appear on the Page, it's probably linked [Unverified]. To check: on Facebook, switch into the *Karen Dodson Murals* Page → **Settings** → **Linked accounts** (may be under "Professional dashboard") → **Instagram** should show her account as connected. If not, click **Connect** and log in to Instagram there. [Unverified: menu names]
 
 ## 1. Make a Meta app (stays private, no review)
 1. Karen logs in to Facebook on her computer (she must be an admin of the *Karen Dodson Murals* Page).
 2. Go to **developers.facebook.com** → **Get started** and register her as a developer (Meta may ask for a phone number to confirm).
-3. **My Apps → Create app.** Name it e.g. "Karen site photos". For the use case, pick the one about **managing a Page / Page content** (if none fits, "Other" → "Business") [Unverified: Meta renames these].
-4. Leave the app in **Development mode**. Don't submit it for App Review. Meta's docs: an app in Development mode can use these permissions for people with a role on the app, and Karen is its admin.
+3. **My Apps → Create app.** Name it e.g. "Karen site photos". For the use case, pick the one about **Instagram API with Facebook Login** or **managing a Page / Page content** (if none fits, "Other" → "Business") [Unverified: Meta renames these].
+4. Leave the app in **Development mode**. Don't submit it for App Review. Meta's docs say App Review is needed for *other* people to use an app in Live mode; Karen is the app's admin and it only reads her own Page [Unverified that Development mode is enough for Instagram, Meta's docs imply it but don't say so; step 5 will show it].
 
-## 2. Get the Page key (token)
+## 2. Get the Page key (token) and approve the permissions
 1. Open **Graph API Explorer** (developers.facebook.com/tools/explorer).
-2. On the right: pick the app from step 1. Under **Permissions**, add:
+2. On the right: pick the app from step 1. Under **Permissions**, add all four:
+   - `instagram_basic` (read her Instagram posts)
    - `pages_show_list`
    - `pages_read_engagement`
-   - `pages_read_user_content`
-3. Click **Generate Access Token** and allow it for the *Karen Dodson Murals* Page.
+   - `pages_read_user_content` (read the Facebook Page, the backup)
+3. Click **Generate Access Token**. Facebook asks which Pages and which Instagram accounts to allow: **tick the *Karen Dodson Murals* Page and her Instagram account**, then allow.
 4. Make it long-lived: open **Access Token Debugger** (developers.facebook.com/tools/debug/accesstoken), paste the token, click **Debug**, then **Extend Access Token** at the bottom. Copy the new token.
 5. Back in Graph API Explorer: paste the extended token in the token box, type `me/accounts` in the query box, click **Submit**. In the answer, find her Page and copy its `access_token` (the long string next to her Page's name).
-6. Check it: paste that Page token into the Access Token Debugger. It should say **Type: Page** and **Expires: Never**.
+6. Check it: paste that Page token into the Access Token Debugger. It should say **Type: Page**, **Expires: Never**, and list `instagram_basic` under Scopes.
+7. Optional check in Graph API Explorer, with the Page token in the box: query `me?fields=instagram_business_account`. It should answer with an `id`. No `instagram_business_account` in the answer means step 0.2 isn't done.
 
 Don't paste the token into chats, emails or files. It goes only into GitHub, next step.
 
@@ -31,12 +52,15 @@ Don't paste the token into chats, emails or files. It goes only into GitHub, nex
 2. Name: `FB_PAGE_TOKEN`. Secret: paste the Page token. **Add secret.**
 
 ## 4. Test it
-1. Repo → **Actions → Update site → Run workflow**.
-2. Open the run → "Add new Facebook photo posts". It should say e.g. `0 new posts (0 photos), 12 posts without a tag or photos`.
-3. Have Karen post (or edit an old post) with a tag, e.g. `#nursery`, and run it again. The photos appear in the editor under **New from Facebook**. She picks the category, switches on **Show on site** and saves; a minute or two later they're on the site.
+1. Repo → **Actions → Update site → Run workflow**. (To bring in her recent posts too, not just new ones, tick **Also add her recent posts** before **Run workflow**. This only matters on the very first run.)
+2. Open the run → "Add new Instagram photo posts". It should say `Read 25 recent Instagram posts.` (or similar) and then how many were added or noted.
+   If it says `Instagram couldn't be read (…). Reading the Facebook Page instead.`, the brackets say why: usually step 0.2 or the `instagram_basic` permission in step 2. It still works through Facebook in the meantime.
+3. Have Karen post on Instagram as usual, and run it again (or wait for the next morning). The photos appear in the editor under **New photos**. She picks the category, switches on **Show on site** and saves; a minute or two later they're on the site.
 
-## 5. Tell Karen the tags
-Add one tag to a post, anywhere in the text. Upper or lower case doesn't matter.
+## 5. Tell Karen
+- **She doesn't have to do anything different on Instagram.** Every photo post shows up under **New photos** the next morning.
+- **Sort new photos:** editor → **New photos**. Pick a category + **Show on site** to publish (tick **Cover** to make it the category's cover), or **Don't add** to throw it away. Leave it on "To sort" to decide later.
+- **Optional shortcut:** one of these tags anywhere in a caption fills in the category for her. Upper or lower case doesn't matter.
 
 | Tag | Category |
 |---|---|
@@ -58,18 +82,19 @@ Add one tag to a post, anywhere in the text. Upper or lower case doesn't matter.
 | #seuss, #drseuss | Dr. Seuss |
 | #abstract | Abstract paintings |
 
-She can change this list herself: Pages CMS → **About me & contact → Facebook tags**.
-- **Sort new photos:** editor → **New from Facebook**. Pick a category + **Show on site** to publish (tick **Cover** to make it the category's cover), or **Don't add** to throw it away. Leave it on "To sort" to decide later.
-- **Remove a photo** from the site: delete it in Pages CMS → Murals, or switch on **Hide from the site** to keep it but not show it. A deleted Facebook photo won't come back.
-- **Post first, tag later** works: an untagged post is checked again each morning (the last 50 posts).
+She can change this list herself: editor → **About me & contact → Photo tags**.
+- **Remove a photo** from the site: delete it in the editor → Murals, or switch on **Hide from the site** to keep it but not show it. A photo she removed won't come back.
 
 ## If it stops working
 - The run turns red and GitHub emails the repo owner. The log says `Facebook said no (…)`.
 - The token stops working if Karen changes her Facebook password, stops being a Page admin, or removes the app. Fix: redo step 2 and update the secret (step 3, **Update**).
+- If her Instagram is unlinked from the Page or switched back to a personal account, the run quietly uses the Facebook Page instead (the log says so). Fix: step 0.
+- A caption changed on Facebook only, or a post copied to Facebook more than two days later, could come in twice. Karen picks **Don't add** on the extra one.
 - GitHub pauses daily runs in a public repo after 60 days with no changes, and emails a warning [Unverified whether the Action's own commits count as changes]. Fix: Actions → Update site → **Enable workflow**.
-- Meta retires each API version after about two years. The tool uses v26.0; update `GRAPH` in `tools/facebook_sync.py` when Meta announces v26.0's end date.
+- Meta retires each API version after about two years. The tool uses v27.0 (the newest on 16 Dec 2026); update `GRAPH` in `tools/facebook_sync.py` when Meta announces its end date.
 
 ## Test without a token
 ```
-python tools/facebook_sync.py --sample tools/facebook_sample.json --dry-run
+python tools/facebook_sync.py --sample tools/facebook_sample.json --dry-run --backfill
 ```
+Made-up posts: an Instagram photo, a carousel with a video in it, a reel, an untagged post, a post with no caption, and their Facebook copies. Add `--source facebook` to test the backup.

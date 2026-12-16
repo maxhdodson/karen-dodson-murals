@@ -45,12 +45,12 @@ content:
             type: boolean
 
   - name: inbox
-    label: New from Facebook
+    label: New photos
     type: file
     path: content/inbox.json
     fields:
       - name: photos
-        label: "New photos from Facebook. Pick a category and switch on Show on site, or pick Don't add."
+        label: "New photos from your Instagram. Pick a category and switch on Show on site, or pick Don't add."
         type: object
         list: true
         fields:
@@ -59,7 +59,7 @@ content:
             type: image
             readonly: true
           - name: suggested
-            label: Suggested (from the post's #tag)
+            label: Suggested (from a #tag in the caption)
             type: string
             readonly: true
           - name: category
@@ -74,11 +74,11 @@ content:
             label: Cover photo for its category
             type: boolean
           - name: posted
-            label: Posted on Facebook
+            label: Posted on
             type: string
             readonly: true
           - name: link
-            label: Facebook post
+            label: The post
             type: string
             readonly: true
 
@@ -102,7 +102,7 @@ content:
         type: string
         list: true
       - name: facebookTags
-        label: "Facebook tags (a #tag on a Facebook photo post puts it in this category)"
+        label: "Photo tags (a #tag in an Instagram caption suggests this category)"
         type: object
         list: true
         fields:

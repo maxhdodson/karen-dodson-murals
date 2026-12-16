@@ -1,8 +1,8 @@
-"""Move the Facebook photos Karen has sorted from content/inbox.json into the gallery.
+"""Move the new Instagram photos Karen has sorted from content/inbox.json into the gallery.
 
     python tools/sort_inbox.py
 
-In the editor's "New from Facebook" list, for each photo:
+In the editor's "New photos" list, for each photo:
   - a category picked AND "Show on site" on  -> added to the top of content/murals.json
                                                 (and made the category's cover if she ticked Cover)
   - "Don't add"                               -> removed, and its photo file deleted

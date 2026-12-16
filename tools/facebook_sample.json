@@ -1,10 +1,55 @@
 {
- "_note": "Made-up posts shaped like Facebook's answer, for testing tools/facebook_sync.py without a token.",
+ "_note": "Made-up posts shaped like Meta's answers, for testing tools/facebook_sync.py without a token. 'instagram' is her Instagram media list; 'posts' is her Facebook Page, where Instagram's copies land a minute later. Delete the 'instagram' key to test the Facebook fallback.",
+ "instagram": [
+  {
+   "id": "17900000000000001",
+   "caption": "A sweet garden for a new baby girl 🌸 #nursery #mural",
+   "media_type": "IMAGE", "media_product_type": "FEED",
+   "media_url": "https://example.invalid/ig-1.jpg",
+   "permalink": "https://www.instagram.com/p/SAMPLE1/",
+   "timestamp": "2026-12-10T15:00:00+0000"
+  },
+  {
+   "id": "17900000000000002",
+   "caption": "Gotham skyline for a big Batman fan. #Superheroes #frisco",
+   "media_type": "CAROUSEL_ALBUM", "media_product_type": "FEED",
+   "permalink": "https://www.instagram.com/p/SAMPLE2/",
+   "timestamp": "2026-12-08T15:00:00+0000",
+   "children": {"data": [
+    {"id": "17900000000000021", "media_type": "IMAGE", "media_url": "https://example.invalid/ig-2a.jpg"},
+    {"id": "17900000000000022", "media_type": "VIDEO", "media_url": "https://example.invalid/ig-2b.mp4"},
+    {"id": "17900000000000023", "media_type": "IMAGE", "media_url": "https://example.invalid/ig-2c.jpg"}
+   ]}
+  },
+  {
+   "id": "17900000000000003",
+   "caption": "Merry Christmas from our family! #mural",
+   "media_type": "IMAGE", "media_product_type": "FEED",
+   "media_url": "https://example.invalid/ig-3.jpg",
+   "permalink": "https://www.instagram.com/p/SAMPLE3/",
+   "timestamp": "2026-12-05T15:00:00+0000"
+  },
+  {
+   "id": "17900000000000004",
+   "caption": "Painting a nursery, start to finish #nursery",
+   "media_type": "VIDEO", "media_product_type": "REELS",
+   "media_url": "https://example.invalid/ig-4.mp4",
+   "permalink": "https://www.instagram.com/reel/SAMPLE4/",
+   "timestamp": "2026-12-03T15:00:00+0000"
+  },
+  {
+   "id": "17900000000000005",
+   "media_type": "IMAGE", "media_product_type": "FEED",
+   "media_url": "https://example.invalid/ig-5.jpg",
+   "permalink": "https://www.instagram.com/p/SAMPLE5/",
+   "timestamp": "2026-12-02T15:00:00+0000"
+  }
+ ],
  "posts": [
   {
    "id": "100000000000001_200000000000001",
-   "message": "A sweet garden for a new baby girl 🌸 #nursery",
-   "created_time": "2026-12-10T15:00:00+0000",
+   "message": "A sweet garden for a new baby girl 🌸 #nursery #mural",
+   "created_time": "2026-12-10T15:01:00+0000",
    "attachments": {"data": [{"media_type": "photo", "type": "photo",
      "target": {"id": "300000000000001"},
      "media": {"image": {"src": "https://example.invalid/small-1.jpg"}}}]}
@@ -12,7 +57,7 @@
   {
    "id": "100000000000001_200000000000002",
    "message": "Gotham skyline for a big Batman fan. #Superheroes #frisco",
-   "created_time": "2026-12-08T15:00:00+0000",
+   "created_time": "2026-12-08T15:01:00+0000",
    "attachments": {"data": [{"media_type": "album", "type": "album", "subattachments": {"data": [
      {"media_type": "photo", "type": "photo", "target": {"id": "300000000000002"}, "media": {"image": {"src": "https://example.invalid/small-2.jpg"}}},
      {"media_type": "photo", "type": "photo", "target": {"id": "300000000000003"}, "media": {"image": {"src": "https://example.invalid/small-3.jpg"}}}
@@ -20,8 +65,8 @@
   },
   {
    "id": "100000000000001_200000000000003",
-   "message": "Merry Christmas from our family!",
-   "created_time": "2026-12-05T15:00:00+0000",
+   "message": "Merry Christmas from our family! #mural",
+   "created_time": "2026-12-05T15:02:00+0000",
    "attachments": {"data": [{"media_type": "photo", "type": "photo",
      "target": {"id": "300000000000004"},
      "media": {"image": {"src": "https://example.invalid/small-4.jpg"}}}]}
