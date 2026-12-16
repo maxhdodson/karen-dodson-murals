@@ -15,24 +15,17 @@
   $("name").textContent = site.name;
   $("note").textContent = site.note || "";
   $("where").textContent = site.where || "";
-  $("intro").textContent = site.intro || "";
   $("bio").innerHTML = String(site.bio || "").split(/\n\s*\n/).map((p) => `<p>${esc(p)}</p>`).join("");
   $("karen-photo").src = site.photoOfKaren || "";
-  $("steps").innerHTML = (site.steps || []).map((s) => `<li><b>${esc(s.title)}</b><span>${esc(s.text)}</span></li>`).join("");
-  $("quote").textContent = site.quote || "";
-  $("quote-by").textContent = site.quoteBy ? `${site.quoteBy}` : "";
-  if (!site.quote) document.querySelector(".quote").hidden = true;
   $("year").textContent = new Date().getFullYear();
 
   // Contact
-  const subject = encodeURIComponent("Mural question");
-  const body = encodeURIComponent("Hi Karen,\n\nI have a wall I'd love to talk about.\n\nWhere:\nRough size:\nWhat I'm picturing:\n\n(I'll attach a photo of the wall.)");
-  const mailto = `mailto:${site.email}?subject=${subject}&body=${body}`;
+  const subject = encodeURIComponent("Mural");
+  const mailto = `mailto:${site.email}?subject=${subject}`;
   $("email-big").href = mailto;
   $("email-big").textContent = site.email;
-  $("hero-email").href = mailto;
   const tel = String(site.phone || "").replace(/[^\d+]/g, "");
-  if (tel) { $("call").href = `tel:${tel}`; $("call").textContent = `Call ${site.phone}`; } else $("call").remove();
+  if (tel) { $("call").href = `tel:${tel}`; $("call").textContent = site.phone; } else $("call").remove();
   if (site.facebook) $("fb").href = site.facebook; else $("fb").remove();
   if (site.thumbtack) $("tt").href = site.thumbtack; else $("tt").remove();
   if (site.formspreeId) {
@@ -91,7 +84,6 @@
         <img src="${esc(m.image)}" alt="${esc(m.title)}" loading="lazy">
         <span class="label"><span class="no">${no}</span>${label(m)}</span></button>`;
     }).join("");
-    $("count").textContent = `${shown.length} ${shown.length === 1 ? "work" : "works"}`;
   };
   renderFilters();
   renderBoard();

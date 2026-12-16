@@ -150,6 +150,7 @@ h2 { font-size: clamp(1.9rem, 6vw, 2.9rem); line-height: 1.1; }
 /* Commissions: the one dark room; her email is the button */
 .contact { background: var(--room); color: var(--room-ink); padding: clamp(4.5rem, 11vw, 8rem) var(--gut) 4rem; }
 .contact h2 { font-size: .8rem; font-family: var(--text); font-weight: 500; text-transform: uppercase; letter-spacing: .16em; color: var(--room-grey); }
+.contact h2 + .big-mail { margin-top: 1.2rem; }
 .contact-lead { font-family: var(--display); font-weight: 300; font-size: clamp(1.5rem, 5vw, 2.4rem); line-height: 1.25; max-width: 26ch; margin: 1rem 0 2.2rem; }
 .big-mail {
   display: inline-block; padding: .55rem 0; font-family: var(--display); font-style: italic; font-weight: 300;

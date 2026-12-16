@@ -1,26 +1,9 @@
 {
   "name": "Karen Dodson",
   "where": "Frisco, Texas",
-  "note": "murals & paintings, by hand, one wall at a time",
-  "intro": "PLACEHOLDER: one or two sentences in Karen's own words. For example: \"I paint the walls kids grow up looking at.\"",
-  "bio": "PLACEHOLDER: Karen's bio, in her voice. How she started painting, the walls she loves most, what it's like to have her in your house for a week.\n\nPLACEHOLDER second paragraph.",
+  "note": "Murals & paintings",
+  "bio": "PLACEHOLDER: a few plain lines from Karen.",
   "photoOfKaren": "images/placeholders/karen.svg",
-  "steps": [
-    {
-      "title": "We talk",
-      "text": "PLACEHOLDER: you send a photo of the wall and what you're dreaming of. I come take a look."
-    },
-    {
-      "title": "I sketch it",
-      "text": "PLACEHOLDER: a drawing and colors to approve before any paint goes up."
-    },
-    {
-      "title": "I paint",
-      "text": "PLACEHOLDER: usually a few days on site, depending on the wall."
-    }
-  ],
-  "quote": "PLACEHOLDER: a real line from a happy client, with their first name and town.",
-  "quoteBy": "PLACEHOLDER first name, town",
   "email": "karen@karendodson.com",
   "phone": "972-365-3637",
   "facebook": "https://www.facebook.com/KarenDodsonMurals",
