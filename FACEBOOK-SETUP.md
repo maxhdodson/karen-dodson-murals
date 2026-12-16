@@ -1,6 +1,6 @@
 # Facebook auto-post: one-time setup (Max, at Karen's computer)
 
-**What it does:** every morning a GitHub Action looks at Karen's Facebook Page. A post with photos and a tag like **#nursery** goes on the site in that category, newest first. Posts without a tag stay off the site. Nothing is ever posted *to* Facebook; it only reads.
+**What it does:** every morning a GitHub Action looks at Karen's Facebook Page. The photos of a post with a tag like **#nursery** land in the editor under **New from Facebook**, marked "To sort", with the tag's category as the suggestion. Nothing shows on the site until Karen picks a category and switches on **Show on site** (or picks **Don't add**). Posts without a tag are left out. Nothing is ever posted *to* Facebook; it only reads.
 
 **Time:** about 20 minutes, once. **Cost:** free.
 **Checked against Meta's docs on 16 Dec 2026.** Meta changes its screens often, so button names below may differ a little. Anything marked [Unverified] wasn't checked.
@@ -33,7 +33,7 @@ Don't paste the token into chats, emails or files. It goes only into GitHub, nex
 ## 4. Test it
 1. Repo → **Actions → Update site → Run workflow**.
 2. Open the run → "Add new Facebook photo posts". It should say e.g. `0 new posts (0 photos), 12 posts without a tag or photos`.
-3. Have Karen post (or edit an old post) with a tag, e.g. `#nursery`, run it again, and the photos show on the site a minute or two later.
+3. Have Karen post (or edit an old post) with a tag, e.g. `#nursery`, and run it again. The photos appear in the editor under **New from Facebook**. She picks the category, switches on **Show on site** and saves; a minute or two later they're on the site.
 
 ## 5. Tell Karen the tags
 Add one tag to a post, anywhere in the text. Upper or lower case doesn't matter.
@@ -59,7 +59,8 @@ Add one tag to a post, anywhere in the text. Upper or lower case doesn't matter.
 | #abstract | Abstract paintings |
 
 She can change this list herself: Pages CMS → **About me & contact → Facebook tags**.
-- **Remove a photo** from the site: delete it in Pages CMS → Murals. It won't come back.
+- **Sort new photos:** editor → **New from Facebook**. Pick a category + **Show on site** to publish (tick **Cover** to make it the category's cover), or **Don't add** to throw it away. Leave it on "To sort" to decide later.
+- **Remove a photo** from the site: delete it in Pages CMS → Murals, or switch on **Hide from the site** to keep it but not show it. A deleted Facebook photo won't come back.
 - **Post first, tag later** works: an untagged post is checked again each morning (the last 50 posts).
 
 ## If it stops working

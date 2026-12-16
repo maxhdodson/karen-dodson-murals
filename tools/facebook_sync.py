@@ -1,8 +1,10 @@
 """Add Karen's new Facebook photo posts to the site.
 
 Reads her Facebook Page's recent posts. A post with photos and a tag such as #nursery
-is added to that category: its photos are saved to images/facebook/<category>/ and listed
-at the top of content/murals.json. Posts without a known tag are left off the site.
+has its photos saved to images/facebook/ and listed in content/inbox.json ("New from Facebook"
+in the editor) as "To sort", with the tag's category as the suggestion. Nothing shows on the
+site until Karen picks a category and switches on "Show on site" (tools/sort_inbox.py then
+moves it into content/murals.json). Posts without a known tag are left off.
 The tag list (tag -> category) is "Facebook tags" in content/site.json, which Karen edits.
 
     python tools/facebook_sync.py                      # real run (needs FB_PAGE_TOKEN)
@@ -30,10 +32,6 @@ POSTS_TO_CHECK = 50
 POST_FIELDS = ("id,message,created_time,permalink_url,"
                "attachments{media_type,type,target{id},media{image{src}},"
                "subattachments.limit(50){media_type,type,target{id},media{image{src}}}}")
-
-
-def slug(s):
-    return re.sub(r"[^a-z0-9]+", "-", s.lower().replace("&", "and")).strip("-")
 
 
 def read_json(p, default):
@@ -145,8 +143,8 @@ def main():
     seen_path = ROOT / "content/facebook.json"
     seen = read_json(seen_path, {"added": []})
     done = set(seen["added"])
-    murals_path = ROOT / "content/murals.json"
-    murals = read_json(murals_path, {"murals": []})
+    inbox_path = ROOT / "content/inbox.json"
+    inbox = read_json(inbox_path, {"photos": []})
 
     new_rows, added_posts, skipped = [], [], 0
     for post in source.posts():
@@ -160,7 +158,7 @@ def main():
             continue
         safe = re.sub(r"[^0-9A-Za-z_]", "_", pid)
         for n, (photo_id, small) in enumerate(photos, 1):
-            rel = f"images/facebook/{slug(cat)}/{safe}-{n}.jpg"
+            rel = f"images/facebook/{safe}-{n}.jpg"
             url = source.photo_url(photo_id, small)
             if args.dry_run:
                 print(f"would add {rel}  ({cat}, post {post.get('created_time', '')[:10]})")
@@ -170,19 +168,20 @@ def main():
                 except Exception as e:
                     print(f"photo {n} of post {pid} not saved ({type(e).__name__}); will try again next run")
                     break
-            new_rows.append({"title": "", "category": cat, "image": rel, "caption": "",
-                             "featured": False, "cover": False})
+            new_rows.append({"image": rel, "suggested": cat, "category": "To sort", "show": False,
+                             "cover": False, "posted": (post.get("created_time") or "")[:10],
+                             "link": post.get("permalink_url", "")})
         else:
             added_posts.append(pid)
             continue
         # a photo failed: drop this post's rows so the whole post is retried next time
-        new_rows = [r for r in new_rows if not r["image"].startswith(f"images/facebook/{slug(cat)}/{safe}-")]
+        new_rows = [r for r in new_rows if not r["image"].startswith(f"images/facebook/{safe}-")]
 
     print(f"{len(added_posts)} new posts ({len(new_rows)} photos), {skipped} posts without a tag or photos")
     if args.dry_run or not added_posts:
         return
-    murals["murals"] = new_rows + murals.get("murals", [])   # newest first
-    write_json(murals_path, murals, 1)
+    inbox["photos"] = new_rows + inbox.get("photos", [])   # newest first
+    write_json(inbox_path, inbox, 1)
     seen["added"] = sorted(done | set(added_posts))
     write_json(seen_path, seen, 1)
 

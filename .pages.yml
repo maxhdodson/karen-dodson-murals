@@ -40,6 +40,47 @@ content:
           - name: cover
             label: Cover photo for its category
             type: boolean
+          - name: hidden
+            label: Hide from the site
+            type: boolean
+
+  - name: inbox
+    label: New from Facebook
+    type: file
+    path: content/inbox.json
+    fields:
+      - name: photos
+        label: "New photos from Facebook. Pick a category and switch on Show on site, or pick Don't add."
+        type: object
+        list: true
+        fields:
+          - name: image
+            label: Photo
+            type: image
+            readonly: true
+          - name: suggested
+            label: Suggested (from the post's #tag)
+            type: string
+            readonly: true
+          - name: category
+            label: Category
+            type: select
+            options:
+              values: ["To sort", "Nurseries", "Superheroes", "Jungle & safari", "Sports", "Paris", "Under the sea", "Disney favorites", "Stripes", "Schools", "Storybook characters", "Modern murals", "Castles", "Words & names", "Skies & stars", "Teen rooms", "Dr. Seuss", "Abstract paintings", "Don't add"]
+          - name: show
+            label: Show on site
+            type: boolean
+          - name: cover
+            label: Cover photo for its category
+            type: boolean
+          - name: posted
+            label: Posted on Facebook
+            type: string
+            readonly: true
+          - name: link
+            label: Facebook post
+            type: string
+            readonly: true
 
   - name: site
     label: About me & contact

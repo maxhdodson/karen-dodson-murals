@@ -12,7 +12,7 @@
     fetch(root + "content/site.json").then((r) => r.json()),
     fetch(root + "content/murals.json").then((r) => r.json()),
   ]);
-  const murals = (data.murals || []).filter((m) => m && m.image && m.category);
+  const murals = (data.murals || []).filter((m) => m && m.image && m.category && !m.hidden);   // hidden: never shown
   const cats = (site.categories || []).filter((c) => murals.some((m) => m.category === c));
   const pageCat = cats.find((c) => slug(c) === document.body.dataset.category);
 

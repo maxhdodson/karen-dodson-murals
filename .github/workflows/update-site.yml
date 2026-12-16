@@ -1,5 +1,6 @@
 # Keeps the site up to date on its own:
-#  - every morning: adds Karen's new tagged Facebook photo posts (tools/facebook_sync.py)
+#  - every morning: puts Karen's new tagged Facebook photos in "New from Facebook" (tools/facebook_sync.py)
+#  - after she sorts them in the editor: moves the ones she picked into the gallery (tools/sort_inbox.py)
 #  - after Karen changes her category list (a Pages CMS save): remakes the category pages (tools/make_pages.py)
 # With no FB_PAGE_TOKEN secret set, it finds nothing to change and ends quietly (no commit).
 # Run it by hand: GitHub → Actions → "Update site" → Run workflow.
@@ -13,6 +14,7 @@ on:
     branches: [main]
     paths:
       - "content/site.json"
+      - "content/inbox.json"
 
 permissions:
   contents: write
@@ -37,6 +39,9 @@ jobs:
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
         run: python tools/facebook_sync.py
 
+      - name: Move sorted Facebook photos into the gallery
+        run: python tools/sort_inbox.py
+
       - name: Make the category pages
         run: python tools/make_pages.py
 
@@ -45,8 +50,9 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add content images/facebook 2>/dev/null || git add content
-          for d in */; do [ -f "$d.category-page" ] && git add "$d"; done
+          git add content
+          if [ -d images/facebook ]; then git add -A images/facebook; fi
+          for d in */; do if [ -f "$d.category-page" ]; then git add "$d"; fi; done
           git add -u .
           if git diff --cached --quiet; then
             echo "Nothing new."
