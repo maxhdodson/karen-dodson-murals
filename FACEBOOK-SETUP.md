@@ -81,21 +81,26 @@ Don't paste the token into chats, emails or files. It goes only into GitHub, nex
 |---|---|
 | #nursery | Nurseries |
 | #superheroes | Superheroes |
-| #jungle, #safari | Jungle & safari |
+| #jungle, #safari | Jungle & Safari |
 | #sports | Sports |
 | #paris | Paris |
-| #underthesea, #ocean | Under the sea |
-| #disney | Animated movie favorites |
+| #underthesea, #ocean | Under the Sea |
+| #disney | Animated Movie Characters |
 | #stripes | Stripes |
 | #school | Schools |
-| #storybook | Storybook characters |
-| #modern | Modern murals |
+| #storybook, #literary | Literary Characters |
+| #modern | Modern Murals |
 | #castle | Castles |
-| #words, #names | Words & names |
-| #sky, #stars | Skies & stars |
-| #teen | Teen rooms |
+| #words, #names, #quotes | Words and Quotes |
+| #sky, #stars | Skies & Stars |
+| #teen | Teen Rooms |
 | #seuss, #drseuss | Dr. Seuss |
-| #abstract | Abstract paintings |
+| #abstract | Abstract Paintings |
+| #illustrative | Illustrative Paintings |
+| #restaurant, #restaurants | Restaurants |
+| #corporate, #office | Corporate |
+| #medical, #hospital | Medical |
+| #sculpture, #sculptures | Sculptures |
 
 She can change this list herself: editor → **About me & contact → Photo tags**.
 - **Remove a photo** from the site: delete it in the editor → Murals, or switch on **Hide from the site** to keep it but not show it. A photo she removed won't come back.

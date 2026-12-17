@@ -37,10 +37,11 @@
     if (img.complete && img.naturalWidth) measure(); else img.addEventListener("load", measure, { once: true });
   }
 
-  const [site, data, sizes] = await Promise.all([
+  const [site, data, sizes, groupData] = await Promise.all([
     fetch(root + "content/site.json").then((r) => r.json()),
     fetch(root + "content/murals.json").then((r) => r.json()),
     fetch(root + "content/images.json").then((r) => r.json()).catch(() => ({})),
+    fetch(root + "content/groups.json").then((r) => r.json()).catch(() => ({})),
   ]);
 
   // Lighter copies (tools/make_web_images.py): phones get the 1200 px one, laptops the 2000 px
@@ -66,10 +67,18 @@
   };
   const murals = (data.murals || []).filter((m) => m && m.image && m.category && !m.hidden);   // hidden: never shown
   const cats = (site.categories || []).filter((c) => murals.some((m) => m.category === c));
+  // Groups (Max, 17 Dec 2026): a group such as "Canvas Paintings" gets one cover on the home page
+  // and its own page with one cover per category in it (content/groups.json).
+  const groups = (groupData.groups || [])
+    .map((g) => ({ name: g.name, cats: (g.categories || []).filter((c) => cats.includes(c)) }))
+    .filter((g) => g.name && g.cats.length);
+  const groupOf = (c) => groups.find((g) => g.cats.includes(c));
+  const pageGroup = groups.find((g) => slug(g.name) === document.body.dataset.category);
   const pageCat = cats.find((c) => slug(c) === document.body.dataset.category);
 
   // Words
-  document.title = pageCat ? `${pageCat} · ${site.name}` : site.name;
+  const pageName = pageCat || (pageGroup && pageGroup.name);
+  document.title = pageName ? `${pageName} · ${site.name}` : site.name;
   if ($("name")) $("name").textContent = site.name;
   if ($("note")) $("note").textContent = site.note || "";
   if ($("where")) $("where").textContent = site.where || "";
@@ -111,23 +120,44 @@
   const label = (m) => (m.title ? `<i>${esc(m.title)}</i>` : "") + `<span>${esc(m.category)}</span>`;
   const hang = $("hang");
 
+  const coverFor = (c) => { const inCat = murals.filter((m) => m.category === c); return inCat.find((m) => m.cover) || inCat[0]; };
+  const coverLink = (name, cover) => `<a class="cover" href="${root}${slug(name)}/">
+        <img ${pic(cover.image)} alt="" loading="lazy">
+        <span class="cover-name">${esc(name)}</span></a>`;
+
+  if (pageGroup) {
+    // Group page: one cover per category in the group.
+    $("cat-h").textContent = pageGroup.name;
+    hang.className = "covers";
+    hang.innerHTML = pageGroup.cats.map((c) => coverLink(c, coverFor(c))).join("");
+    return;
+  }
+
   if (!pageCat) {
-    // Home: the featured photo at the top, then one cover per category.
+    // Home: the featured photo at the top, then one cover per category (one per group).
     const hero = murals.find((m) => m.featured) || murals[0];
     if (hero) {
       setPic($("hero-photo"), hero.image, 0);   // always full width
       $("hero-photo").alt = hero.title || hero.category;
       tintForTitle($("hero-photo"));
     }
+    const done = new Set();
     hang.innerHTML = cats.map((c) => {
-      const inCat = murals.filter((m) => m.category === c);
-      const cover = inCat.find((m) => m.cover) || inCat[0];
-      return `<a class="cover" href="${root}${slug(c)}/">
-        <img ${pic(cover.image)} alt="" loading="lazy">
-        <span class="cover-name">${esc(c)}</span></a>`;
+      const g = groupOf(c);
+      if (!g) return coverLink(c, coverFor(c));
+      if (done.has(g.name)) return "";
+      done.add(g.name);
+      return coverLink(g.name, coverFor(g.cats[0]));
     }).join("");
     return;
   }
+
+  // A category inside a group: its back links go to the group's page.
+  const parent = groupOf(pageCat);
+  if (parent) document.querySelectorAll("a.back").forEach((a) => {
+    a.href = `${root}${slug(parent.name)}/`;
+    a.textContent = `← ${parent.name}`;
+  });
 
   // Category page: every photo in this category, big, one after another.
   $("cat-h").textContent = pageCat;

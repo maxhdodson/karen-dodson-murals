@@ -71,6 +71,12 @@ TEMPLATE = """<!DOCTYPE html>
 def main():
     site = json.loads((ROOT / "content/site.json").read_text(encoding="utf-8"))
     wanted = {slug(c): c for c in site.get("categories", [])}
+    # Group pages (content/groups.json, e.g. "Canvas Paintings"): same page; site.js fills it with covers.
+    groups_file = ROOT / "content/groups.json"
+    if groups_file.exists():
+        for g in json.loads(groups_file.read_text(encoding="utf-8")).get("groups", []):
+            if g.get("name"):
+                wanted[slug(g["name"])] = g["name"]
     for d in ROOT.iterdir():
         if d.is_dir() and (d / ".category-page").exists() and d.name not in wanted:
             shutil.rmtree(d)
@@ -80,7 +86,7 @@ def main():
         (d / ".category-page").write_text("made by tools/make_pages.py\n", encoding="utf-8")
         html = TEMPLATE.replace("{name}", name.replace("&", "&amp;")).replace("{slug}", s)
         (d / "index.html").write_text(html, encoding="utf-8", newline="\n")
-    print(f"{len(wanted)} category pages")
+    print(f"{len(wanted)} category and group pages")
 
 if __name__ == "__main__":
     main()

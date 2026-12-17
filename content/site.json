@@ -12,21 +12,26 @@
   "categories": [
     "Nurseries",
     "Superheroes",
-    "Jungle & safari",
+    "Jungle & Safari",
     "Sports",
     "Paris",
-    "Under the sea",
-    "Animated movie favorites",
+    "Under the Sea",
+    "Animated Movie Characters",
     "Stripes",
     "Schools",
-    "Storybook characters",
-    "Modern murals",
+    "Literary Characters",
+    "Modern Murals",
     "Castles",
-    "Words & names",
-    "Skies & stars",
-    "Teen rooms",
+    "Words and Quotes",
+    "Skies & Stars",
+    "Teen Rooms",
     "Dr. Seuss",
-    "Abstract paintings"
+    "Abstract Paintings",
+    "Illustrative Paintings",
+    "Restaurants",
+    "Corporate",
+    "Medical",
+    "Sculptures"
   ],
   "facebookTags": [
     {
@@ -47,11 +52,11 @@
     },
     {
       "tag": "jungle",
-      "category": "Jungle & safari"
+      "category": "Jungle & Safari"
     },
     {
       "tag": "safari",
-      "category": "Jungle & safari"
+      "category": "Jungle & Safari"
     },
     {
       "tag": "sports",
@@ -63,15 +68,15 @@
     },
     {
       "tag": "underthesea",
-      "category": "Under the sea"
+      "category": "Under the Sea"
     },
     {
       "tag": "ocean",
-      "category": "Under the sea"
+      "category": "Under the Sea"
     },
     {
       "tag": "disney",
-      "category": "Animated movie favorites"
+      "category": "Animated Movie Characters"
     },
     {
       "tag": "stripes",
@@ -87,11 +92,11 @@
     },
     {
       "tag": "storybook",
-      "category": "Storybook characters"
+      "category": "Literary Characters"
     },
     {
       "tag": "modern",
-      "category": "Modern murals"
+      "category": "Modern Murals"
     },
     {
       "tag": "castle",
@@ -103,23 +108,23 @@
     },
     {
       "tag": "words",
-      "category": "Words & names"
+      "category": "Words and Quotes"
     },
     {
       "tag": "names",
-      "category": "Words & names"
+      "category": "Words and Quotes"
     },
     {
       "tag": "sky",
-      "category": "Skies & stars"
+      "category": "Skies & Stars"
     },
     {
       "tag": "stars",
-      "category": "Skies & stars"
+      "category": "Skies & Stars"
     },
     {
       "tag": "teen",
-      "category": "Teen rooms"
+      "category": "Teen Rooms"
     },
     {
       "tag": "drseuss",
@@ -131,7 +136,51 @@
     },
     {
       "tag": "abstract",
-      "category": "Abstract paintings"
+      "category": "Abstract Paintings"
+    },
+    {
+      "tag": "quotes",
+      "category": "Words and Quotes"
+    },
+    {
+      "tag": "literary",
+      "category": "Literary Characters"
+    },
+    {
+      "tag": "illustrative",
+      "category": "Illustrative Paintings"
+    },
+    {
+      "tag": "restaurant",
+      "category": "Restaurants"
+    },
+    {
+      "tag": "restaurants",
+      "category": "Restaurants"
+    },
+    {
+      "tag": "corporate",
+      "category": "Corporate"
+    },
+    {
+      "tag": "office",
+      "category": "Corporate"
+    },
+    {
+      "tag": "medical",
+      "category": "Medical"
+    },
+    {
+      "tag": "hospital",
+      "category": "Medical"
+    },
+    {
+      "tag": "sculpture",
+      "category": "Sculptures"
+    },
+    {
+      "tag": "sculptures",
+      "category": "Sculptures"
     }
   ],
   "googleAnalyticsId": "",

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Literary Characters · Karen Dodson Murals</title>
+  <meta name="description" content="Literary Characters: photos of my work. Karen Dodson, mural painter in Frisco, Texas.">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&family=Instrument+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-root="../" data-category="literary-characters">
+  <a class="skip" href="#hang">Skip to the photos</a>
+  <header class="top">
+    <a class="top-name" href="../">Karen Dodson Murals</a>
+    <nav aria-label="Sections"><a href="../#gallery">Gallery</a><a href="../#about">About</a><a href="#contact">Contact</a></nav>
+  </header>
+
+  <main>
+    <div class="cat-top">
+      <a class="back" href="../#gallery">← All my work</a>
+      <h1 id="cat-h">Literary Characters</h1>
+    </div>
+    <section class="cat-work" aria-labelledby="cat-h">
+      <div class="hang" id="hang"></div>
+    </section>
+    <p class="cat-next"><a class="back" href="../#gallery">← All my work</a></p>
+
+    <section id="contact" class="contact on-dark" aria-labelledby="contact-h">
+      <h2 id="contact-h">Tell me about your wall</h2>
+      <a class="big-mail" id="email-big" href="#"></a>
+      <p class="contact-more"><a id="call" href="#"></a><a id="fb" href="#" target="_blank" rel="noopener">Facebook</a><a id="ig" href="#" target="_blank" rel="noopener">Instagram</a><a id="tt" href="#" target="_blank" rel="noopener">Thumbtack</a></p>
+      <form class="form" id="form" method="POST" hidden>
+        <label>Your name <input name="name" required autocomplete="name"></label>
+        <label>Your email <input name="email" type="email" required autocomplete="email"></label>
+        <label>Your wall: which room, how big, any ideas <textarea name="message" rows="5" required></textarea></label>
+        <button class="btn" type="submit">Send</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="foot on-dark"><p>© <span id="year"></span> Karen Dodson Murals</p></footer>
+
+  <dialog class="viewer" id="viewer" aria-label="Photo, larger">
+    <button class="viewer-close" id="viewer-close" aria-label="Close">×</button>
+    <img id="viewer-img" alt="">
+    <p class="viewer-label" id="viewer-cap"></p>
+  </dialog>
+
+  <script src="../js/site.js"></script>
+</body>
+</html>
