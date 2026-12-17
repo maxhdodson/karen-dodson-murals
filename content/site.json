@@ -10,28 +10,28 @@
   "instagram": "https://www.instagram.com/karendodsonmurals/",
   "thumbtack": "https://www.thumbtack.com/tx/frisco/mural-painter/karen-dodson-murals/service/244748016901170177",
   "categories": [
-    "Nurseries",
-    "Superheroes",
-    "Jungle & Safari",
-    "Sports",
-    "Paris",
-    "Under the Sea",
+    "Restaurants",
     "Animated Movie Characters",
-    "Stripes",
-    "Schools",
-    "Literary Characters",
+    "Nurseries",
     "Modern Murals",
-    "Castles",
+    "Superheroes",
     "Words & Quotes",
     "Skies & Stars",
+    "Literary Characters",
+    "Under the Sea",
+    "Schools",
+    "Castles",
     "Teen Rooms",
     "Abstract Paintings",
     "Illustrative Paintings",
-    "Restaurants",
     "Corporate",
+    "Jungle & Safari",
+    "Sports",
     "Medical",
-    "Sculptures",
-    "Landscapes"
+    "Landscapes",
+    "Stripes",
+    "Paris",
+    "Sculptures"
   ],
   "facebookTags": [
     {
@@ -190,7 +190,5 @@
       "tag": "landscapes",
       "category": "Landscapes"
     }
-  ],
-  "googleAnalyticsId": "",
-  "formspreeId": ""
+  ]
 }
