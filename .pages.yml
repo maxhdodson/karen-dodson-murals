@@ -32,11 +32,6 @@ content:
         type: object
         list: true
         fields:
-          - name: title
-            label: Name of this mural
-            description: "Shows under the photo, in italics. Leave it blank for no name."
-            type: string
-            required: false
           - name: category
             label: Which page it goes on
             type: select
@@ -54,10 +49,6 @@ content:
             description: "Give every photo of the same mural the same name, for example 'Nemo room'. The site shows the one highest in this list, and visitors use the arrows to see the rest. Leave it blank for a photo on its own."
             type: string
             required: false
-          - name: caption
-            label: A few words about it
-            description: "Shows when someone opens the photo, after its name."
-            type: text
           - name: featured
             label: Use as the big photo on the home page
             description: "Turn this on for one photo only. If more than one is on, the highest one in the list is used."
