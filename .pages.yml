@@ -1,40 +1,44 @@
 # Pages CMS config (https://pagescms.org). Lets Karen edit the site from a web page:
 # upload a photo, pick a category, write a caption. Saving commits to the repo, and the site updates.
-# Syntax checked against Pages CMS docs from memory: [Unverified] until the first real login test.
+# Labels and help text: Writing lane review docs/writing/reviews/2026-12-16-karen-site.md (Part 1, E1-E40).
+# description:, { value, label } select options and list collapsible checked against the Pages CMS docs, 16 Dec 2026.
+# Keep name: keys, category values, "To sort" and "Don't add" as they are: tools/sort_inbox.py and the site depend on them.
 
 # Named photo folders (Max, 16 Dec 2026): the editor only previews a photo that sits in the folder its
 # field points to, so the Instagram photos (images/facebook) and the gallery (images/work) need their own.
 media:
   - name: uploads
-    label: My uploads
+    label: Photos I uploaded
     input: images/uploads
     output: images/uploads
   - name: instagram
-    label: Instagram photos
+    label: Photos from Instagram
     input: images/facebook
     output: images/facebook
   - name: allphotos
-    label: All photos
+    label: All photos on the site
     input: images
     output: images
 
 content:
   - name: murals
-    label: Murals
+    label: My murals (on the site now)
     type: file
     path: content/murals.json
     fields:
       - name: murals
-        label: Murals (top of the list shows first)
+        label: My murals
+        description: "Every photo on the site. The one at the top of the list shows first. Changes go live a few minutes after you press **Save**."
         type: object
         list: true
         fields:
           - name: title
-            label: Title
+            label: Name of this mural
+            description: "Shows under the photo, in italics. Leave it blank for no name."
             type: string
             required: false
           - name: category
-            label: Category
+            label: Which page it goes on
             type: select
             required: true
             options:
@@ -46,27 +50,34 @@ content:
             options:
               media: allphotos
           - name: caption
-            label: Caption
+            label: A few words about it
+            description: "Shows when someone opens the photo, after its name."
             type: text
           - name: featured
-            label: Big photo at the top of the page
+            label: Use as the big photo on the home page
+            description: "Turn this on for one photo only. If more than one is on, the highest one in the list is used."
             type: boolean
           - name: cover
-            label: Cover photo for its category
+            label: Use as the picture for its page on the home page
+            description: "The home page shows one picture for each page (Nurseries, Castles…). Turn this on for one photo per page."
             type: boolean
           - name: hidden
-            label: Hide from the site
+            label: Hide this photo
+            description: "It stays here, but no one sees it on the site. Turn it off to show it again."
             type: boolean
 
   - name: inbox
-    label: New photos
+    label: New photos from Instagram
     type: file
     path: content/inbox.json
     fields:
       - name: photos
-        label: "New photos from your Instagram. Pick a category and switch on Show on site, or pick Don't add."
+        label: Photos waiting for you
+        description: "These came from your Instagram. Nothing here is on your site yet. For each photo, either pick the page it goes on and turn on **Put it on my site**, or pick **Don't use this photo**. Then press **Save**. Photos you put on the site leave this list and show up on the site a few minutes later. Photos you skip stay here for later."
         type: object
-        list: true
+        list:
+          collapsible:
+            collapsed: false
         fields:
           - name: image
             label: Photo
@@ -75,26 +86,47 @@ content:
             options:
               media: instagram
           - name: suggested
-            label: Suggested (from a #tag in the caption)
+            label: My guess for the page
+            description: "From a #tag in your Instagram post. Blank if there was no tag. It's only a guess: you choose the page below."
             type: string
             readonly: true
           - name: category
-            label: Category
+            label: Which page it goes on
             type: select
             options:
-              values: ["To sort", "Nurseries", "Superheroes", "Jungle & safari", "Sports", "Paris", "Under the sea", "Disney favorites", "Stripes", "Schools", "Storybook characters", "Modern murals", "Castles", "Words & names", "Skies & stars", "Teen rooms", "Dr. Seuss", "Abstract paintings", "Don't add"]
+              values:
+                - { value: "To sort", label: "Not decided yet" }
+                - "Nurseries"
+                - "Superheroes"
+                - "Jungle & safari"
+                - "Sports"
+                - "Paris"
+                - "Under the sea"
+                - "Disney favorites"
+                - "Stripes"
+                - "Schools"
+                - "Storybook characters"
+                - "Modern murals"
+                - "Castles"
+                - "Words & names"
+                - "Skies & stars"
+                - "Teen rooms"
+                - "Dr. Seuss"
+                - "Abstract paintings"
+                - { value: "Don't add", label: "Don't use this photo (removes it from this list)" }
           - name: show
-            label: Show on site
+            label: Put it on my site
+            description: "Turn this on, pick a page above, then press **Save**."
             type: boolean
           - name: cover
-            label: Cover photo for its category
+            label: Also use it as the picture for that page on the home page
             type: boolean
           - name: posted
-            label: Posted on
+            label: Date you posted it
             type: string
             readonly: true
           - name: link
-            label: The post
+            label: Link to the Instagram post
             type: string
             readonly: true
 
@@ -103,30 +135,32 @@ content:
     type: file
     path: content/site.json
     fields:
-      - { name: name, label: Name, type: string }
-      - { name: where, label: "Where I paint (town, state)", type: string }
-      - { name: note, label: Short line under my name (what I paint), type: string }
-      - { name: bio, label: "About me (leave a blank line between paragraphs)", type: text }
+      - { name: name, label: My business name, description: "Shows at the top of every page and in the browser tab.", type: string }
+      - { name: where, label: "My town and state", description: "For example: Frisco, Texas", type: string }
+      - { name: note, label: Short line under my name, description: "A few words on what you paint. For example: Murals & paintings", type: string }
+      - { name: bio, label: About me, description: "Leave an empty line between paragraphs.", type: text }
       - { name: photoOfKaren, label: Photo of me, type: image, options: { media: allphotos } }
-      - { name: email, label: Email, type: string }
+      - { name: email, label: Email, description: "Where people's messages go.", type: string }
       - { name: phone, label: Phone, type: string }
-      - { name: facebook, label: Facebook page link, type: string }
-      - { name: instagram, label: Instagram link, type: string }
-      - { name: thumbtack, label: Thumbtack page link, type: string }
+      - { name: facebook, label: Link to my Facebook page, description: "Copy it from the address bar when your page is open.", type: string }
+      - { name: instagram, label: Link to my Instagram, description: "Copy it from the address bar when your page is open.", type: string }
+      - { name: thumbtack, label: Link to my Thumbtack page, description: "Copy it from the address bar when your page is open.", type: string }
       - name: categories
-        label: Categories (the order of the filter words)
+        label: My pages, in order
+        description: "The order they show on the home page. To add, rename or remove a page, ask Max first. The photo lists use these exact names."
         type: string
         list: true
       - name: facebookTags
-        label: "Photo tags (a #tag in an Instagram caption suggests this category)"
+        label: "Instagram #tags"
+        description: "When an Instagram post has one of these #tags, the New photos screen guesses that page for it."
         type: object
         list: true
         fields:
-          - { name: tag, label: "Tag (without the #)", type: string }
+          - { name: tag, label: "Tag", description: "Type it without the #. For example: nursery", type: string }
           - name: category
-            label: Category
+            label: Page it suggests
             type: select
             options:
               values: ["Nurseries", "Superheroes", "Jungle & safari", "Sports", "Paris", "Under the sea", "Disney favorites", "Stripes", "Schools", "Storybook characters", "Modern murals", "Castles", "Words & names", "Skies & stars", "Teen rooms", "Dr. Seuss", "Abstract paintings"]
-      - { name: googleAnalyticsId, label: "Google Analytics ID (Max fills this in)", type: string }
-      - { name: formspreeId, label: "Contact form ID (optional, Max fills this in)", type: string }
+      - { name: googleAnalyticsId, label: "For Max: Google Analytics ID", description: "Leave this alone.", type: string }
+      - { name: formspreeId, label: "For Max: contact form ID", description: "Leave this alone.", type: string }

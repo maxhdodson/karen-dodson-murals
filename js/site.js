@@ -144,7 +144,8 @@
     v.removeAttribute("srcset"); v.removeAttribute("sizes");
     v.src = src(m.image);                    // the full-size original
     $("viewer-img").alt = m.title || pageCat;
-    $("viewer-cap").innerHTML = m.title ? `<i>${esc(m.title)}</i>${m.caption ? ` · ${esc(m.caption)}` : ""}` : "";
+    // Name in italics, then the caption; a caption with no name shows on its own (Writing lane F2, 16 Dec 2026).
+    $("viewer-cap").innerHTML = [m.title ? `<i>${esc(m.title)}</i>` : "", m.caption ? esc(m.caption) : ""].filter(Boolean).join(" · ");
     viewer.showModal();
   });
   $("viewer-close").addEventListener("click", () => viewer.close());
