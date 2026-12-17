@@ -66,7 +66,9 @@
     }
   };
   const murals = (data.murals || []).filter((m) => m && m.image && m.category && !m.hidden);   // hidden: never shown
-  const cats = (site.categories || []).filter((c) => murals.some((m) => m.category === c));
+  // "Also show on" (Max, 17 Dec 2026): a photo can show on more pages than its own (alsoOn: a list of page names).
+  const onPage = (m, c) => m.category === c || (Array.isArray(m.alsoOn) && m.alsoOn.includes(c));
+  const cats = (site.categories || []).filter((c) => murals.some((m) => onPage(m, c)));
   // Groups (Max, 17 Dec 2026): a group such as "Canvas Paintings" gets one cover on the home page
   // and its own page with one cover per category in it (content/groups.json).
   const groups = (groupData.groups || [])
@@ -120,7 +122,10 @@
   const label = (m) => (m.title ? `<i>${esc(m.title)}</i>` : "") + `<span>${esc(m.category)}</span>`;
   const hang = $("hang");
 
-  const coverFor = (c) => { const inCat = murals.filter((m) => m.category === c); return inCat.find((m) => m.cover) || inCat[0]; };
+  const coverFor = (c) => {
+    const own = murals.filter((m) => m.category === c);
+    return own.find((m) => m.cover) || own[0] || murals.find((m) => onPage(m, c));
+  };
   const coverLink = (name, cover) => `<a class="cover" href="${root}${slug(name)}/">
         <img ${pic(cover.image, 0, "(min-width: 900px) 33vw, 50vw")} alt="" loading="lazy">
         <span class="cover-name">${esc(name)}</span></a>`;
@@ -163,7 +168,7 @@
   // Projects (Max, 17 Dec 2026): photos with the same "project" name in one category show as one
   // photo (the first); the viewer then steps through all of them.
   $("cat-h").textContent = pageCat;
-  const shown = murals.filter((m) => m.category === pageCat);
+  const shown = murals.filter((m) => onPage(m, pageCat));
   const proj = (m) => String(m.project || "").trim();
   const setOf = (m) => (proj(m) ? shown.filter((x) => proj(x) === proj(m)) : [m]);
   const firsts = shown.filter((m) => !proj(m) || setOf(m)[0] === m);

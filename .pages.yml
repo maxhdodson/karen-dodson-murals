@@ -33,10 +33,18 @@ content:
         list: true
         fields:
           - name: category
-            label: Which page it goes on
+            label: Main page for this photo
             type: select
             required: true
             options:
+              values: ["Nurseries", "Superheroes", "Jungle & Safari", "Sports", "Paris", "Under the Sea", "Animated Movie Characters", "Stripes", "Schools", "Literary Characters", "Modern Murals", "Castles", "Words & Quotes", "Skies & Stars", "Teen Rooms", "Abstract Paintings", "Illustrative Paintings", "Restaurants", "Corporate", "Medical", "Sculptures", "Landscapes"]
+          - name: alsoOn
+            label: Also show it on these pages
+            description: "Pick more pages for this photo, if you like. Leave it empty and it shows only on its main page."
+            type: select
+            required: false
+            options:
+              multiple: true
               values: ["Nurseries", "Superheroes", "Jungle & Safari", "Sports", "Paris", "Under the Sea", "Animated Movie Characters", "Stripes", "Schools", "Literary Characters", "Modern Murals", "Castles", "Words & Quotes", "Skies & Stars", "Teen Rooms", "Abstract Paintings", "Illustrative Paintings", "Restaurants", "Corporate", "Medical", "Sculptures", "Landscapes"]
           - name: image
             label: Photo
