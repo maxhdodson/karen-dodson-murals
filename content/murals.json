@@ -2,6 +2,33 @@
  "murals": [
   {
    "title": "",
+   "category": "Disney favorites",
+   "image": "images/facebook/ig-18450701542180231-1.jpg",
+   "caption": "",
+   "featured": false,
+   "cover": false,
+   "hidden": false
+  },
+  {
+   "title": "",
+   "category": "Disney favorites",
+   "image": "images/facebook/ig-18450701542180231-3.jpg",
+   "caption": "",
+   "featured": false,
+   "cover": false,
+   "hidden": false
+  },
+  {
+   "title": "",
+   "category": "Disney favorites",
+   "image": "images/facebook/ig-18450701542180231-4.jpg",
+   "caption": "",
+   "featured": false,
+   "cover": false,
+   "hidden": false
+  },
+  {
+   "title": "",
    "category": "Nurseries",
    "image": "images/work/nurseries/01.jpg",
    "caption": "",
