@@ -140,6 +140,7 @@
    "title": "",
    "category": "Nurseries",
    "image": "images/work/nurseries/03.jpg",
+   "project": "Nurseries 2",
    "caption": "",
    "featured": false,
    "cover": false
@@ -148,6 +149,7 @@
    "title": "",
    "category": "Nurseries",
    "image": "images/work/nurseries/04.jpg",
+   "project": "Nurseries 2",
    "caption": "",
    "featured": false,
    "cover": false
@@ -424,6 +426,24 @@
    "title": "",
    "category": "Jungle & Safari",
    "image": "images/work/jungle-and-safari/12.jpg",
+   "caption": "",
+   "featured": false,
+   "cover": false
+  },
+  {
+   "title": "",
+   "category": "Jungle & Safari",
+   "image": "images/work/nurseries/03.jpg",
+   "project": "Jungle & Safari 3",
+   "caption": "",
+   "featured": false,
+   "cover": false
+  },
+  {
+   "title": "",
+   "category": "Jungle & Safari",
+   "image": "images/work/nurseries/04.jpg",
+   "project": "Jungle & Safari 3",
    "caption": "",
    "featured": false,
    "cover": false
