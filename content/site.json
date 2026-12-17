@@ -25,7 +25,6 @@
     "Words & Quotes",
     "Skies & Stars",
     "Teen Rooms",
-    "Dr. Seuss",
     "Abstract Paintings",
     "Illustrative Paintings",
     "Restaurants",
@@ -129,11 +128,11 @@
     },
     {
       "tag": "drseuss",
-      "category": "Dr. Seuss"
+      "category": "Literary Characters"
     },
     {
       "tag": "seuss",
-      "category": "Dr. Seuss"
+      "category": "Literary Characters"
     },
     {
       "tag": "abstract",

@@ -88,13 +88,12 @@ Don't paste the token into chats, emails or files. It goes only into GitHub, nex
 | #disney | Animated Movie Characters |
 | #stripes | Stripes |
 | #school | Schools |
-| #storybook, #literary | Literary Characters |
+| #storybook, #literary, #seuss, #drseuss | Literary Characters |
 | #modern | Modern Murals |
 | #castle | Castles |
 | #words, #names, #quotes | Words & Quotes |
 | #sky, #stars | Skies & Stars |
 | #teen | Teen Rooms |
-| #seuss, #drseuss | Dr. Seuss |
 | #abstract | Abstract Paintings |
 | #illustrative | Illustrative Paintings |
 | #restaurant, #restaurants | Restaurants |
