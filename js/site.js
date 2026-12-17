@@ -48,14 +48,14 @@
   // (Max, 16 Dec 2026). The full-size original opens when a photo is tapped (viewer).
   // Pictures are one column: full width, and on laptops at most 88% of the screen height,
   // so `sizes` says how wide each one really shows.
-  const pic = (p, vh = 88) => {
+  const pic = (p, vh = 88, sizesAttr) => {
     const e = sizes[p];
     if (!e || !e.web || !e.web.length) return `src="${esc(src(p))}"`;
     const set = e.web.map(([f, w]) => `${src(f)} ${w}w`);
     if (e.web.length < 2) set.push(`${src(p)} ${e.w}w`);   // original under ~2200 px stands in for the 2000 copy
     const fit = vh ? `(min-width: 900px) min(100vw, ${((vh * e.w) / e.h).toFixed(1)}vh), ` : "";
     return `src="${esc(src(e.web[e.web.length - 1][0]))}" srcset="${esc(set.join(", "))}" ` +
-      `sizes="${fit}100vw" width="${e.w}" height="${e.h}"`;
+      `sizes="${sizesAttr || fit + "100vw"}" width="${e.w}" height="${e.h}"`;
   };
   const setPic = (img, p, vh) => {
     const t = document.createElement("template");
@@ -122,7 +122,7 @@
 
   const coverFor = (c) => { const inCat = murals.filter((m) => m.category === c); return inCat.find((m) => m.cover) || inCat[0]; };
   const coverLink = (name, cover) => `<a class="cover" href="${root}${slug(name)}/">
-        <img ${pic(cover.image)} alt="" loading="lazy">
+        <img ${pic(cover.image, 0, "50vw")} alt="" loading="lazy">
         <span class="cover-name">${esc(name)}</span></a>`;
 
   if (pageGroup) {
