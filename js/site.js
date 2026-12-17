@@ -192,7 +192,7 @@
     v.alt = m.title || pageCat;
     // Name in italics, then the caption; a caption with no name shows on its own (Writing lane F2, 16 Dec 2026).
     const words = [m.title ? `<i>${esc(m.title)}</i>` : "", m.caption ? esc(m.caption) : ""].filter(Boolean).join(" · ");
-    $("viewer-cap").innerHTML = words + (set.length > 1 ? `<span>${at + 1} / ${set.length}</span>` : "");
+    $("viewer-cap").innerHTML = words + (set.length > 1 ? `<span>${at + 1} of ${set.length}</span>` : "");
     prev.hidden = next.hidden = set.length < 2;
   };
   hang.addEventListener("click", (e) => {

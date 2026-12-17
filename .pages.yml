@@ -50,8 +50,8 @@ content:
             options:
               media: allphotos
           - name: project
-            label: Part of a project
-            description: "To show several photos of one mural as one, give them all the same name here, for example 'Nemo room'. The site shows the first one, and visitors tap through the rest. Leave it blank for a photo on its own."
+            label: Group with other photos of this mural
+            description: "Give every photo of the same mural the same name, for example 'Nemo room'. The site shows the one highest in this list, and visitors use the arrows to see the rest. Leave it blank for a photo on its own."
             type: string
             required: false
           - name: caption
