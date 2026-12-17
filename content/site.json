@@ -31,7 +31,8 @@
     "Restaurants",
     "Corporate",
     "Medical",
-    "Sculptures"
+    "Sculptures",
+    "Landscapes"
   ],
   "facebookTags": [
     {
@@ -181,6 +182,14 @@
     {
       "tag": "sculptures",
       "category": "Sculptures"
+    },
+    {
+      "tag": "landscape",
+      "category": "Landscapes"
+    },
+    {
+      "tag": "landscapes",
+      "category": "Landscapes"
     }
   ],
   "googleAnalyticsId": "",

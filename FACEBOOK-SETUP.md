@@ -101,6 +101,7 @@ Don't paste the token into chats, emails or files. It goes only into GitHub, nex
 | #corporate, #office | Corporate |
 | #medical, #hospital | Medical |
 | #sculpture, #sculptures | Sculptures |
+| #landscape, #landscapes | Landscapes |
 
 She can change this list herself: editor → **About me & contact → Photo tags**.
 - **Remove a photo** from the site: delete it in the editor → Murals, or switch on **Hide from the site** to keep it but not show it. A photo she removed won't come back.
