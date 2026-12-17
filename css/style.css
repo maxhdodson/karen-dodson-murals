@@ -215,7 +215,7 @@ h2 { font-size: clamp(1.9rem, 6vw, 2.9rem); line-height: 1.1; }
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
 
-/* Category covers on the home page: two columns so more pages show at once (Max, 17 Dec 2026;
+/* Category covers on the home page: 2 columns on phones, 3 on laptops (Max, 17 Dec 2026;
    was one big photo per row, 15 Dec 2026). Every cover is cropped to the same shape so the rows line up;
    the full, uncropped photos are on each category page. */
 .covers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.5rem, 4vw, 3rem) clamp(.75rem, 3vw, 2.5rem); margin-top: clamp(2rem, 6vw, 3.5rem); }
@@ -223,6 +223,7 @@ h2 { font-size: clamp(1.9rem, 6vw, 2.9rem); line-height: 1.1; }
 .cover img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; background: var(--wall-2); transition: opacity .25s; }
 .cover:hover img { opacity: .92; }
 .cover-name { display: block; margin-top: .6rem; font-family: var(--display); font-weight: 300; font-size: clamp(1.05rem, 3.2vw, 1.9rem); line-height: 1.15; }
+@media (min-width: 900px) { .covers { grid-template-columns: repeat(3, minmax(0, 1fr)); } .cover-name { font-size: clamp(1.05rem, 1.8vw, 1.6rem); } }
 
 /* Category page */
 .cat-top { padding: clamp(1.5rem, 5vw, 3rem) var(--gut) clamp(2rem, 6vw, 3.5rem); }

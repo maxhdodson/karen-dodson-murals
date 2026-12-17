@@ -122,7 +122,7 @@
 
   const coverFor = (c) => { const inCat = murals.filter((m) => m.category === c); return inCat.find((m) => m.cover) || inCat[0]; };
   const coverLink = (name, cover) => `<a class="cover" href="${root}${slug(name)}/">
-        <img ${pic(cover.image, 0, "50vw")} alt="" loading="lazy">
+        <img ${pic(cover.image, 0, "(min-width: 900px) 33vw, 50vw")} alt="" loading="lazy">
         <span class="cover-name">${esc(name)}</span></a>`;
 
   if (pageGroup) {
