@@ -22,7 +22,7 @@
     "Literary Characters",
     "Modern Murals",
     "Castles",
-    "Words and Quotes",
+    "Words & Quotes",
     "Skies & Stars",
     "Teen Rooms",
     "Dr. Seuss",
@@ -108,11 +108,11 @@
     },
     {
       "tag": "words",
-      "category": "Words and Quotes"
+      "category": "Words & Quotes"
     },
     {
       "tag": "names",
-      "category": "Words and Quotes"
+      "category": "Words & Quotes"
     },
     {
       "tag": "sky",
@@ -140,7 +140,7 @@
     },
     {
       "tag": "quotes",
-      "category": "Words and Quotes"
+      "category": "Words & Quotes"
     },
     {
       "tag": "literary",

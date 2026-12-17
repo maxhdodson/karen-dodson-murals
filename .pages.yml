@@ -42,7 +42,7 @@ content:
             type: select
             required: true
             options:
-              values: ["Nurseries", "Superheroes", "Jungle & Safari", "Sports", "Paris", "Under the Sea", "Animated Movie Characters", "Stripes", "Schools", "Literary Characters", "Modern Murals", "Castles", "Words and Quotes", "Skies & Stars", "Teen Rooms", "Dr. Seuss", "Abstract Paintings", "Illustrative Paintings", "Restaurants", "Corporate", "Medical", "Sculptures"]
+              values: ["Nurseries", "Superheroes", "Jungle & Safari", "Sports", "Paris", "Under the Sea", "Animated Movie Characters", "Stripes", "Schools", "Literary Characters", "Modern Murals", "Castles", "Words & Quotes", "Skies & Stars", "Teen Rooms", "Dr. Seuss", "Abstract Paintings", "Illustrative Paintings", "Restaurants", "Corporate", "Medical", "Sculptures"]
           - name: image
             label: Photo
             type: image
@@ -114,7 +114,7 @@ content:
                 - "Literary Characters"
                 - "Modern Murals"
                 - "Castles"
-                - "Words and Quotes"
+                - "Words & Quotes"
                 - "Skies & Stars"
                 - "Teen Rooms"
                 - "Dr. Seuss"
@@ -172,6 +172,6 @@ content:
             label: Page it suggests
             type: select
             options:
-              values: ["Nurseries", "Superheroes", "Jungle & Safari", "Sports", "Paris", "Under the Sea", "Animated Movie Characters", "Stripes", "Schools", "Literary Characters", "Modern Murals", "Castles", "Words and Quotes", "Skies & Stars", "Teen Rooms", "Dr. Seuss", "Abstract Paintings", "Illustrative Paintings", "Restaurants", "Corporate", "Medical", "Sculptures"]
+              values: ["Nurseries", "Superheroes", "Jungle & Safari", "Sports", "Paris", "Under the Sea", "Animated Movie Characters", "Stripes", "Schools", "Literary Characters", "Modern Murals", "Castles", "Words & Quotes", "Skies & Stars", "Teen Rooms", "Dr. Seuss", "Abstract Paintings", "Illustrative Paintings", "Restaurants", "Corporate", "Medical", "Sculptures"]
       - { name: googleAnalyticsId, label: "For Max: Google Analytics ID", description: "Leave this alone.", type: string }
       - { name: formspreeId, label: "For Max: contact form ID", description: "Leave this alone.", type: string }

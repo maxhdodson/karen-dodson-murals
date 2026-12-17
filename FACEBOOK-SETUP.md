@@ -91,7 +91,7 @@ Don't paste the token into chats, emails or files. It goes only into GitHub, nex
 | #storybook, #literary | Literary Characters |
 | #modern | Modern Murals |
 | #castle | Castles |
-| #words, #names, #quotes | Words and Quotes |
+| #words, #names, #quotes | Words & Quotes |
 | #sky, #stars | Skies & Stars |
 | #teen | Teen Rooms |
 | #seuss, #drseuss | Dr. Seuss |
