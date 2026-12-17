@@ -160,28 +160,61 @@
   });
 
   // Category page: every photo in this category, big, one after another.
+  // Projects (Max, 17 Dec 2026): photos with the same "project" name in one category show as one
+  // photo (the first); the viewer then steps through all of them.
   $("cat-h").textContent = pageCat;
   const shown = murals.filter((m) => m.category === pageCat);
-  hang.innerHTML = shown.map((m, k) => {
+  const proj = (m) => String(m.project || "").trim();
+  const setOf = (m) => (proj(m) ? shown.filter((x) => proj(x) === proj(m)) : [m]);
+  const firsts = shown.filter((m) => !proj(m) || setOf(m)[0] === m);
+  hang.innerHTML = firsts.map((m, k) => {
     const i = murals.indexOf(m);
-    const alt = m.title || `${pageCat}, photo ${k + 1} of ${shown.length}`;
+    const n = setOf(m).length;
+    const alt = m.title || `${pageCat}, photo ${k + 1} of ${firsts.length}`;
     return `<button class="piece" type="button" data-i="${i}" aria-label="${esc(alt)}: open larger">
-      <img ${pic(m.image)} alt="${esc(alt)}" loading="lazy">${m.title ? `<span class="label">${label(m)}</span>` : ""}</button>`;
+      <img ${pic(m.image)} alt="${esc(alt)}" loading="lazy">${n > 1 ? `<span class="count">${n} photos</span>` : ""}${m.title ? `<span class="label">${label(m)}</span>` : ""}</button>`;
   }).join("");
 
   // Viewer
   const viewer = $("viewer");
+  const v = $("viewer-img");
+  const prev = document.createElement("button");
+  const next = document.createElement("button");
+  prev.className = "viewer-step viewer-prev"; prev.type = "button"; prev.setAttribute("aria-label", "Previous photo"); prev.textContent = "‹";
+  next.className = "viewer-step viewer-next"; next.type = "button"; next.setAttribute("aria-label", "Next photo"); next.textContent = "›";
+  viewer.append(prev, next);
+  let set = [], at = 0;
+  const show = (k) => {
+    at = (k + set.length) % set.length;
+    const m = set[at];
+    v.removeAttribute("srcset"); v.removeAttribute("sizes");
+    v.src = src(m.image);                    // the full-size original
+    v.alt = m.title || pageCat;
+    // Name in italics, then the caption; a caption with no name shows on its own (Writing lane F2, 16 Dec 2026).
+    const words = [m.title ? `<i>${esc(m.title)}</i>` : "", m.caption ? esc(m.caption) : ""].filter(Boolean).join(" · ");
+    $("viewer-cap").innerHTML = words + (set.length > 1 ? `<span>${at + 1} / ${set.length}</span>` : "");
+    prev.hidden = next.hidden = set.length < 2;
+  };
   hang.addEventListener("click", (e) => {
     const piece = e.target.closest(".piece");
     if (!piece) return;
-    const m = murals[Number(piece.dataset.i)];
-    const v = $("viewer-img");
-    v.removeAttribute("srcset"); v.removeAttribute("sizes");
-    v.src = src(m.image);                    // the full-size original
-    $("viewer-img").alt = m.title || pageCat;
-    // Name in italics, then the caption; a caption with no name shows on its own (Writing lane F2, 16 Dec 2026).
-    $("viewer-cap").innerHTML = [m.title ? `<i>${esc(m.title)}</i>` : "", m.caption ? esc(m.caption) : ""].filter(Boolean).join(" · ");
+    set = setOf(murals[Number(piece.dataset.i)]);
+    show(0);
     viewer.showModal();
+  });
+  prev.addEventListener("click", () => show(at - 1));
+  next.addEventListener("click", () => show(at + 1));
+  viewer.addEventListener("keydown", (e) => {
+    if (set.length < 2) return;
+    if (e.key === "ArrowLeft") show(at - 1);
+    if (e.key === "ArrowRight") show(at + 1);
+  });
+  let x0 = null;
+  v.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+  v.addEventListener("touchend", (e) => {
+    if (x0 === null || set.length < 2) return;
+    const dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) > 40) show(at + (dx < 0 ? 1 : -1));
   });
   $("viewer-close").addEventListener("click", () => viewer.close());
   viewer.addEventListener("click", (e) => { if (e.target === viewer) viewer.close(); });

@@ -49,6 +49,11 @@ content:
             required: true
             options:
               media: allphotos
+          - name: project
+            label: Part of a project
+            description: "To show several photos of one mural as one, give them all the same name here, for example 'Nemo room'. The site shows the first one, and visitors tap through the rest. Leave it blank for a photo on its own."
+            type: string
+            required: false
           - name: caption
             label: A few words about it
             description: "Shows when someone opens the photo, after its name."
