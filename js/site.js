@@ -8,6 +8,35 @@
   const src = (p) => (/^(https?:)?\/\//.test(p) ? p : root + p);
   const slug = (s) => String(s).toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
+  // Title over the main photo (Max, 16 Dec 2026): measure how bright the photo is where the
+  // white title sits, and darken it only as much as needed for the letters to read.
+  // Rule: the area behind the title should be dark enough for white text to pass the
+  // 3:1 contrast for large text (relative luminance about 0.30); we aim for 0.25 to leave room.
+  // If the photo can't be measured (e.g. hosted on another site), the CSS default tint stays.
+  function tintForTitle(img) {
+    const TARGET = 0.25, MAX_TINT = 0.6;
+    const lin = (c) => { c /= 255; return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); };
+    const measure = () => {
+      try {
+        const w = 64, h = Math.max(1, Math.round(64 * img.naturalHeight / img.naturalWidth));
+        const cv = document.createElement("canvas"); cv.width = w; cv.height = h;
+        const cx = cv.getContext("2d", { willReadFrequently: true });
+        cx.drawImage(img, 0, 0, w, h);
+        // The title covers roughly the middle of the picture: 10-90% across, 25-75% down.
+        const x0 = Math.round(w * 0.1), y0 = Math.round(h * 0.25);
+        const px = cx.getImageData(x0, y0, Math.round(w * 0.8), Math.max(1, Math.round(h * 0.5))).data;
+        let sum = 0, n = 0;
+        for (let i = 0; i < px.length; i += 4) {
+          sum += 0.2126 * lin(px[i]) + 0.7152 * lin(px[i + 1]) + 0.0722 * lin(px[i + 2]); n++;
+        }
+        const L = sum / n;
+        const tint = Math.min(MAX_TINT, Math.max(0, 1 - TARGET / L));
+        img.closest(".opening-work").style.setProperty("--hero-tint", tint.toFixed(2));
+      } catch (e) { /* keep the CSS default */ }
+    };
+    if (img.complete && img.naturalWidth) measure(); else img.addEventListener("load", measure, { once: true });
+  }
+
   const [site, data, sizes] = await Promise.all([
     fetch(root + "content/site.json").then((r) => r.json()),
     fetch(root + "content/murals.json").then((r) => r.json()),
@@ -83,6 +112,7 @@
     if (hero) {
       setPic($("hero-photo"), hero.image, 0);   // always full width
       $("hero-photo").alt = hero.title || hero.category;
+      tintForTitle($("hero-photo"));
     }
     hang.innerHTML = cats.map((c) => {
       const inCat = murals.filter((m) => m.category === c);

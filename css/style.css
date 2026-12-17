@@ -245,6 +245,6 @@ h2 { font-size: clamp(1.9rem, 6vw, 2.9rem); line-height: 1.1; }
   position: absolute; inset: 0; margin: 0; padding: 0 var(--gut);
   display: flex; align-items: center; justify-content: center; text-align: center;
   color: #fff; font-weight: 400; font-size: clamp(3rem, 12vw, 9rem); line-height: .95;
-  background: rgba(0,0,0,.32);   /* even tint over the photo so the white title reads */
+  background: rgba(0,0,0,var(--hero-tint, .32));   /* tint set per photo by tintForTitle() in site.js; .32 if it can't measure */
   pointer-events: none;
 }
