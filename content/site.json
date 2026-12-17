@@ -16,7 +16,7 @@
     "Sports",
     "Paris",
     "Under the sea",
-    "Disney favorites",
+    "Animated movie characters",
     "Stripes",
     "Schools",
     "Storybook characters",
@@ -71,7 +71,7 @@
     },
     {
       "tag": "disney",
-      "category": "Disney favorites"
+      "category": "Animated movie characters"
     },
     {
       "tag": "stripes",
