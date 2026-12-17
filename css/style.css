@@ -245,7 +245,5 @@ h2 { font-size: clamp(1.9rem, 6vw, 2.9rem); line-height: 1.1; }
   position: absolute; inset: 0; margin: 0; padding: 0 var(--gut);
   display: flex; align-items: center; justify-content: center; text-align: center;
   color: #fff; font-weight: 400; font-size: clamp(3rem, 12vw, 9rem); line-height: .95;
-  text-shadow: 0 2px 24px rgba(0,0,0,.55), 0 1px 3px rgba(0,0,0,.45);
-  background: radial-gradient(ellipse at center, rgba(0,0,0,.28) 0%, rgba(0,0,0,0) 70%);
   pointer-events: none;
 }
