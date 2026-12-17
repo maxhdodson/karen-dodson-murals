@@ -73,12 +73,17 @@
   if ($("name")) $("name").textContent = site.name;
   if ($("note")) $("note").textContent = site.note || "";
   if ($("where")) $("where").textContent = site.where || "";
-  if ($("bio")) $("bio").innerHTML = String(site.bio || "").split(/\n\s*\n/).map((p) => `<p>${esc(p)}</p>`).join("");
+  // Hide "About me" (and its menu link) until Karen writes her own words (Writing lane K1, 16 Dec 2026).
+  const bio = String(site.bio || "").trim();
+  if (!bio || /^PLACEHOLDER/i.test(bio)) {
+    if ($("about")) $("about").hidden = true;
+    document.querySelectorAll('a[href$="#about"]').forEach((a) => { a.hidden = true; });
+  } else if ($("bio")) $("bio").innerHTML = bio.split(/\n\s*\n/).map((p) => `<p>${esc(p)}</p>`).join("");
   if ($("karen-photo")) $("karen-photo").src = src(site.photoOfKaren || "");
   $("year").textContent = new Date().getFullYear();
 
   // Contact
-  const mailto = `mailto:${site.email}?subject=${encodeURIComponent("Mural")}`;
+  const mailto = `mailto:${site.email}?subject=${encodeURIComponent("A mural for my wall")}`;
   $("email-big").href = mailto;
   $("email-big").textContent = site.email;
   const tel = String(site.phone || "").replace(/[^\d+]/g, "");
@@ -118,7 +123,7 @@
       const inCat = murals.filter((m) => m.category === c);
       const cover = inCat.find((m) => m.cover) || inCat[0];
       return `<a class="cover" href="${root}${slug(c)}/">
-        <img ${pic(cover.image)} alt="${esc(c)}" loading="lazy">
+        <img ${pic(cover.image)} alt="" loading="lazy">
         <span class="cover-name">${esc(c)}</span></a>`;
     }).join("");
     return;
@@ -127,10 +132,10 @@
   // Category page: every photo in this category, big, one after another.
   $("cat-h").textContent = pageCat;
   const shown = murals.filter((m) => m.category === pageCat);
-  hang.innerHTML = shown.map((m) => {
+  hang.innerHTML = shown.map((m, k) => {
     const i = murals.indexOf(m);
-    const alt = m.title || `${pageCat} mural`;
-    return `<button class="piece" type="button" data-i="${i}" aria-label="${esc(alt)}: view full screen">
+    const alt = m.title || `${pageCat}, photo ${k + 1} of ${shown.length}`;
+    return `<button class="piece" type="button" data-i="${i}" aria-label="${esc(alt)}: open larger">
       <img ${pic(m.image)} alt="${esc(alt)}" loading="lazy">${m.title ? `<span class="label">${label(m)}</span>` : ""}</button>`;
   }).join("");
 

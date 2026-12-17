@@ -73,7 +73,7 @@ content:
     fields:
       - name: photos
         label: Photos waiting for you
-        description: "These came from your Instagram. Nothing here is on your site yet. For each photo, either pick the page it goes on and turn on 'Put it on my site', or pick 'Don't use this photo'. Then press Save. Photos you put on the site leave this list and show up on the site a few minutes later. Photos you skip stay here for later."
+        description: "These came from your Instagram. Nothing here is on your site yet. For each photo, pick its page and turn on 'Put it on my site'. Or pick 'Don't use this photo'. Then press Save. Photos you put on the site leave this list and show up on the site a few minutes later. Photos you skip stay here for later."
         type: object
         list:
           collapsible:
