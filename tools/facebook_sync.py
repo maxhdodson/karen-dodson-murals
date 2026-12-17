@@ -229,7 +229,7 @@ def main():
     seen = read_json(seen_path, {"posts": []})
     known = seen.setdefault("posts", [])
     inbox_path = ROOT / "content/inbox.json"
-    inbox = read_json(inbox_path, {"photos": []})
+    inbox = read_json(inbox_path, {"posts": []})
 
     new_rows, new_known, counts = [], [], {"added": 0, "copy": 0, "video": 0, "start": 0}
     # oldest first, so a post and its Facebook copy meet in the right order
@@ -267,8 +267,11 @@ def main():
                     print(f"photo {n} of post {post['id']} not saved ({type(e).__name__}); will try again next run")
                     rows = None
                     break
-            rows.append({"image": rel, "suggested": cat, "category": "To sort", "show": False,
-                         "cover": False, "posted": (post["time"] or "")[:10], "link": post["link"]})
+            rows.append(rel)
+        if rows is not None:
+            # one item per post: Karen picks one page for the whole post (Max, 16 Dec 2026)
+            rows = [{"photos": rows, "downloaded": list(rows), "suggested": cat, "category": "To sort",
+                     "show": False, "cover": False, "posted": (post["time"] or "")[:10], "link": post["link"]}]
         if rows is None:
             for r in (ROOT / "images/facebook").glob(f"{safe}-*.jpg"):
                 r.unlink()                # leave nothing half-saved; the whole post is retried
@@ -277,13 +280,16 @@ def main():
         new_known.append(rec)
         counts["added"] += 1
 
-    print(f"{counts['added']} new posts ({len(new_rows)} photos) added. Left off: "
+    print(f"{counts['added']} new posts ({sum(len(r['photos']) for r in new_rows)} photos) added. Left off: "
           f"{counts['copy']} copies of posts already seen, {counts['video']} video posts"
           + (f", {counts['start']} recent posts noted on this first run (--backfill adds them)" if counts["start"] else ""))
     if args.dry_run or not new_known:
         return
     if new_rows:
-        inbox["photos"] = new_rows + inbox.get("photos", [])
+        if "photos" in inbox:             # old one-item-per-photo list: sort_inbox.py regroups it
+            inbox["posts"] = new_rows + inbox.get("posts", [])
+        else:
+            inbox = {"posts": new_rows + inbox.get("posts", [])}
         write_json(inbox_path, inbox, 1)
     seen["posts"] = sorted(known + new_known, key=lambda k: k.get("time") or "", reverse=True)
     write_json(seen_path, seen, 1)

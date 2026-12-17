@@ -71,20 +71,26 @@ content:
     type: file
     path: content/inbox.json
     fields:
-      - name: photos
-        label: Photos waiting for you
-        description: "These came from your Instagram. Nothing here is on your site yet. For each photo, pick its page and turn on 'Put it on my site'. Or pick 'Don't use this photo'. Then press Save. Photos you put on the site leave this list and show up on the site a few minutes later. Photos you skip stay here for later."
+      # One item per Instagram post (Max, 16 Dec 2026). tools/sort_inbox.py reads these keys.
+      - name: posts
+        label: Posts waiting for you
+        description: "These are your Instagram posts. Nothing here is on your site yet. For each post, pick its page and turn on 'Put it on my site'. Or pick 'Don't use this post'. Then press 'Save'. Posts you put on the site leave this list and show up there a few minutes later. Posts you skip stay here for later."
         type: object
         list:
           collapsible:
             collapsed: false
         fields:
-          - name: image
-            label: Photo
+          - name: photos
+            label: Photos in this post
+            description: "All of these go on the page you pick. To leave one off, press its remove button before you press 'Save'. It won't go on your site."
             type: image
-            readonly: true
+            list: true
             options:
               media: instagram
+          - name: downloaded
+            type: string
+            list: true
+            hidden: true
           - name: suggested
             label: My guess for the page
             description: "From a #tag in your Instagram post. Blank if there was no tag. It's only a guess: you choose the page below."
@@ -113,13 +119,13 @@ content:
                 - "Teen rooms"
                 - "Dr. Seuss"
                 - "Abstract paintings"
-                - { value: "Don't add", label: "Don't use this photo (removes it from this list)" }
+                - { value: "Don't add", label: "Don't use this post (takes the whole post off this list)" }
           - name: show
             label: Put it on my site
-            description: "Turn this on, pick a page above, then press Save."
+            description: "Turn this on and pick a page above, then press 'Save'. Every photo in this post goes on that page."
             type: boolean
           - name: cover
-            label: Also use it as the picture for that page on the home page
+            label: Also use the first photo as the picture for that page on the home page
             type: boolean
           - name: posted
             label: Date you posted it
