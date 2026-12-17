@@ -97,6 +97,15 @@ def main():
         new = [{"title": "", "category": post["category"], "image": img, "caption": "",
                 "featured": False, "cover": bool(post.get("cover")) and n == 0, "hidden": False}
                for n, img in enumerate(photos)]
+        # A post with several photos is one mural: group them (Max, 17 Dec 2026). The name is
+        # "<page> <n>", the next number not used on that page yet; Karen can rename it in the editor.
+        if len(new) > 1:
+            used = {str(m.get("project") or "") for m in rows}
+            k = 1
+            while f"{post['category']} {k}" in used:
+                k += 1
+            for m in new:
+                m["project"] = f"{post['category']} {k}"
         rows[0:0] = new
         added += len(new)
     murals["murals"] = rows
