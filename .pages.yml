@@ -28,7 +28,7 @@ content:
     fields:
       - name: murals
         label: My murals
-        description: "Every photo on the site. The one at the top of the list shows first. Changes go live a few minutes after you press **Save**."
+        description: "Every photo on the site. The one at the top of the list shows first. Changes go live a few minutes after you press Save."
         type: object
         list: true
         fields:
@@ -73,7 +73,7 @@ content:
     fields:
       - name: photos
         label: Photos waiting for you
-        description: "These came from your Instagram. Nothing here is on your site yet. For each photo, either pick the page it goes on and turn on **Put it on my site**, or pick **Don't use this photo**. Then press **Save**. Photos you put on the site leave this list and show up on the site a few minutes later. Photos you skip stay here for later."
+        description: "These came from your Instagram. Nothing here is on your site yet. For each photo, either pick the page it goes on and turn on 'Put it on my site', or pick 'Don't use this photo'. Then press Save. Photos you put on the site leave this list and show up on the site a few minutes later. Photos you skip stay here for later."
         type: object
         list:
           collapsible:
@@ -116,7 +116,7 @@ content:
                 - { value: "Don't add", label: "Don't use this photo (removes it from this list)" }
           - name: show
             label: Put it on my site
-            description: "Turn this on, pick a page above, then press **Save**."
+            description: "Turn this on, pick a page above, then press Save."
             type: boolean
           - name: cover
             label: Also use it as the picture for that page on the home page
