@@ -21,7 +21,7 @@ Checked from public DNS on 16 Dec 2026. These records must exist in Cloudflare *
 - After the switch, send an email to karen@karendodson.com from another account and reply from it. Both ways must work.
 
 ## 1. Put the site on GitHub: done
-The site is at https://maxhdodson.github.io/karen-dodson-murals/ (repo `maxhdodson/karen-dodson-murals`, Pages from `main`, root). Send that link to Karen to review.
+The site is at https://karen-dodson-murals.pages.dev/ (Cloudflare Pages in Karen's Cloudflare account, project `karen-dodson-murals`, built from repo `maxhdodson/karen-dodson-murals`, branch `main`, no build step, output `/`). Every push to `main` republishes it in about a minute. Send that link to Karen to review. (Moved from GitHub Pages to Cloudflare Pages 16 Dec 2026, Max's decision; GitHub Pages is switched off.)
 For the daily Facebook photos, see `FACEBOOK-SETUP.md`.
 
 ## 2. Let Karen edit it (Pages CMS)
@@ -42,15 +42,11 @@ Nothing visible changes in this step: the domain still shows the Squarespace sit
 4. Wait until Cloudflare says the domain is **Active** (minutes to a day). Do the email test from step 0.
 
 ## 5. Point the domain at the new site (go live)
-1. Cloudflare DNS: delete the four Squarespace `A` records for `@` (198.185.159.144, 198.185.159.145, 198.49.23.144, 198.49.23.145) and the `www` CNAME to `ext-sq.squarespace.com`. Add, all **DNS only** (grey cloud):
-   - `A` `@` → 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153 (four records)
-   - `AAAA` `@` → 2606:50c0:8000::153, 2606:50c0:8001::153, 2606:50c0:8002::153, 2606:50c0:8003::153
-   - `CNAME` `www` → `maxhdodson.github.io`
-   - Leave the MX, TXT and `mail` records alone.
-   These are GitHub's published Pages addresses [check them on GitHub's "Managing a custom domain for your GitHub Pages site" page on the day].
-2. GitHub repo → **Settings → Pages → Custom domain**: `karendodson.com` → Save. (GitHub adds a `CNAME` file to the repo.) When offered, tick **Enforce HTTPS** (the certificate can take up to an hour).
-3. Recommended: GitHub → your profile **Settings → Pages → Add a domain** to verify karendodson.com, so nobody else can use it on GitHub.
-4. Check on a phone: karendodson.com and www.karendodson.com load the new site with the padlock, and her email still works.
+Cloudflare does the DNS for this step itself, because the domain and the site are in the same Cloudflare account.
+1. Cloudflare DNS: delete the four Squarespace `A` records for `@` (198.185.159.144, 198.185.159.145, 198.49.23.144, 198.49.23.145) and the `www` CNAME to `ext-sq.squarespace.com`. Leave the MX, TXT and `mail` records alone.
+2. Cloudflare → **Workers & Pages → karen-dodson-murals → Custom domains → Set up a custom domain**: add `karendodson.com`, then again for `www.karendodson.com`. Cloudflare adds the records and the HTTPS certificate (can take a few minutes).
+3. Optional: a redirect rule so `www.karendodson.com` goes to `karendodson.com` (one address in search results).
+4. Check on a phone: karendodson.com and www.karendodson.com load the new site with the padlock, and her email still works (send one in, reply out).
 
 ## 6. Move the registration to Cloudflare, then cancel Squarespace
 Can start once step 4 is Active; the site and email keep working during it.
