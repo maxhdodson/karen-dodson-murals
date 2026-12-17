@@ -42,7 +42,7 @@ content:
             type: select
             required: true
             options:
-              values: ["Nurseries", "Superheroes", "Jungle & safari", "Sports", "Paris", "Under the sea", "Animated movie characters", "Stripes", "Schools", "Storybook characters", "Modern murals", "Castles", "Words & names", "Skies & stars", "Teen rooms", "Dr. Seuss", "Abstract paintings"]
+              values: ["Nurseries", "Superheroes", "Jungle & safari", "Sports", "Paris", "Under the sea", "Animated movie favorites", "Stripes", "Schools", "Storybook characters", "Modern murals", "Castles", "Words & names", "Skies & stars", "Teen rooms", "Dr. Seuss", "Abstract paintings"]
           - name: image
             label: Photo
             type: image
@@ -102,7 +102,7 @@ content:
                 - "Sports"
                 - "Paris"
                 - "Under the sea"
-                - "Animated movie characters"
+                - "Animated movie favorites"
                 - "Stripes"
                 - "Schools"
                 - "Storybook characters"
@@ -161,6 +161,6 @@ content:
             label: Page it suggests
             type: select
             options:
-              values: ["Nurseries", "Superheroes", "Jungle & safari", "Sports", "Paris", "Under the sea", "Animated movie characters", "Stripes", "Schools", "Storybook characters", "Modern murals", "Castles", "Words & names", "Skies & stars", "Teen rooms", "Dr. Seuss", "Abstract paintings"]
+              values: ["Nurseries", "Superheroes", "Jungle & safari", "Sports", "Paris", "Under the sea", "Animated movie favorites", "Stripes", "Schools", "Storybook characters", "Modern murals", "Castles", "Words & names", "Skies & stars", "Teen rooms", "Dr. Seuss", "Abstract paintings"]
       - { name: googleAnalyticsId, label: "For Max: Google Analytics ID", description: "Leave this alone.", type: string }
       - { name: formspreeId, label: "For Max: contact form ID", description: "Leave this alone.", type: string }

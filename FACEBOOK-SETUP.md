@@ -85,7 +85,7 @@ Don't paste the token into chats, emails or files. It goes only into GitHub, nex
 | #sports | Sports |
 | #paris | Paris |
 | #underthesea, #ocean | Under the sea |
-| #disney | Animated movie characters |
+| #disney | Animated movie favorites |
 | #stripes | Stripes |
 | #school | Schools |
 | #storybook | Storybook characters |
