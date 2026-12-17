@@ -24,6 +24,8 @@ on:
       - "content/inbox.json"
       - "content/murals.json"
       - "images/uploads/**"
+      - "css/**"
+      - "js/**"
 
 permissions:
   contents: write

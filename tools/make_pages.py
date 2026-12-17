@@ -4,7 +4,7 @@ Run after the category list changes:  python tools/make_pages.py
 The GitHub Action runs it too, so pages appear on their own when Karen adds a category.
 Pages for categories no longer listed are removed (only folders this script made: they hold a .category-page marker).
 """
-import json, re, shutil
+import hashlib, json, re, shutil
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -23,7 +23,7 @@ TEMPLATE = """<!DOCTYPE html>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&family=Instrument+Sans:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/style.css?v={v}">
 </head>
 <body data-root="../" data-category="{slug}">
   <a class="skip" href="#hang">Skip to the photos</a>
@@ -63,13 +63,28 @@ TEMPLATE = """<!DOCTYPE html>
     <p class="viewer-label" id="viewer-cap"></p>
   </dialog>
 
-  <script src="../js/site.js"></script>
+  <script src="../js/site.js?v={v}"></script>
 </body>
 </html>
 """
 
+def version():
+    """Short fingerprint of the style and script files. Browsers may keep css/js for 4 hours
+    (Cloudflare's browser cache on karendodson.com), so every page asks for ?v=<fingerprint>:
+    a changed file gets a new address and every visitor gets it at once (Max, 17 Dec 2026)."""
+    h = hashlib.sha1()
+    for f in ("css/style.css", "js/site.js"):
+        h.update((ROOT / f).read_bytes().replace(b"\r\n", b"\n"))
+    return h.hexdigest()[:10]
+
 def main():
     site = json.loads((ROOT / "content/site.json").read_text(encoding="utf-8"))
+    v = version()
+    home = ROOT / "index.html"
+    html = home.read_text(encoding="utf-8")
+    html = re.sub(r'href="css/style\.css(\?v=\w+)?"', f'href="css/style.css?v={v}"', html)
+    html = re.sub(r'src="js/site\.js(\?v=\w+)?"', f'src="js/site.js?v={v}"', html)
+    home.write_text(html, encoding="utf-8", newline="\n")
     wanted = {slug(c): c for c in site.get("categories", [])}
     # Group pages (content/groups.json, e.g. "Canvas Paintings"): same page; site.js fills it with covers.
     groups_file = ROOT / "content/groups.json"
@@ -84,7 +99,7 @@ def main():
         d = ROOT / s
         d.mkdir(exist_ok=True)
         (d / ".category-page").write_text("made by tools/make_pages.py\n", encoding="utf-8")
-        html = TEMPLATE.replace("{name}", name.replace("&", "&amp;")).replace("{slug}", s)
+        html = TEMPLATE.replace("{name}", name.replace("&", "&amp;")).replace("{slug}", s).replace("{v}", v)
         (d / "index.html").write_text(html, encoding="utf-8", newline="\n")
     print(f"{len(wanted)} category and group pages")
 
