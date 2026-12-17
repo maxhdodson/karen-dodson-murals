@@ -22,7 +22,7 @@ media:
 
 content:
   - name: murals
-    label: My murals (on the site now)
+    label: Current Photos (on the site now)
     type: file
     path: content/murals.json
     fields:
