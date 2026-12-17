@@ -82,7 +82,7 @@ content:
         fields:
           - name: photos
             label: Photos in this post
-            description: "All of these go on the page you pick. To leave one off, press its remove button before you press 'Save'. It won't go on your site."
+            description: "All of these go on the page you pick. To leave one off, press the trash can next to it before you press 'Save'. It won't go on your site."
             type: image
             list: true
             options:
