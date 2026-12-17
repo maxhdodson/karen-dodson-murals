@@ -9,8 +9,8 @@
   const slug = (s) => String(s).toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
   // Title over the main photo (Max, 16 Dec 2026): measure how bright the photo is where the
+  // white title sits, and darken it only as much as needed for the letters to read.
   // Rule: the area behind the title should be just dark enough for the
-  // Rule: the area behind the title should be dark enough for white text to pass the
   // white letters to stand out; TARGET is the brightness we bring it down to (lower = darker).
   // If the photo can't be measured (e.g. hosted on another site), the CSS default tint stays.
   function tintForTitle(img) {
