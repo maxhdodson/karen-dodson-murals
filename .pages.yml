@@ -54,7 +54,7 @@ content:
               media: allphotos
           - name: project
             label: Group with other photos of this mural
-            description: "Give every photo of the same mural the same name, for example 'Nemo room'. The site shows the one highest in this list, and visitors use the arrows to see the rest. Leave it blank for a photo on its own."
+            description: "Give every photo of the same mural the same name, for example 'Nemo room'. The site shows the one highest in this list, and visitors use the arrows to see the rest. Leave it blank for a photo on its own. To show the whole group on another page, add that page to every photo in the group."
             type: string
             required: false
           - name: featured
@@ -62,7 +62,7 @@ content:
             description: "Turn this on for one photo only. If more than one is on, the highest one in the list is used."
             type: boolean
           - name: cover
-            label: Use as the picture for its page on the home page
+            label: Use as the picture for its main page on the home page
             description: "The home page shows one picture for each page (Nurseries, Castles…). Turn this on for one photo per page."
             type: boolean
           - name: hidden
