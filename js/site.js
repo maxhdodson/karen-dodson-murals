@@ -11,10 +11,10 @@
   // Title over the main photo (Max, 16 Dec 2026): measure how bright the photo is where the
   // white title sits, and darken it only as much as needed for the letters to read.
   // Rule: the area behind the title should be dark enough for white text to pass the
-  // 3:1 contrast for large text (relative luminance about 0.30); we aim for 0.25 to leave room.
+  // white letters to stand out; TARGET is the brightness we bring it down to (lower = darker).
   // If the photo can't be measured (e.g. hosted on another site), the CSS default tint stays.
   function tintForTitle(img) {
-    const TARGET = 0.25, MAX_TINT = 0.6;
+    const TARGET = 0.38, MAX_TINT = 0.45;   // Max, 16 Dec 2026: 0.25 was too dark
     const lin = (c) => { c /= 255; return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); };
     const measure = () => {
       try {
