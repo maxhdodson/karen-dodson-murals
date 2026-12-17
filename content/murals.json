@@ -180,6 +180,7 @@
    "title": "",
    "category": "Nurseries",
    "image": "images/work/nurseries/08.jpg",
+   "project": "Nurseries 1",
    "caption": "",
    "featured": false,
    "cover": false
@@ -188,6 +189,7 @@
    "title": "",
    "category": "Nurseries",
    "image": "images/work/nurseries/09.jpg",
+   "project": "Nurseries 1",
    "caption": "",
    "featured": false,
    "cover": false
@@ -196,6 +198,7 @@
    "title": "",
    "category": "Nurseries",
    "image": "images/work/nurseries/10.jpg",
+   "project": "Nurseries 1",
    "caption": "",
    "featured": false,
    "cover": false
@@ -204,6 +207,7 @@
    "title": "",
    "category": "Nurseries",
    "image": "images/work/nurseries/11.jpg",
+   "project": "Nurseries 1",
    "caption": "",
    "featured": false,
    "cover": false
@@ -236,6 +240,7 @@
    "title": "",
    "category": "Superheroes",
    "image": "images/work/superheroes/03.jpg",
+   "project": "Superheroes 1",
    "caption": "",
    "featured": false,
    "cover": false
@@ -244,6 +249,7 @@
    "title": "",
    "category": "Superheroes",
    "image": "images/work/superheroes/04.jpg",
+   "project": "Superheroes 1",
    "caption": "",
    "featured": false,
    "cover": false
@@ -252,6 +258,7 @@
    "title": "",
    "category": "Superheroes",
    "image": "images/work/superheroes/05.jpg",
+   "project": "Superheroes 1",
    "caption": "",
    "featured": false,
    "cover": false
@@ -260,6 +267,7 @@
    "title": "",
    "category": "Superheroes",
    "image": "images/work/superheroes/06.jpg",
+   "project": "Superheroes 1",
    "caption": "",
    "featured": false,
    "cover": false
@@ -268,6 +276,7 @@
    "title": "",
    "category": "Superheroes",
    "image": "images/work/superheroes/07.jpg",
+   "project": "Superheroes 1",
    "caption": "",
    "featured": false,
    "cover": false
@@ -276,6 +285,7 @@
    "title": "",
    "category": "Superheroes",
    "image": "images/work/superheroes/08.jpg",
+   "project": "Superheroes 1",
    "caption": "",
    "featured": false,
    "cover": false
@@ -284,6 +294,7 @@
    "title": "",
    "category": "Superheroes",
    "image": "images/work/superheroes/09.jpg",
+   "project": "Superheroes 1",
    "caption": "",
    "featured": false,
    "cover": false
@@ -292,6 +303,7 @@
    "title": "",
    "category": "Superheroes",
    "image": "images/work/superheroes/10.jpg",
+   "project": "Superheroes 1",
    "caption": "",
    "featured": false,
    "cover": false
@@ -300,6 +312,7 @@
    "title": "",
    "category": "Superheroes",
    "image": "images/work/superheroes/11.jpg",
+   "project": "Superheroes 1",
    "caption": "",
    "featured": false,
    "cover": false
@@ -308,6 +321,7 @@
    "title": "",
    "category": "Superheroes",
    "image": "images/work/superheroes/12.jpg",
+   "project": "Superheroes 1",
    "caption": "",
    "featured": false,
    "cover": false
@@ -332,6 +346,7 @@
    "title": "",
    "category": "Jungle & Safari",
    "image": "images/work/jungle-and-safari/03.jpg",
+   "project": "Jungle & Safari 1",
    "caption": "",
    "featured": false,
    "cover": false
@@ -340,6 +355,7 @@
    "title": "",
    "category": "Jungle & Safari",
    "image": "images/work/jungle-and-safari/04.jpg",
+   "project": "Jungle & Safari 1",
    "caption": "",
    "featured": false,
    "cover": false
@@ -348,6 +364,7 @@
    "title": "",
    "category": "Jungle & Safari",
    "image": "images/work/jungle-and-safari/05.jpg",
+   "project": "Jungle & Safari 1",
    "caption": "",
    "featured": false,
    "cover": false
@@ -356,6 +373,7 @@
    "title": "",
    "category": "Jungle & Safari",
    "image": "images/work/jungle-and-safari/06.jpg",
+   "project": "Jungle & Safari 2",
    "caption": "",
    "featured": false,
    "cover": false
@@ -364,6 +382,7 @@
    "title": "",
    "category": "Jungle & Safari",
    "image": "images/work/jungle-and-safari/07.jpg",
+   "project": "Jungle & Safari 2",
    "caption": "",
    "featured": false,
    "cover": false
@@ -372,6 +391,7 @@
    "title": "",
    "category": "Jungle & Safari",
    "image": "images/work/jungle-and-safari/08.jpg",
+   "project": "Jungle & Safari 2",
    "caption": "",
    "featured": false,
    "cover": false
@@ -444,6 +464,7 @@
    "title": "",
    "category": "Sports",
    "image": "images/work/sports/05.jpg",
+   "project": "Sports 2",
    "caption": "",
    "featured": false,
    "cover": false
@@ -460,6 +481,7 @@
    "title": "",
    "category": "Sports",
    "image": "images/work/sports/07.jpg",
+   "project": "Sports 2",
    "caption": "",
    "featured": false,
    "cover": false
@@ -468,6 +490,7 @@
    "title": "",
    "category": "Sports",
    "image": "images/work/sports/08.jpg",
+   "project": "Sports 1",
    "caption": "",
    "featured": false,
    "cover": false
@@ -476,6 +499,7 @@
    "title": "",
    "category": "Sports",
    "image": "images/work/sports/09.jpg",
+   "project": "Sports 1",
    "caption": "",
    "featured": false,
    "cover": false
@@ -508,6 +532,7 @@
    "title": "",
    "category": "Paris",
    "image": "images/work/paris/01.jpg",
+   "project": "Paris 1",
    "caption": "",
    "featured": false,
    "cover": false
@@ -516,6 +541,7 @@
    "title": "",
    "category": "Paris",
    "image": "images/work/paris/02.jpg",
+   "project": "Paris 1",
    "caption": "",
    "featured": false,
    "cover": false
@@ -540,6 +566,7 @@
    "title": "",
    "category": "Paris",
    "image": "images/work/paris/05.jpg",
+   "project": "Paris 1",
    "caption": "",
    "featured": false,
    "cover": false
@@ -548,6 +575,7 @@
    "title": "",
    "category": "Paris",
    "image": "images/work/paris/06.jpg",
+   "project": "Paris 1",
    "caption": "",
    "featured": false,
    "cover": false
@@ -556,6 +584,7 @@
    "title": "",
    "category": "Paris",
    "image": "images/work/paris/07.jpg",
+   "project": "Paris 1",
    "caption": "",
    "featured": false,
    "cover": false
@@ -572,6 +601,7 @@
    "title": "",
    "category": "Paris",
    "image": "images/work/paris/09.jpg",
+   "project": "Paris 2",
    "caption": "",
    "featured": false,
    "cover": false
@@ -588,6 +618,7 @@
    "title": "",
    "category": "Paris",
    "image": "images/work/paris/11.jpg",
+   "project": "Paris 2",
    "caption": "",
    "featured": false,
    "cover": false
@@ -604,6 +635,7 @@
    "title": "",
    "category": "Under the Sea",
    "image": "images/work/under-the-sea/01.jpg",
+   "project": "Under the Sea 1",
    "caption": "",
    "featured": false,
    "cover": false
@@ -620,6 +652,7 @@
    "title": "",
    "category": "Under the Sea",
    "image": "images/work/under-the-sea/03.jpg",
+   "project": "Under the Sea 1",
    "caption": "",
    "featured": false,
    "cover": false
@@ -628,6 +661,7 @@
    "title": "",
    "category": "Under the Sea",
    "image": "images/work/under-the-sea/04.jpg",
+   "project": "Under the Sea 1",
    "caption": "",
    "featured": false,
    "cover": false
@@ -636,6 +670,7 @@
    "title": "",
    "category": "Under the Sea",
    "image": "images/work/under-the-sea/05.jpg",
+   "project": "Under the Sea 1",
    "caption": "",
    "featured": false,
    "cover": false
@@ -644,6 +679,7 @@
    "title": "",
    "category": "Under the Sea",
    "image": "images/work/under-the-sea/06.jpg",
+   "project": "Under the Sea 1",
    "caption": "",
    "featured": false,
    "cover": false
@@ -652,6 +688,7 @@
    "title": "",
    "category": "Under the Sea",
    "image": "images/work/under-the-sea/07.jpg",
+   "project": "Under the Sea 1",
    "caption": "",
    "featured": false,
    "cover": false
@@ -660,6 +697,7 @@
    "title": "",
    "category": "Under the Sea",
    "image": "images/work/under-the-sea/08.jpg",
+   "project": "Under the Sea 2",
    "caption": "",
    "featured": false,
    "cover": false
@@ -668,6 +706,7 @@
    "title": "",
    "category": "Under the Sea",
    "image": "images/work/under-the-sea/09.jpg",
+   "project": "Under the Sea 1",
    "caption": "",
    "featured": false,
    "cover": false
@@ -676,6 +715,7 @@
    "title": "",
    "category": "Under the Sea",
    "image": "images/work/under-the-sea/10.jpg",
+   "project": "Under the Sea 2",
    "caption": "",
    "featured": false,
    "cover": false
@@ -684,6 +724,7 @@
    "title": "",
    "category": "Under the Sea",
    "image": "images/work/under-the-sea/11.jpg",
+   "project": "Under the Sea 2",
    "caption": "",
    "featured": false,
    "cover": false
@@ -692,6 +733,7 @@
    "title": "",
    "category": "Under the Sea",
    "image": "images/work/under-the-sea/12.jpg",
+   "project": "Under the Sea 2",
    "caption": "",
    "featured": false,
    "cover": false
@@ -748,6 +790,7 @@
    "title": "",
    "category": "Stripes",
    "image": "images/work/stripes/05.jpg",
+   "project": "Stripes 1",
    "caption": "",
    "featured": false,
    "cover": false
@@ -756,6 +799,7 @@
    "title": "",
    "category": "Stripes",
    "image": "images/work/stripes/06.jpg",
+   "project": "Stripes 1",
    "caption": "",
    "featured": false,
    "cover": false
@@ -764,6 +808,7 @@
    "title": "",
    "category": "Stripes",
    "image": "images/work/stripes/07.jpg",
+   "project": "Stripes 2",
    "caption": "",
    "featured": false,
    "cover": false
@@ -772,6 +817,7 @@
    "title": "",
    "category": "Stripes",
    "image": "images/work/stripes/08.jpg",
+   "project": "Stripes 2",
    "caption": "",
    "featured": false,
    "cover": false
@@ -780,6 +826,7 @@
    "title": "",
    "category": "Stripes",
    "image": "images/work/stripes/09.jpg",
+   "project": "Stripes 3",
    "caption": "",
    "featured": false,
    "cover": false
@@ -788,6 +835,7 @@
    "title": "",
    "category": "Stripes",
    "image": "images/work/stripes/10.jpg",
+   "project": "Stripes 3",
    "caption": "",
    "featured": false,
    "cover": false
@@ -796,6 +844,7 @@
    "title": "",
    "category": "Stripes",
    "image": "images/work/stripes/11.jpg",
+   "project": "Stripes 2",
    "caption": "",
    "featured": false,
    "cover": false
@@ -812,6 +861,7 @@
    "title": "",
    "category": "Schools",
    "image": "images/work/schools/01.jpg",
+   "project": "Schools 1",
    "caption": "",
    "featured": false,
    "cover": false
@@ -820,6 +870,7 @@
    "title": "",
    "category": "Schools",
    "image": "images/work/schools/02.jpg",
+   "project": "Schools 1",
    "caption": "",
    "featured": false,
    "cover": false
@@ -828,6 +879,7 @@
    "title": "",
    "category": "Schools",
    "image": "images/work/schools/03.jpg",
+   "project": "Schools 2",
    "caption": "",
    "featured": false,
    "cover": false
@@ -836,6 +888,7 @@
    "title": "",
    "category": "Schools",
    "image": "images/work/schools/04.jpg",
+   "project": "Schools 2",
    "caption": "",
    "featured": false,
    "cover": false
@@ -1068,6 +1121,7 @@
    "title": "",
    "category": "Modern Murals",
    "image": "images/work/modern-murals/09.jpg",
+   "project": "Modern Murals 1",
    "caption": "",
    "featured": false,
    "cover": false
@@ -1076,6 +1130,7 @@
    "title": "",
    "category": "Modern Murals",
    "image": "images/work/modern-murals/10.jpg",
+   "project": "Modern Murals 1",
    "caption": "",
    "featured": false,
    "cover": false
@@ -1092,6 +1147,7 @@
    "title": "",
    "category": "Modern Murals",
    "image": "images/work/modern-murals/12.jpg",
+   "project": "Modern Murals 1",
    "caption": "",
    "featured": false,
    "cover": false
@@ -1100,6 +1156,7 @@
    "title": "",
    "category": "Castles",
    "image": "images/work/castles/01.jpg",
+   "project": "Castles 1",
    "caption": "",
    "featured": false,
    "cover": false
@@ -1116,6 +1173,7 @@
    "title": "",
    "category": "Castles",
    "image": "images/work/castles/03.jpg",
+   "project": "Castles 1",
    "caption": "",
    "featured": false,
    "cover": false
@@ -1124,6 +1182,7 @@
    "title": "",
    "category": "Castles",
    "image": "images/work/castles/04.jpg",
+   "project": "Castles 1",
    "caption": "",
    "featured": false,
    "cover": false
@@ -1132,6 +1191,7 @@
    "title": "",
    "category": "Castles",
    "image": "images/work/castles/05.jpg",
+   "project": "Castles 1",
    "caption": "",
    "featured": false,
    "cover": false
@@ -1140,6 +1200,7 @@
    "title": "",
    "category": "Castles",
    "image": "images/work/castles/06.jpg",
+   "project": "Castles 1",
    "caption": "",
    "featured": false,
    "cover": false
@@ -1148,6 +1209,7 @@
    "title": "",
    "category": "Castles",
    "image": "images/work/castles/07.jpg",
+   "project": "Castles 1",
    "caption": "",
    "featured": false,
    "cover": false
@@ -1156,6 +1218,7 @@
    "title": "",
    "category": "Castles",
    "image": "images/work/castles/08.jpg",
+   "project": "Castles 1",
    "caption": "",
    "featured": false,
    "cover": false
@@ -1164,6 +1227,7 @@
    "title": "",
    "category": "Castles",
    "image": "images/work/castles/09.jpg",
+   "project": "Castles 1",
    "caption": "",
    "featured": false,
    "cover": false
@@ -1172,6 +1236,7 @@
    "title": "",
    "category": "Castles",
    "image": "images/work/castles/10.jpg",
+   "project": "Castles 1",
    "caption": "",
    "featured": false,
    "cover": false
@@ -1180,6 +1245,7 @@
    "title": "",
    "category": "Castles",
    "image": "images/work/castles/11.jpg",
+   "project": "Castles 1",
    "caption": "",
    "featured": false,
    "cover": false
@@ -1188,6 +1254,7 @@
    "title": "",
    "category": "Castles",
    "image": "images/work/castles/12.jpg",
+   "project": "Castles 1",
    "caption": "",
    "featured": false,
    "cover": false
@@ -1260,6 +1327,7 @@
    "title": "",
    "category": "Words & Quotes",
    "image": "images/work/words-and-names/09.jpg",
+   "project": "Words & Quotes 1",
    "caption": "",
    "featured": false,
    "cover": false
@@ -1268,6 +1336,7 @@
    "title": "",
    "category": "Words & Quotes",
    "image": "images/work/words-and-names/10.jpg",
+   "project": "Words & Quotes 1",
    "caption": "",
    "featured": false,
    "cover": false
@@ -1276,6 +1345,7 @@
    "title": "",
    "category": "Words & Quotes",
    "image": "images/work/words-and-names/11.jpg",
+   "project": "Words & Quotes 2",
    "caption": "",
    "featured": false,
    "cover": false
@@ -1284,6 +1354,7 @@
    "title": "",
    "category": "Words & Quotes",
    "image": "images/work/words-and-names/12.jpg",
+   "project": "Words & Quotes 2",
    "caption": "",
    "featured": false,
    "cover": false
@@ -1404,6 +1475,7 @@
    "title": "",
    "category": "Teen Rooms",
    "image": "images/work/teen-rooms/03.jpg",
+   "project": "Teen Rooms 1",
    "caption": "",
    "featured": false,
    "cover": false
@@ -1420,6 +1492,7 @@
    "title": "",
    "category": "Teen Rooms",
    "image": "images/work/teen-rooms/05.jpg",
+   "project": "Teen Rooms 1",
    "caption": "",
    "featured": false,
    "cover": false
@@ -1428,6 +1501,7 @@
    "title": "",
    "category": "Teen Rooms",
    "image": "images/work/teen-rooms/06.jpg",
+   "project": "Teen Rooms 1",
    "caption": "",
    "featured": false,
    "cover": false
@@ -1452,6 +1526,7 @@
    "title": "",
    "category": "Literary Characters",
    "image": "images/work/dr-seuss/03.jpg",
+   "project": "Literary Characters 1",
    "caption": "",
    "featured": false,
    "cover": false
@@ -1468,6 +1543,7 @@
    "title": "",
    "category": "Literary Characters",
    "image": "images/work/dr-seuss/05.jpg",
+   "project": "Literary Characters 1",
    "caption": "",
    "featured": false,
    "cover": false
@@ -1476,6 +1552,7 @@
    "title": "",
    "category": "Literary Characters",
    "image": "images/work/dr-seuss/06.jpg",
+   "project": "Literary Characters 1",
    "caption": "",
    "featured": false,
    "cover": false
@@ -1484,6 +1561,7 @@
    "title": "",
    "category": "Literary Characters",
    "image": "images/work/dr-seuss/07.jpg",
+   "project": "Literary Characters 1",
    "caption": "",
    "featured": false,
    "cover": false
@@ -1500,6 +1578,7 @@
    "title": "",
    "category": "Literary Characters",
    "image": "images/work/dr-seuss/09.jpg",
+   "project": "Literary Characters 1",
    "caption": "",
    "featured": false,
    "cover": false
@@ -1556,6 +1635,7 @@
    "title": "",
    "category": "Abstract Paintings",
    "image": "images/work/abstract-paintings/04.jpg",
+   "project": "Abstract Paintings 1",
    "caption": "",
    "featured": false,
    "cover": false
@@ -1564,6 +1644,7 @@
    "title": "",
    "category": "Abstract Paintings",
    "image": "images/work/abstract-paintings/05.jpg",
+   "project": "Abstract Paintings 1",
    "caption": "",
    "featured": false,
    "cover": false
