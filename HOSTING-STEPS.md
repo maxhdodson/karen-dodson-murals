@@ -42,6 +42,8 @@ Nothing visible changes in this step: the domain still shows the Squarespace sit
 4. Wait until Cloudflare says the domain is **Active** (minutes to a day). Do the email test from step 0.
 
 ## 5. Point the domain at the new site (go live)
+**Done 17 Dec 2026.** Squarespace website records removed (backup: `KarenDodsonMurals-editor/dns-backup-2026-12-17.md`); `@` and `www` are proxied CNAMEs to karen-dodson-murals.pages.dev; both custom domains Active with HTTPS. Email (MX, TXT, mail) untouched. Step 6 still open: transfer pending (~22-23 Dec), then cancel the Squarespace plan.
+
 Cloudflare does the DNS for this step itself, because the domain and the site are in the same Cloudflare account.
 1. Cloudflare DNS: delete the four Squarespace `A` records for `@` (198.185.159.144, 198.185.159.145, 198.49.23.144, 198.49.23.145) and the `www` CNAME to `ext-sq.squarespace.com`. Leave the MX, TXT and `mail` records alone.
 2. Cloudflare → **Workers & Pages → karen-dodson-murals → Custom domains → Set up a custom domain**: add `karendodson.com`, then again for `www.karendodson.com`. Cloudflare adds the records and the HTTPS certificate (can take a few minutes).
