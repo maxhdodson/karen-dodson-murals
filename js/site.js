@@ -113,16 +113,17 @@
       note.textContent = "Sending…";
       const fd = new FormData(form);
       fd.append("access_key", site.web3formsKey);
-      fd.append("subject", "New message from karendodson.com");
+      const who = String(fd.get("name") || "").trim();
+      fd.append("subject", who ? `Website message from ${who}` : "Website message");   // Writing lane, 18 Dec 2026
       fd.append("from_name", "karendodson.com");
       try {
         const r = await fetch("https://api.web3forms.com/submit", { method: "POST", body: fd, headers: { Accept: "application/json" } });
         const j = await r.json();
         if (!j.success) throw new Error(j.message || "not sent");
         form.reset();
-        note.textContent = "Thank you! Karen will get back to you soon.";
+        note.textContent = "Thank you. I'll get back to you soon.";
       } catch (err) {
-        note.textContent = `Sorry, that didn't send. Please email ${site.email}.`;
+        note.innerHTML = `Sorry, that didn't send. Your message is still in the box, so you can copy it and email me at <a href="${esc(mailto)}">${esc(site.email)}</a>.`;
       }
       btn.disabled = false;
     });
