@@ -2,6 +2,55 @@
  "murals": [
   {
    "title": "",
+   "category": "Modern Murals",
+   "image": "images/facebook/ig-18104266367417592-3.jpg",
+   "caption": "",
+   "featured": false,
+   "cover": false,
+   "hidden": false
+  },
+  {
+   "title": "",
+   "category": "Illustrative Paintings",
+   "image": "images/facebook/ig-18027857714706408-1.jpg",
+   "caption": "",
+   "featured": false,
+   "cover": false,
+   "hidden": false,
+   "project": "Illustrative Paintings 1"
+  },
+  {
+   "title": "",
+   "category": "Illustrative Paintings",
+   "image": "images/facebook/ig-18027857714706408-2.jpg",
+   "caption": "",
+   "featured": false,
+   "cover": false,
+   "hidden": false,
+   "project": "Illustrative Paintings 1"
+  },
+  {
+   "title": "",
+   "category": "Illustrative Paintings",
+   "image": "images/facebook/ig-18027857714706408-3.jpg",
+   "caption": "",
+   "featured": false,
+   "cover": false,
+   "hidden": false,
+   "project": "Illustrative Paintings 1"
+  },
+  {
+   "title": "",
+   "category": "Illustrative Paintings",
+   "image": "images/facebook/ig-18027857714706408-4.jpg",
+   "caption": "",
+   "featured": false,
+   "cover": false,
+   "hidden": false,
+   "project": "Illustrative Paintings 1"
+  },
+  {
+   "title": "",
    "category": "Under the Sea",
    "image": "images/facebook/ig-18103721177657367-1.jpg",
    "project": "Under the Sea room",
@@ -140,7 +189,9 @@
    "title": "",
    "category": "Nurseries",
    "image": "images/work/nurseries/03.jpg",
-   "alsoOn": ["Jungle & Safari"],
+   "alsoOn": [
+    "Jungle & Safari"
+   ],
    "project": "Nurseries 2",
    "caption": "",
    "featured": false,
@@ -150,7 +201,9 @@
    "title": "",
    "category": "Nurseries",
    "image": "images/work/nurseries/04.jpg",
-   "alsoOn": ["Jungle & Safari"],
+   "alsoOn": [
+    "Jungle & Safari"
+   ],
    "project": "Nurseries 2",
    "caption": "",
    "featured": false,
