@@ -1897,21 +1897,6 @@
   "bytes": 149756,
   "web": []
  },
- "images/facebook/ig-18122086259104442-1.jpg": {
-  "w": 4096,
-  "h": 4096,
-  "bytes": 263283,
-  "web": [
-   [
-    "images/web/facebook/ig-18122086259104442-1-1200.jpg",
-    1200
-   ],
-   [
-    "images/web/facebook/ig-18122086259104442-1-2000.jpg",
-    2000
-   ]
-  ]
- },
  "images/facebook/ig-18122086259104442-10.jpg": {
   "w": 3617,
   "h": 3617,
@@ -1927,21 +1912,6 @@
    ]
   ]
  },
- "images/facebook/ig-18122086259104442-11.jpg": {
-  "w": 4096,
-  "h": 4096,
-  "bytes": 207154,
-  "web": [
-   [
-    "images/web/facebook/ig-18122086259104442-11-1200.jpg",
-    1200
-   ],
-   [
-    "images/web/facebook/ig-18122086259104442-11-2000.jpg",
-    2000
-   ]
-  ]
- },
  "images/facebook/ig-18122086259104442-12.jpg": {
   "w": 3428,
   "h": 3428,
@@ -1953,21 +1923,6 @@
    ],
    [
     "images/web/facebook/ig-18122086259104442-12-2000.jpg",
-    2000
-   ]
-  ]
- },
- "images/facebook/ig-18122086259104442-13.jpg": {
-  "w": 4096,
-  "h": 4096,
-  "bytes": 333798,
-  "web": [
-   [
-    "images/web/facebook/ig-18122086259104442-13-1200.jpg",
-    1200
-   ],
-   [
-    "images/web/facebook/ig-18122086259104442-13-2000.jpg",
     2000
    ]
   ]
@@ -2002,21 +1957,6 @@
    ]
   ]
  },
- "images/facebook/ig-18122086259104442-2.jpg": {
-  "w": 4096,
-  "h": 4096,
-  "bytes": 330269,
-  "web": [
-   [
-    "images/web/facebook/ig-18122086259104442-2-1200.jpg",
-    1200
-   ],
-   [
-    "images/web/facebook/ig-18122086259104442-2-2000.jpg",
-    2000
-   ]
-  ]
- },
  "images/facebook/ig-18122086259104442-3.jpg": {
   "w": 4096,
   "h": 4096,
@@ -2047,21 +1987,6 @@
    ]
   ]
  },
- "images/facebook/ig-18122086259104442-5.jpg": {
-  "w": 4096,
-  "h": 4096,
-  "bytes": 388948,
-  "web": [
-   [
-    "images/web/facebook/ig-18122086259104442-5-1200.jpg",
-    1200
-   ],
-   [
-    "images/web/facebook/ig-18122086259104442-5-2000.jpg",
-    2000
-   ]
-  ]
- },
  "images/facebook/ig-18122086259104442-6.jpg": {
   "w": 4096,
   "h": 4096,
@@ -2077,21 +2002,6 @@
    ]
   ]
  },
- "images/facebook/ig-18122086259104442-7.jpg": {
-  "w": 4096,
-  "h": 4096,
-  "bytes": 346017,
-  "web": [
-   [
-    "images/web/facebook/ig-18122086259104442-7-1200.jpg",
-    1200
-   ],
-   [
-    "images/web/facebook/ig-18122086259104442-7-2000.jpg",
-    2000
-   ]
-  ]
- },
  "images/facebook/ig-18122086259104442-8.jpg": {
   "w": 4096,
   "h": 4096,
@@ -2103,21 +2013,6 @@
    ],
    [
     "images/web/facebook/ig-18122086259104442-8-2000.jpg",
-    2000
-   ]
-  ]
- },
- "images/facebook/ig-18122086259104442-9.jpg": {
-  "w": 4096,
-  "h": 4096,
-  "bytes": 354272,
-  "web": [
-   [
-    "images/web/facebook/ig-18122086259104442-9-1200.jpg",
-    1200
-   ],
-   [
-    "images/web/facebook/ig-18122086259104442-9-2000.jpg",
     2000
    ]
   ]
