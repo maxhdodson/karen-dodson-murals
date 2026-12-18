@@ -105,6 +105,12 @@ Don't paste the token into chats, emails or files. It goes only into GitHub, nex
 She can change this list herself: editor → **About me & contact → Photo tags**.
 - **Remove a photo** from the site: delete it in the editor → Murals, or switch on **Hide from the site** to keep it but not show it. A photo she removed won't come back.
 
+## Bring in older Instagram posts
+Each morning only her newest 50 posts are checked. To catch up on older ones: repo → **Actions → Update site → Run workflow**, tick **Catch up on older Instagram posts**, **Run workflow**.
+- It reads back up to 2000 posts and adds at most 150 posts per run, newest first. If the log says `… older posts not added yet`, run it again.
+- Photos already on the site are left out, even when Instagram cropped them (the log names the site photo each one matched). A rare miss just shows up in **New photos**; Karen picks **Don't add**.
+- Videos and reels are left out as usual. Everything else waits as "To sort".
+
 ## If it stops working
 - The run turns red and GitHub emails the repo owner. The log says `Facebook said no (…)`.
 - The token stops working if Karen changes her Facebook password, stops being a Page admin, or removes the app. Fix: redo step 2 and update the secret (step 3, **Update**).

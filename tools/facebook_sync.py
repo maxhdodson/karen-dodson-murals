@@ -14,6 +14,10 @@ and switches on "Show on site" (tools/sort_inbox.py then moves it into content/m
   - A post is never added twice: Instagram's copy on Facebook is matched by its caption and time.
   - The first run only takes note of her recent posts (they are mostly on the site already).
     New posts after that come in. --backfill adds the recent ones too.
+  - --older reads further back than the last 50 posts (up to 2000), for a one-off catch-up.
+    At most 150 posts are added per run, newest first; run it again for the rest.
+  - A photo that is already on the site (same picture, even if Instagram cropped it) is left
+    out. This needs Pillow; without it every photo goes to the inbox.
 
     python tools/facebook_sync.py                      # real run (needs FB_PAGE_TOKEN)
     python tools/facebook_sync.py --dry-run            # say what it would add, change nothing
@@ -22,7 +26,7 @@ and switches on "Show on site" (tools/sort_inbox.py then moves it into content/m
 
 FB_PAGE_TOKEN is a long-lived Page access token, kept only as a GitHub secret.
 Posts already seen are listed in content/facebook.json, so a photo Karen removes is not added
-back. Uses only the Python standard library.
+back. Uses the Python standard library, plus Pillow for the already-on-the-site check.
 """
 import argparse
 import json
@@ -37,7 +41,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 GRAPH = "https://graph.facebook.com/v27.0"   # Meta keeps each version about two years; update when it retires
-POSTS_TO_CHECK = 50
+POSTS_TO_CHECK = 50          # each morning: the newest 50 posts
+OLDER_POSTS_MAX = 2000       # --older: follow Meta's "next page" links up to this many posts
+ADD_PER_RUN = 150            # never add more posts than this in one run (newest first)
+SAME_PHOTO_BITS = 24         # photos whose 256-bit fingerprints differ in at most this many bits
+                             # count as the same photo [Estimate, tested on her site photos]
 FB_FIELDS = ("id,message,created_time,permalink_url,"
              "attachments{media_type,type,target{id},media{image{src}},"
              "subattachments.limit(50){media_type,type,target{id},media{image{src}}}}")
@@ -111,7 +119,9 @@ class Graph:
 
     def get(self, path, **params):
         params["access_token"] = self.token
-        url = f"{GRAPH}/{path}?{urllib.parse.urlencode(params)}"
+        return self.get_url(f"{GRAPH}/{path}?{urllib.parse.urlencode(params)}")
+
+    def get_url(self, url):
         try:
             with urllib.request.urlopen(url, timeout=60) as r:
                 return json.load(r)
@@ -125,15 +135,24 @@ class Graph:
         except urllib.error.URLError as e:
             raise GraphError(f"no answer ({type(e.reason).__name__})") from None
 
-    def instagram_posts(self):
+    def instagram_posts(self, most=POSTS_TO_CHECK):
         page = self.get("me", fields="instagram_business_account")   # "me" is the Page (Page token)
         ig = (page.get("instagram_business_account") or {}).get("id")
         if not ig:
             raise GraphError("no Instagram account is linked to the Facebook Page")
-        return [from_instagram(m) for m in self.get(f"{ig}/media", fields=IG_FIELDS, limit=POSTS_TO_CHECK).get("data", [])]
+        return [from_instagram(m) for m in self.all_pages(f"{ig}/media", IG_FIELDS, most)]
 
-    def facebook_posts(self):
-        return [from_facebook(p) for p in self.get("me/posts", fields=FB_FIELDS, limit=POSTS_TO_CHECK).get("data", [])]
+    def facebook_posts(self, most=POSTS_TO_CHECK):
+        return [from_facebook(p) for p in self.all_pages("me/posts", FB_FIELDS, most)]
+
+    def all_pages(self, path, fields, most):
+        """Posts, newest first, following Meta's "next page" links until `most` are read."""
+        page = self.get(path, fields=fields, limit=min(most, 50))
+        out = page.get("data", [])
+        while len(out) < most and (page.get("paging") or {}).get("next") and page.get("data"):
+            page = self.get_url(page["paging"]["next"])   # the link holds the token: never printed
+            out += page.get("data", [])
+        return out[:most]
 
     def photo_url(self, photo_id, fallback):
         """The largest stored copy of a Facebook photo (the post itself only links a 720 px one)."""
@@ -149,22 +168,22 @@ class Sample:
     def __init__(self, path):
         self.data = read_json(Path(path), {})
 
-    def instagram_posts(self):
+    def instagram_posts(self, most=POSTS_TO_CHECK):
         if "instagram" not in self.data:
             raise GraphError("no Instagram account is linked to the Facebook Page (sample)")
-        return [from_instagram(m) for m in self.data["instagram"]]
+        return [from_instagram(m) for m in self.data["instagram"][:most]]
 
-    def facebook_posts(self):
-        return [from_facebook(p) for p in self.data.get("posts", [])]
+    def facebook_posts(self, most=POSTS_TO_CHECK):
+        return [from_facebook(p) for p in self.data.get("posts", [])[:most]]
 
     def photo_url(self, photo_id, fallback):
         return self.data.get("photos", {}).get(photo_id, fallback)
 
 
-def read_posts(source, which):
+def read_posts(source, which, most):
     if which in ("auto", "instagram"):
         try:
-            posts = source.instagram_posts()
+            posts = source.instagram_posts(most)
             print(f"Read {len(posts)} recent Instagram posts.")
             return posts
         except GraphError as e:
@@ -172,11 +191,124 @@ def read_posts(source, which):
                 raise SystemExit(f"Instagram said no ({e})")
             print(f"Instagram couldn't be read ({e}). Reading the Facebook Page instead.")
     try:
-        posts = source.facebook_posts()
+        posts = source.facebook_posts(most)
     except GraphError as e:
         raise SystemExit(f"Facebook said no ({e})")
     print(f"Read {len(posts)} recent Facebook posts.")
     return posts
+
+
+# --- already on the site? -----------------------------------------------------------------
+# Each photo is shrunk to grey and given a 256-bit fingerprint (a difference hash: one bit per
+# "brighter than the pixel to its right" on a 17x16 copy). The same photo gives nearly the same
+# bits after resizing or recompressing. Instagram often crops a photo (square, 4:5 or 1.91:1), so
+# when the shapes differ, the narrower one is slid along the other at 40 px to find where it
+# sits, then the fingerprints are compared there. Tested on her 344 site photos: different
+# murals stay 39+ bits apart; Instagram-style crops of the same photo land within 25 (about 1
+# in 100 crops is missed and just goes to the inbox). [Estimate]
+
+def small_grey(path, edge=160):
+    from PIL import Image, ImageOps
+    with Image.open(path) as im:
+        im.draft("L", (edge * 2, edge * 2))       # JPEGs decode straight at a small size: fast
+        im = ImageOps.exif_transpose(im).convert("L")
+        im.thumbnail((edge, edge))
+        return im
+
+
+def fingerprint(im):
+    from PIL import Image
+    px = im.resize((17, 16), Image.LANCZOS).tobytes()
+    bits = 0
+    for r in range(16):
+        for c in range(16):
+            bits = (bits << 1) | (px[r * 17 + c] > px[r * 17 + c + 1])
+    return bits
+
+
+class Look:
+    """A photo, small: its grey copy, fingerprint, and 40 px copies for finding a crop."""
+    def __init__(self, grey):
+        from PIL import Image, ImageOps
+        self.g, self.fp = grey, fingerprint(grey)
+        w, h = grey.size
+        self.r = w / h
+        even = ImageOps.autocontrast(grey, cutoff=1)
+        self.by_h = even.resize((max(1, round(40 * self.r)), 40), Image.BILINEAR)
+        self.by_w = even.resize((40, max(1, round(40 / self.r))), Image.BILINEAR)
+
+
+def _bits(a, b):
+    return bin(a ^ b).count("1")
+
+
+def _within(small, big):
+    """Bits apart if `small` is a crop of `big`."""
+    from PIL import Image, ImageChops, ImageStat
+    if abs(small.r - big.r) <= 0.02:
+        return _bits(small.fp, big.fp)
+    off = lambda a, b: ImageStat.Stat(ImageChops.difference(a, b)).mean[0]
+    W, H = small.g.size
+    if small.r < big.r:              # trimmed at the sides
+        a, b = small.by_h, big.by_h
+        x = min(range(b.width - a.width + 1), key=lambda x: off(a, b.crop((x, 0, x + a.width, 40))))
+        wide = big.g.resize((round(H * big.r), H), Image.BILINEAR)
+        c = round(x * H / 40)
+        boxes = [(c + d, 0, c + d + W, H) for d in range(-3, 4)]
+    else:                            # trimmed at the top and bottom
+        a, b = small.by_w, big.by_w
+        y = min(range(b.height - a.height + 1), key=lambda y: off(a, b.crop((0, y, 40, y + a.height))))
+        wide = big.g.resize((W, round(W / big.r)), Image.BILINEAR)
+        c = round(y * W / 40)
+        boxes = [(0, c + d, W, c + d + H) for d in range(-3, 4)]
+    fits = [bx for bx in boxes if bx[0] >= 0 and bx[1] >= 0 and bx[2] <= wide.width and bx[3] <= wide.height]
+    return min(_bits(small.fp, fingerprint(wide.crop(bx))) for bx in fits or boxes[3:4])
+
+
+def distance(a, b):
+    """Bits apart, allowing either photo to be a crop of the other."""
+    return min(_within(a, b), _within(b, a))
+
+
+class SitePhotos:
+    """Every photo on the site (and waiting in the inbox), loaded small, the first time it's needed."""
+    def __init__(self, inbox):
+        self.paths = []
+        for m in read_json(ROOT / "content/murals.json", {}).get("murals", []):
+            self.paths.append(m.get("image"))
+        for p in inbox.get("posts", []):
+            self.paths += p.get("photos") or []
+        for p in inbox.get("photos", []):
+            self.paths.append(p.get("image"))
+        self.paths = list(dict.fromkeys(p for p in self.paths if p and (ROOT / p).exists()))
+        self.loaded = None
+
+    def available(self):
+        try:
+            import PIL  # noqa: F401
+            return True
+        except ImportError:
+            return False
+
+    def match(self, path):
+        """The site photo this one already is, or None."""
+        if self.loaded is None:
+            self.loaded = []
+            for p in self.paths:
+                try:
+                    self.loaded.append((p, Look(small_grey(ROOT / p))))
+                except Exception:
+                    pass
+            print(f"Comparing new photos with the {len(self.loaded)} already on the site.")
+        new = Look(small_grey(path))
+        for p, im in self.loaded:
+            if distance(new, im) <= SAME_PHOTO_BITS:
+                return p
+        return None
+
+    def add(self, rel):
+        if self.loaded is not None:
+            self.loaded.append((rel, Look(small_grey(ROOT / rel))))
 
 
 # --- the rest ------------------------------------------------------------------------------
@@ -205,6 +337,8 @@ def main():
     ap.add_argument("--source", choices=["auto", "instagram", "facebook"], default="auto",
                     help="auto (default): Instagram, or the Facebook Page if Instagram can't be read")
     ap.add_argument("--backfill", action="store_true", help="on the first run, add her recent posts too")
+    ap.add_argument("--older", action="store_true",
+                    help=f"read back up to {OLDER_POSTS_MAX} posts, not just the last {POSTS_TO_CHECK}")
     args = ap.parse_args()
 
     if args.sample:
@@ -231,9 +365,11 @@ def main():
     inbox_path = ROOT / "content/inbox.json"
     inbox = read_json(inbox_path, {"posts": []})
 
-    new_rows, new_known, counts = [], [], {"added": 0, "copy": 0, "video": 0, "start": 0}
+    new_rows, new_known, to_add = [], [], []
+    counts = {"added": 0, "copy": 0, "video": 0, "start": 0, "same": 0, "same_photos": 0, "later": 0}
     # oldest first, so a post and its Facebook copy meet in the right order
-    for post in sorted(read_posts(source, args.source), key=lambda p: p.get("time") or ""):
+    for post in sorted(read_posts(source, args.source, OLDER_POSTS_MAX if args.older else POSTS_TO_CHECK),
+                       key=lambda p: p.get("time") or ""):
         if not post["id"]:
             continue
         rec = {"source": post["source"], "id": post["id"], "time": post["time"], "key": caption_key(post["caption"])}
@@ -251,7 +387,16 @@ def main():
             counts["start"] += 1          # first run: note it, don't add it
             new_known.append(rec)
             continue
+        to_add.append((post, rec))
 
+    # newest first; past ADD_PER_RUN, the older ones wait (unnoted) for the next run
+    to_add.sort(key=lambda pr: pr[0].get("time") or "", reverse=True)
+    counts["later"] = max(0, len(to_add) - ADD_PER_RUN)
+    site_photos = SitePhotos(inbox)
+    check = site_photos.available() and not args.dry_run
+    if not check and not args.dry_run:
+        print("Pillow isn't installed: not checking for photos already on the site.")
+    for post, rec in to_add[:ADD_PER_RUN]:
         cat = category_for(post["caption"], tags)
         prefix = "ig-" if post["source"] == "instagram" else ""
         safe = prefix + re.sub(r"[^0-9A-Za-z_]", "_", post["id"])
@@ -267,7 +412,19 @@ def main():
                     print(f"photo {n} of post {post['id']} not saved ({type(e).__name__}); will try again next run")
                     rows = None
                     break
+                on_site = check and site_photos.match(ROOT / rel)
+                if on_site:
+                    print(f"{rel} left out: already on the site as {on_site}")
+                    (ROOT / rel).unlink()
+                    counts["same_photos"] += 1
+                    continue
+                if check:
+                    site_photos.add(rel)
             rows.append(rel)
+        if rows == []:
+            counts["same"] += 1           # every photo of this post is on the site already
+            new_known.append(dict(rec, onSite=True))
+            continue
         if rows is not None:
             # one item per post: Karen picks one page for the whole post (Max, 16 Dec 2026)
             rows = [{"photos": rows, "downloaded": list(rows), "suggested": cat, "category": "To sort",
@@ -276,20 +433,25 @@ def main():
             for r in (ROOT / "images/facebook").glob(f"{safe}-*.jpg"):
                 r.unlink()                # leave nothing half-saved; the whole post is retried
             continue
-        new_rows = rows + new_rows        # newest first
+        new_rows += rows                  # newest first
         new_known.append(rec)
         counts["added"] += 1
 
     print(f"{counts['added']} new posts ({sum(len(r['photos']) for r in new_rows)} photos) added. Left off: "
-          f"{counts['copy']} copies of posts already seen, {counts['video']} video posts"
+          f"{counts['copy']} copies of posts already seen, {counts['video']} video posts, "
+          f"{counts['same']} posts already on the site; {counts['same_photos']} photos in all left out as already on the site"
           + (f", {counts['start']} recent posts noted on this first run (--backfill adds them)" if counts["start"] else ""))
+    if counts["later"]:
+        print(f"{counts['later']} older posts not added yet ({ADD_PER_RUN} per run): run again with --older for them.")
     if args.dry_run or not new_known:
         return
     if new_rows:
+        # newest post first, also when a catch-up run brings older posts in after newer ones
+        merged = sorted(new_rows + inbox.get("posts", []), key=lambda r: r.get("posted") or "", reverse=True)
         if "photos" in inbox:             # old one-item-per-photo list: sort_inbox.py regroups it
-            inbox["posts"] = new_rows + inbox.get("posts", [])
+            inbox["posts"] = merged
         else:
-            inbox = {"posts": new_rows + inbox.get("posts", [])}
+            inbox = {"posts": merged}
         write_json(inbox_path, inbox, 1)
     seen["posts"] = sorted(known + new_known, key=lambda k: k.get("time") or "", reverse=True)
     write_json(seen_path, seen, 1)

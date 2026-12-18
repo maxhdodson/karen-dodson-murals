@@ -17,6 +17,10 @@ on:
         description: "Also add her recent posts (first run only)"
         type: boolean
         default: false
+      older:
+        description: "Catch up on older Instagram posts (up to 2000 back, 150 added per run)"
+        type: boolean
+        default: false
   push:
     branches: [main]
     paths:
@@ -52,7 +56,8 @@ jobs:
         env:
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
           BACKFILL: ${{ inputs.backfill && '--backfill' || '' }}
-        run: python tools/facebook_sync.py $BACKFILL
+          OLDER: ${{ inputs.older && '--older' || '' }}
+        run: python tools/facebook_sync.py $BACKFILL $OLDER
 
       - name: Move sorted new photos into the gallery
         run: python tools/sort_inbox.py
