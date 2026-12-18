@@ -1,22 +1,22 @@
 {
- "posts": [
-  {
-   "photos": [
-    "images/facebook/ig-18102909644545168-1.jpg",
-    "images/facebook/ig-18102909644545168-3.jpg",
-    "images/facebook/ig-18102909644545168-4.jpg"
-   ],
-   "downloaded": [
-    "images/facebook/ig-18102909644545168-1.jpg",
-    "images/facebook/ig-18102909644545168-2.jpg",
-    "images/facebook/ig-18102909644545168-3.jpg",
-    "images/facebook/ig-18102909644545168-4.jpg"
-   ],
-   "category": "Modern Murals",
-   "show": false,
-   "cover": false,
-   "posted": "2026-11-02",
-   "link": "https://www.instagram.com/p/DfOLS3iIPqL/"
-  }
- ]
+  "posts": [
+    {
+      "photos": [
+        "images/facebook/ig-18102909644545168-1.jpg",
+        "images/facebook/ig-18102909644545168-3.jpg",
+        "images/facebook/ig-18102909644545168-4.jpg"
+      ],
+      "downloaded": [
+        "images/facebook/ig-18102909644545168-1.jpg",
+        "images/facebook/ig-18102909644545168-2.jpg",
+        "images/facebook/ig-18102909644545168-3.jpg",
+        "images/facebook/ig-18102909644545168-4.jpg"
+      ],
+      "category": "Modern Murals",
+      "show": true,
+      "cover": false,
+      "posted": "2026-11-02",
+      "link": "https://www.instagram.com/p/DfOLS3iIPqL/"
+    }
+  ]
 }
