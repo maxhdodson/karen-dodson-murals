@@ -15,7 +15,7 @@ and switches on "Show on site" (tools/sort_inbox.py then moves it into content/m
   - The first run only takes note of her recent posts (they are mostly on the site already).
     New posts after that come in. --backfill adds the recent ones too.
   - --older reads further back than the last 50 posts (up to 2000), for a one-off catch-up.
-    At most 150 posts are added per run, newest first; run it again for the rest.
+    At most 100 posts are added per run, newest first; run it again for the rest.
   - A photo that is already on the site (same picture, even if Instagram cropped it) is left
     out. This needs Pillow; without it every photo goes to the inbox.
 
@@ -43,7 +43,9 @@ ROOT = Path(__file__).resolve().parent.parent
 GRAPH = "https://graph.facebook.com/v27.0"   # Meta keeps each version about two years; update when it retires
 POSTS_TO_CHECK = 50          # each morning: the newest 50 posts
 OLDER_POSTS_MAX = 2000       # --older: follow Meta's "next page" links up to this many posts
-ADD_PER_RUN = 150            # never add more posts than this in one run (newest first)
+ADD_PER_RUN = 100            # never add more posts than this in one run, newest first
+                             # (posts left out as already on the site don't count)
+MAX_EDGE = 2000              # photos are saved at most this long on their long edge
 SAME_PHOTO_BITS = 24         # photos whose 256-bit fingerprints differ in at most this many bits
                              # count as the same photo [Estimate, tested on her site photos]
 FB_FIELDS = ("id,message,created_time,permalink_url,"
@@ -320,6 +322,25 @@ def category_for(caption, tags):
     return ""
 
 
+def shrink(path, edge=MAX_EDGE):
+    """Make a photo at most `edge` px on its long side (Instagram's can be 4096). Needs Pillow."""
+    try:
+        from PIL import Image, ImageOps
+    except ImportError:
+        return False
+    with Image.open(path) as raw:
+        if max(raw.size) <= edge:
+            return False
+        icc = raw.info.get("icc_profile")
+        im = ImageOps.exif_transpose(raw).convert("RGB")
+    im.thumbnail((edge, edge), Image.LANCZOS)
+    kw = dict(quality=90, subsampling=0, optimize=True, progressive=True)
+    if icc:
+        kw["icc_profile"] = icc
+    im.save(path, "JPEG", **kw)
+    return True
+
+
 def download(url, dest):
     dest.parent.mkdir(parents=True, exist_ok=True)
     req = urllib.request.Request(url, headers={"User-Agent": "site-photo-sync"})
@@ -391,12 +412,14 @@ def main():
 
     # newest first; past ADD_PER_RUN, the older ones wait (unnoted) for the next run
     to_add.sort(key=lambda pr: pr[0].get("time") or "", reverse=True)
-    counts["later"] = max(0, len(to_add) - ADD_PER_RUN)
     site_photos = SitePhotos(inbox)
     check = site_photos.available() and not args.dry_run
     if not check and not args.dry_run:
         print("Pillow isn't installed: not checking for photos already on the site.")
-    for post, rec in to_add[:ADD_PER_RUN]:
+    for i, (post, rec) in enumerate(to_add):
+        if counts["added"] >= ADD_PER_RUN:
+            counts["later"] = len(to_add) - i      # left unnoted: the next --older run gets them
+            break
         cat = category_for(post["caption"], tags)
         prefix = "ig-" if post["source"] == "instagram" else ""
         safe = prefix + re.sub(r"[^0-9A-Za-z_]", "_", post["id"])
@@ -408,6 +431,7 @@ def main():
             else:
                 try:
                     download(source.photo_url(photo_id, small), ROOT / rel)
+                    shrink(ROOT / rel)
                 except Exception as e:
                     print(f"photo {n} of post {post['id']} not saved ({type(e).__name__}); will try again next run")
                     rows = None

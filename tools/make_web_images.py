@@ -77,7 +77,9 @@ def main():
             w, h = im.size
             web = []
             for size in SIZES:
-                if size < max(w, h) * 0.9:     # only when it's really smaller than the original
+                # only when it's really smaller than the original: a photo of 2000 px or less
+                # (all Instagram photos, which are capped at 2000) gets no 2000 copy
+                if size < max(w, h) * 0.9:
                     out = web_path(orig, size)
                     cw, _ = make_copy(im, size, out, icc)
                     web.append([posix(out), cw])

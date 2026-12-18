@@ -18,7 +18,7 @@ on:
         type: boolean
         default: false
       older:
-        description: "Catch up on older Instagram posts (up to 2000 back, 150 added per run)"
+        description: "Catch up on older Instagram posts (up to 2000 back, 100 added per run)"
         type: boolean
         default: false
   push:

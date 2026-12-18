@@ -107,7 +107,7 @@ She can change this list herself: editor → **About me & contact → Photo tags
 
 ## Bring in older Instagram posts
 Each morning only her newest 50 posts are checked. To catch up on older ones: repo → **Actions → Update site → Run workflow**, tick **Catch up on older Instagram posts**, **Run workflow**.
-- It reads back up to 2000 posts and adds at most 150 posts per run, newest first. If the log says `… older posts not added yet`, run it again.
+- It reads back up to 2000 posts and adds at most 100 posts per run, newest first (photos already on the site don't count). If the log says `… older posts not added yet`, run it again.
 - Photos already on the site are left out, even when Instagram cropped them (the log names the site photo each one matched). A rare miss just shows up in **New photos**; Karen picks **Don't add**.
 - Videos and reels are left out as usual. Everything else waits as "To sort".
 
