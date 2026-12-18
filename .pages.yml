@@ -178,4 +178,4 @@ content:
             options:
               values: ["Nurseries", "Superheroes", "Jungle & Safari", "Sports", "Paris", "Under the Sea", "Animated Movie Characters", "Stripes", "Schools", "Literary Characters", "Modern Murals", "Castles", "Words & Quotes", "Skies & Stars", "Teen Rooms", "Abstract Paintings", "Illustrative Paintings", "Restaurants", "Corporate", "Medical", "Sculptures", "Landscapes"]
       - { name: googleAnalyticsId, label: "For Max: Google Analytics ID", description: "Leave this alone.", type: string }
-      - { name: formspreeId, label: "For Max: contact form ID", description: "Leave this alone.", type: string }
+      - { name: web3formsKey, label: "For Max: contact form ID", description: "Leave this alone.", type: string }

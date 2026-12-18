@@ -102,9 +102,48 @@
   for (const [id, key] of [["fb", "facebook"], ["ig", "instagram"], ["tt", "thumbtack"]]) {
     if (site[key]) $(id).href = site[key]; else $(id).remove();
   }
-  if (site.formspreeId) {
-    $("form").action = `https://formspree.io/f/${encodeURIComponent(site.formspreeId)}`;
-    $("form").hidden = false;
+  // Message box (Max, 18 Dec 2026): sends through Web3Forms (free, 250 a month), which emails it to Karen.
+  // Stays hidden until the key is filled in (content/site.json, web3formsKey).
+  if (site.web3formsKey && $("form")) {
+    const form = $("form"), note = $("form-note"), btn = form.querySelector("button");
+    form.hidden = false;
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      btn.disabled = true;
+      note.textContent = "Sending…";
+      const fd = new FormData(form);
+      fd.append("access_key", site.web3formsKey);
+      fd.append("subject", "New message from karendodson.com");
+      fd.append("from_name", "karendodson.com");
+      try {
+        const r = await fetch("https://api.web3forms.com/submit", { method: "POST", body: fd, headers: { Accept: "application/json" } });
+        const j = await r.json();
+        if (!j.success) throw new Error(j.message || "not sent");
+        form.reset();
+        note.textContent = "Thank you! Karen will get back to you soon.";
+      } catch (err) {
+        note.textContent = `Sorry, that didn't send. Please email ${site.email}.`;
+      }
+      btn.disabled = false;
+    });
+  }
+
+  // Back bar (Max, 18 Dec 2026): on category pages the top bar slides away while you scroll down
+  // through the photos and slides back as soon as you scroll up, with the back arrow in it.
+  const top = document.querySelector(".top");
+  const catTop = document.querySelector(".cat-top");
+  if (top && catTop) {
+    let lastY = window.scrollY, ticking = false;
+    const update = () => {
+      const y = window.scrollY;
+      const past = y > catTop.offsetTop + catTop.offsetHeight;   // the page's own back link is off screen
+      top.classList.toggle("show-back", past);
+      if (y > lastY + 4 && y > 80) top.classList.add("tucked");
+      else if (y < lastY - 4 || y <= 80) top.classList.remove("tucked");
+      lastY = y;
+      ticking = false;
+    };
+    window.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
   }
 
   // Google Analytics: only loads once an ID is filled in.

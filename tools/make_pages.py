@@ -29,6 +29,7 @@ TEMPLATE = """<!DOCTYPE html>
   <a class="skip" href="#hang">Skip to the photos</a>
   <header class="top">
     <a class="top-name" href="../">Karen Dodson Murals</a>
+    <a class="back top-back" href="../#gallery">← All my work</a>
     <nav aria-label="Sections"><a href="../#gallery">Gallery</a><a href="../#about">About</a><a href="#contact">Contact</a></nav>
   </header>
 
@@ -50,7 +51,9 @@ TEMPLATE = """<!DOCTYPE html>
         <label>Your name <input name="name" required autocomplete="name"></label>
         <label>Your email <input name="email" type="email" required autocomplete="email"></label>
         <label>Your wall: which room, how big, any ideas <textarea name="message" rows="5" required></textarea></label>
+        <input class="hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
         <button class="btn" type="submit">Send</button>
+        <p class="form-note" id="form-note" role="status" aria-live="polite"></p>
       </form>
     </section>
   </main>

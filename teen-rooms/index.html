@@ -9,12 +9,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&family=Instrument+Sans:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="../css/style.css?v=cb3d6ab265">
+  <link rel="stylesheet" href="../css/style.css?v=6e208abec6">
 </head>
 <body data-root="../" data-category="teen-rooms">
   <a class="skip" href="#hang">Skip to the photos</a>
   <header class="top">
     <a class="top-name" href="../">Karen Dodson Murals</a>
+    <a class="back top-back" href="../#gallery">← All my work</a>
     <nav aria-label="Sections"><a href="../#gallery">Gallery</a><a href="../#about">About</a><a href="#contact">Contact</a></nav>
   </header>
 
@@ -36,7 +37,9 @@
         <label>Your name <input name="name" required autocomplete="name"></label>
         <label>Your email <input name="email" type="email" required autocomplete="email"></label>
         <label>Your wall: which room, how big, any ideas <textarea name="message" rows="5" required></textarea></label>
+        <input class="hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
         <button class="btn" type="submit">Send</button>
+        <p class="form-note" id="form-note" role="status" aria-live="polite"></p>
       </form>
     </section>
   </main>
@@ -49,6 +52,6 @@
     <p class="viewer-label" id="viewer-cap"></p>
   </dialog>
 
-  <script src="../js/site.js?v=cb3d6ab265"></script>
+  <script src="../js/site.js?v=6e208abec6"></script>
 </body>
 </html>
