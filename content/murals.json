@@ -1008,7 +1008,7 @@
       "category": "Modern Murals",
       "image": "images/work/modern-murals/02.jpg",
       "featured": false,
-      "cover": false,
+      "cover": true,
       "hidden": false,
       "alsoOn": []
     },
