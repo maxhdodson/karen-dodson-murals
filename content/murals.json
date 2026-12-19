@@ -343,11 +343,13 @@
     },
     {
       "category": "Nurseries",
+      "alsoOn": [
+        "Nurseries"
+      ],
       "image": "images/work/nurseries/02.jpg",
       "featured": false,
       "cover": false,
-      "hidden": false,
-      "alsoOn": []
+      "hidden": false
     },
     {
       "category": "Nurseries",
@@ -405,21 +407,25 @@
     },
     {
       "category": "Nurseries",
+      "alsoOn": [
+        "Nurseries"
+      ],
       "image": "images/work/nurseries/09.jpg",
       "project": "Nurseries 1",
       "featured": false,
       "cover": true,
-      "hidden": false,
-      "alsoOn": []
+      "hidden": false
     },
     {
       "category": "Nurseries",
+      "alsoOn": [
+        "Nurseries"
+      ],
       "image": "images/work/nurseries/11.jpg",
       "project": "Nurseries 1",
       "featured": false,
       "cover": false,
-      "hidden": false,
-      "alsoOn": []
+      "hidden": false
     },
     {
       "category": "Superheroes",
