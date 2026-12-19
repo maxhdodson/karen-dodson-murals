@@ -1211,12 +1211,14 @@
     },
     {
       "category": "Words & Quotes",
+      "alsoOn": [
+        "Teen Rooms"
+      ],
       "image": "images/work/words-and-names/09.jpg",
       "project": "Words & Quotes 1",
       "featured": false,
       "cover": false,
-      "hidden": false,
-      "alsoOn": []
+      "hidden": false
     },
     {
       "category": "Teen Rooms",
@@ -1237,11 +1239,13 @@
     },
     {
       "category": "Skies & Stars",
+      "alsoOn": [
+        "Teen Rooms"
+      ],
       "image": "images/work/skies-and-stars/01.jpg",
       "featured": false,
       "cover": true,
-      "hidden": false,
-      "alsoOn": []
+      "hidden": false
     },
     {
       "category": "Skies & Stars",
@@ -1362,7 +1366,7 @@
       "image": "images/work/teen-rooms/06.jpg",
       "project": "Teen Rooms 1",
       "featured": false,
-      "cover": false,
+      "cover": true,
       "hidden": false,
       "alsoOn": []
     },
