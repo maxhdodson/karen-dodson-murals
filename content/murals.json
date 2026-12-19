@@ -297,12 +297,14 @@
     },
     {
       "category": "Animated Movie Characters",
+      "alsoOn": [
+        "Animated Movie Characters"
+      ],
       "image": "images/facebook/ig-18450701542180231-1.jpg",
       "project": "Animated Movie Characters 1",
       "featured": false,
       "cover": true,
-      "hidden": false,
-      "alsoOn": []
+      "hidden": false
     },
     {
       "category": "Animated Movie Characters",
