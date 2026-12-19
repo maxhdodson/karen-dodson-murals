@@ -2115,28 +2115,6 @@
    ]
   ]
  },
- "images/facebook/ig-18029452127928471-8.jpg": {
-  "w": 1500,
-  "h": 2000,
-  "bytes": 728328,
-  "web": [
-   [
-    "images/web/facebook/ig-18029452127928471-8-1200.jpg",
-    900
-   ]
-  ]
- },
- "images/facebook/ig-18029452127928471-9.jpg": {
-  "w": 1814,
-  "h": 2000,
-  "bytes": 979558,
-  "web": [
-   [
-    "images/web/facebook/ig-18029452127928471-9-1200.jpg",
-    1088
-   ]
-  ]
- },
  "images/facebook/ig-18031875215544746-2.jpg": {
   "w": 1440,
   "h": 1414,
@@ -4097,83 +4075,6 @@
    ]
   ]
  },
- "images/facebook/ig-18097530595544857-1.jpg": {
-  "w": 1440,
-  "h": 1800,
-  "bytes": 208633,
-  "web": [
-   [
-    "images/web/facebook/ig-18097530595544857-1-1200.jpg",
-    960
-   ]
-  ]
- },
- "images/facebook/ig-18097530595544857-10.jpg": {
-  "w": 1440,
-  "h": 1800,
-  "bytes": 173533,
-  "web": [
-   [
-    "images/web/facebook/ig-18097530595544857-10-1200.jpg",
-    960
-   ]
-  ]
- },
- "images/facebook/ig-18097530595544857-11.jpg": {
-  "w": 1440,
-  "h": 1796,
-  "bytes": 226862,
-  "web": [
-   [
-    "images/web/facebook/ig-18097530595544857-11-1200.jpg",
-    962
-   ]
-  ]
- },
- "images/facebook/ig-18097530595544857-12.jpg": {
-  "w": 1440,
-  "h": 1800,
-  "bytes": 201889,
-  "web": [
-   [
-    "images/web/facebook/ig-18097530595544857-12-1200.jpg",
-    960
-   ]
-  ]
- },
- "images/facebook/ig-18097530595544857-13.jpg": {
-  "w": 1440,
-  "h": 1800,
-  "bytes": 228552,
-  "web": [
-   [
-    "images/web/facebook/ig-18097530595544857-13-1200.jpg",
-    960
-   ]
-  ]
- },
- "images/facebook/ig-18097530595544857-14.jpg": {
-  "w": 1179,
-  "h": 1473,
-  "bytes": 133620,
-  "web": [
-   [
-    "images/web/facebook/ig-18097530595544857-14-1200.jpg",
-    960
-   ]
-  ]
- },
- "images/facebook/ig-18097530595544857-15.jpg": {
-  "w": 1179,
-  "h": 1473,
-  "bytes": 142272,
-  "web": [
-   [
-    "images/web/facebook/ig-18097530595544857-15-1200.jpg",
-    960
-   ]
-  ]
- },
  "images/facebook/ig-18097530595544857-16.jpg": {
   "w": 1179,
   "h": 1473,
@@ -4193,94 +4094,6 @@
    [
     "images/web/facebook/ig-18097530595544857-17-1200.jpg",
     962
-   ]
-  ]
- },
- "images/facebook/ig-18097530595544857-2.jpg": {
-  "w": 1440,
-  "h": 1800,
-  "bytes": 170958,
-  "web": [
-   [
-    "images/web/facebook/ig-18097530595544857-2-1200.jpg",
-    960
-   ]
-  ]
- },
- "images/facebook/ig-18097530595544857-3.jpg": {
-  "w": 1440,
-  "h": 1800,
-  "bytes": 190203,
-  "web": [
-   [
-    "images/web/facebook/ig-18097530595544857-3-1200.jpg",
-    960
-   ]
-  ]
- },
- "images/facebook/ig-18097530595544857-4.jpg": {
-  "w": 1440,
-  "h": 1800,
-  "bytes": 247763,
-  "web": [
-   [
-    "images/web/facebook/ig-18097530595544857-4-1200.jpg",
-    960
-   ]
-  ]
- },
- "images/facebook/ig-18097530595544857-5.jpg": {
-  "w": 1440,
-  "h": 1800,
-  "bytes": 223609,
-  "web": [
-   [
-    "images/web/facebook/ig-18097530595544857-5-1200.jpg",
-    960
-   ]
-  ]
- },
- "images/facebook/ig-18097530595544857-6.jpg": {
-  "w": 1440,
-  "h": 1800,
-  "bytes": 193443,
-  "web": [
-   [
-    "images/web/facebook/ig-18097530595544857-6-1200.jpg",
-    960
-   ]
-  ]
- },
- "images/facebook/ig-18097530595544857-7.jpg": {
-  "w": 1440,
-  "h": 1800,
-  "bytes": 135340,
-  "web": [
-   [
-    "images/web/facebook/ig-18097530595544857-7-1200.jpg",
-    960
-   ]
-  ]
- },
- "images/facebook/ig-18097530595544857-8.jpg": {
-  "w": 1440,
-  "h": 1800,
-  "bytes": 193371,
-  "web": [
-   [
-    "images/web/facebook/ig-18097530595544857-8-1200.jpg",
-    960
-   ]
-  ]
- },
- "images/facebook/ig-18097530595544857-9.jpg": {
-  "w": 1440,
-  "h": 1800,
-  "bytes": 161910,
-  "web": [
-   [
-    "images/web/facebook/ig-18097530595544857-9-1200.jpg",
-    960
    ]
   ]
  },
