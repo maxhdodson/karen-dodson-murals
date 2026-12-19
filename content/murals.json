@@ -225,12 +225,14 @@
     },
     {
       "category": "Under the Sea",
+      "alsoOn": [
+        "Medical"
+      ],
       "image": "images/facebook/ig-18103721177657367-1.jpg",
       "project": "Under the Sea room",
       "featured": false,
       "cover": false,
-      "hidden": false,
-      "alsoOn": []
+      "hidden": false
     },
     {
       "category": "Under the Sea",
@@ -733,21 +735,14 @@
     },
     {
       "category": "Under the Sea",
-      "image": "images/work/under-the-sea/07.jpg",
-      "project": "Under the Sea 1",
-      "featured": false,
-      "cover": false,
-      "hidden": false,
-      "alsoOn": []
-    },
-    {
-      "category": "Under the Sea",
+      "alsoOn": [
+        "Medical"
+      ],
       "image": "images/work/under-the-sea/08.jpg",
       "project": "Under the Sea 2",
       "featured": false,
       "cover": false,
-      "hidden": false,
-      "alsoOn": []
+      "hidden": false
     },
     {
       "category": "Under the Sea",
@@ -855,12 +850,14 @@
     },
     {
       "category": "Schools",
+      "alsoOn": [
+        "Literary Characters"
+      ],
       "image": "images/work/schools/03.jpg",
       "project": "Schools 2",
       "featured": false,
       "cover": false,
-      "hidden": false,
-      "alsoOn": []
+      "hidden": false
     },
     {
       "category": "Schools",
