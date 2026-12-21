@@ -853,82 +853,22 @@
       "alsoOn": [
         "Teen Rooms"
       ],
-      "image": "images/work/modern-murals/10.jpg",
+      "image": "images/work/modern-murals/12.jpg",
       "project": "Modern Murals 1",
       "featured": false,
       "cover": false,
       "hidden": false
     },
     {
-      "category": "Modern Murals",
-      "image": "images/work/modern-murals/12.jpg",
-      "project": "Modern Murals 1",
-      "featured": false,
-      "cover": false,
-      "hidden": false,
-      "alsoOn": []
-    },
-    {
       "category": "Castles",
+      "alsoOn": [
+        "Medical"
+      ],
       "image": "images/work/castles/01.jpg",
       "project": "Castles 1",
       "featured": false,
       "cover": false,
-      "hidden": false,
-      "alsoOn": []
-    },
-    {
-      "category": "Castles",
-      "image": "images/work/castles/02.jpg",
-      "featured": false,
-      "cover": false,
-      "hidden": false,
-      "alsoOn": []
-    },
-    {
-      "category": "Castles",
-      "image": "images/work/castles/03.jpg",
-      "project": "Castles 1",
-      "featured": false,
-      "cover": false,
-      "hidden": false,
-      "alsoOn": []
-    },
-    {
-      "category": "Castles",
-      "image": "images/work/castles/04.jpg",
-      "project": "Castles 1",
-      "featured": false,
-      "cover": false,
-      "hidden": false,
-      "alsoOn": []
-    },
-    {
-      "category": "Castles",
-      "image": "images/work/castles/05.jpg",
-      "project": "Castles 1",
-      "featured": false,
-      "cover": false,
-      "hidden": false,
-      "alsoOn": []
-    },
-    {
-      "category": "Castles",
-      "image": "images/work/castles/06.jpg",
-      "project": "Castles 1",
-      "featured": false,
-      "cover": false,
-      "hidden": false,
-      "alsoOn": []
-    },
-    {
-      "category": "Castles",
-      "image": "images/work/castles/07.jpg",
-      "project": "Castles 1",
-      "featured": false,
-      "cover": false,
-      "hidden": false,
-      "alsoOn": []
+      "hidden": false
     },
     {
       "category": "Castles",
@@ -950,24 +890,6 @@
     },
     {
       "category": "Castles",
-      "image": "images/work/castles/10.jpg",
-      "project": "Castles 1",
-      "featured": false,
-      "cover": false,
-      "hidden": false,
-      "alsoOn": []
-    },
-    {
-      "category": "Castles",
-      "image": "images/work/castles/11.jpg",
-      "project": "Castles 1",
-      "featured": false,
-      "cover": false,
-      "hidden": false,
-      "alsoOn": []
-    },
-    {
-      "category": "Castles",
       "image": "images/work/castles/12.jpg",
       "project": "Castles 1",
       "featured": false,
@@ -978,14 +900,6 @@
     {
       "category": "Nurseries",
       "image": "images/work/words-and-names/01.jpg",
-      "featured": false,
-      "cover": false,
-      "hidden": false,
-      "alsoOn": []
-    },
-    {
-      "category": "Schools",
-      "image": "images/work/words-and-names/02.jpg",
       "featured": false,
       "cover": false,
       "hidden": false,
@@ -1047,15 +961,6 @@
       "image": "images/work/words-and-names/11.jpg",
       "featured": false,
       "cover": true,
-      "hidden": false,
-      "alsoOn": []
-    },
-    {
-      "category": "Words & Quotes",
-      "image": "images/work/words-and-names/12.jpg",
-      "project": "Words & Quotes 2",
-      "featured": false,
-      "cover": false,
       "hidden": false,
       "alsoOn": []
     },
