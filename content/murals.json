@@ -1033,16 +1033,6 @@
       "alsoOn": []
     },
     {
-      "category": "Literary Characters",
-      "alsoOn": [
-        "Schools"
-      ],
-      "image": "images/work/dr-seuss/12.jpg",
-      "featured": false,
-      "cover": false,
-      "hidden": false
-    },
-    {
       "category": "Abstract Paintings",
       "image": "images/work/abstract-paintings/01.jpg",
       "featured": false,
@@ -1053,14 +1043,6 @@
     {
       "category": "Abstract Paintings",
       "image": "images/work/abstract-paintings/02.jpg",
-      "featured": false,
-      "cover": false,
-      "hidden": false,
-      "alsoOn": []
-    },
-    {
-      "category": "Abstract Paintings",
-      "image": "images/work/abstract-paintings/03.jpg",
       "featured": false,
       "cover": false,
       "hidden": false,
