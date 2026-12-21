@@ -244,24 +244,6 @@
       "alsoOn": []
     },
     {
-      "category": "Under the Sea",
-      "image": "images/facebook/ig-18103721177657367-5.jpg",
-      "project": "Under the Sea room",
-      "featured": false,
-      "cover": false,
-      "hidden": false,
-      "alsoOn": []
-    },
-    {
-      "category": "Under the Sea",
-      "image": "images/facebook/ig-18103721177657367-6.jpg",
-      "project": "Under the Sea room",
-      "featured": false,
-      "cover": false,
-      "hidden": false,
-      "alsoOn": []
-    },
-    {
       "category": "Skies & Stars",
       "alsoOn": [
         "Nurseries"
@@ -566,15 +548,6 @@
     {
       "category": "Under the Sea",
       "image": "images/work/under-the-sea/03.jpg",
-      "project": "Under the Sea 1",
-      "featured": false,
-      "cover": false,
-      "hidden": false,
-      "alsoOn": []
-    },
-    {
-      "category": "Under the Sea",
-      "image": "images/work/under-the-sea/04.jpg",
       "project": "Under the Sea 1",
       "featured": false,
       "cover": false,
