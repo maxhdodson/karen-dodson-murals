@@ -1040,14 +1040,6 @@
     },
     {
       "category": "Skies & Stars",
-      "image": "images/work/skies-and-stars/10.jpg",
-      "featured": false,
-      "cover": false,
-      "hidden": false,
-      "alsoOn": []
-    },
-    {
-      "category": "Skies & Stars",
       "image": "images/work/skies-and-stars/11.jpg",
       "featured": false,
       "cover": false,
@@ -1064,42 +1056,7 @@
     },
     {
       "category": "Teen Rooms",
-      "image": "images/work/teen-rooms/03.jpg",
-      "project": "Teen Rooms 1",
-      "featured": false,
-      "cover": false,
-      "hidden": false,
-      "alsoOn": []
-    },
-    {
-      "category": "Teen Rooms",
       "image": "images/work/teen-rooms/04.jpg",
-      "featured": false,
-      "cover": false,
-      "hidden": false,
-      "alsoOn": []
-    },
-    {
-      "category": "Teen Rooms",
-      "image": "images/work/teen-rooms/05.jpg",
-      "project": "Teen Rooms 1",
-      "featured": false,
-      "cover": false,
-      "hidden": false,
-      "alsoOn": []
-    },
-    {
-      "category": "Teen Rooms",
-      "image": "images/work/teen-rooms/06.jpg",
-      "project": "Teen Rooms 1",
-      "featured": false,
-      "cover": true,
-      "hidden": false,
-      "alsoOn": []
-    },
-    {
-      "category": "Literary Characters",
-      "image": "images/work/dr-seuss/01.jpg",
       "featured": false,
       "cover": false,
       "hidden": false,
@@ -1129,26 +1086,6 @@
       "cover": false,
       "hidden": false,
       "alsoOn": []
-    },
-    {
-      "category": "Literary Characters",
-      "image": "images/work/dr-seuss/05.jpg",
-      "project": "Literary Characters 1",
-      "featured": false,
-      "cover": false,
-      "hidden": false,
-      "alsoOn": []
-    },
-    {
-      "category": "Literary Characters",
-      "alsoOn": [
-        "Skies & Stars"
-      ],
-      "image": "images/work/dr-seuss/06.jpg",
-      "project": "Literary Characters 1",
-      "featured": false,
-      "cover": false,
-      "hidden": false
     },
     {
       "category": "Literary Characters",
@@ -1186,11 +1123,13 @@
     },
     {
       "category": "Literary Characters",
+      "alsoOn": [
+        "Schools"
+      ],
       "image": "images/work/dr-seuss/12.jpg",
       "featured": false,
       "cover": false,
-      "hidden": false,
-      "alsoOn": []
+      "hidden": false
     },
     {
       "category": "Abstract Paintings",
