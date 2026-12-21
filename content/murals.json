@@ -1,1238 +1,1226 @@
 {
- "murals": [
-  {
-   "title": "",
-   "category": "Skies & Stars",
-   "image": "images/facebook/ig-18015730139775295-5.jpg",
-   "caption": "",
-   "featured": false,
-   "cover": false,
-   "hidden": false,
-   "project": "Skies & Stars 4"
-  },
-  {
-   "title": "",
-   "category": "Skies & Stars",
-   "image": "images/facebook/ig-18015730139775295-6.jpg",
-   "caption": "",
-   "featured": false,
-   "cover": false,
-   "hidden": false,
-   "project": "Skies & Stars 4"
-  },
-  {
-   "title": "",
-   "category": "Skies & Stars",
-   "image": "images/facebook/ig-18127133593441264-1.jpg",
-   "caption": "",
-   "featured": false,
-   "cover": false,
-   "hidden": false
-  },
-  {
-   "title": "",
-   "category": "Sports",
-   "image": "images/facebook/ig-18052884266483544-1.jpg",
-   "caption": "",
-   "featured": false,
-   "cover": false,
-   "hidden": false
-  },
-  {
-   "category": "Skies & Stars",
-   "image": "images/facebook/ig-18015730139775295-5.jpg",
-   "project": "Skies & Stars 3",
-   "featured": false,
-   "cover": false,
-   "hidden": false,
-   "alsoOn": []
-  },
-  {
-   "category": "Skies & Stars",
-   "image": "images/facebook/ig-18015730139775295-6.jpg",
-   "project": "Skies & Stars 3",
-   "featured": false,
-   "cover": false,
-   "hidden": false,
-   "alsoOn": []
-  },
-  {
-   "category": "Skies & Stars",
-   "image": "images/facebook/ig-18127133593441264-1.jpg",
-   "featured": false,
-   "cover": false,
-   "hidden": false,
-   "alsoOn": []
-  },
-  {
-   "category": "Sports",
-   "image": "images/facebook/ig-18052884266483544-1.jpg",
-   "project": "Sports 3",
-   "featured": false,
-   "cover": false,
-   "hidden": false,
-   "alsoOn": []
-  },
-  {
-   "category": "Sports",
-   "image": "images/facebook/ig-18052884266483544-2.jpg",
-   "project": "Sports 3",
-   "featured": false,
-   "cover": false,
-   "hidden": false,
-   "alsoOn": []
-  },
-  {
-   "category": "Modern Murals",
-   "image": "images/facebook/ig-18104266367417592-3.jpg",
-   "featured": false,
-   "cover": false,
-   "hidden": false,
-   "alsoOn": []
-  },
-  {
-   "category": "Illustrative Paintings",
-   "image": "images/facebook/ig-18027857714706408-1.jpg",
-   "project": "Illustrative Paintings 2",
-   "featured": false,
-   "cover": false,
-   "hidden": false,
-   "alsoOn": []
-  },
-  {
-   "category": "Illustrative Paintings",
-   "image": "images/facebook/ig-18027857714706408-2.jpg",
-   "project": "Illustrative Paintings 2",
-   "featured": false,
-   "cover": true,
-   "hidden": false,
-   "alsoOn": []
-  },
-  {
-   "category": "Illustrative Paintings",
-   "image": "images/facebook/ig-18027857714706408-3.jpg",
-   "project": "Illustrative Paintings 2",
-   "featured": false,
-   "cover": false,
-   "hidden": false,
-   "alsoOn": []
-  },
-  {
-   "category": "Illustrative Paintings",
-   "image": "images/facebook/ig-18027857714706408-4.jpg",
-   "project": "Illustrative Paintings 2",
-   "featured": false,
-   "cover": false,
-   "hidden": false,
-   "alsoOn": []
-  },
-  {
-   "category": "Skies & Stars",
-   "image": "images/facebook/ig-18122086259104442-3.jpg",
-   "project": "Skies & Stars 2",
-   "featured": false,
-   "cover": false,
-   "hidden": false,
-   "alsoOn": []
-  },
-  {
-   "category": "Skies & Stars",
-   "image": "images/facebook/ig-18122086259104442-4.jpg",
-   "project": "Skies & Stars 2",
-   "featured": false,
-   "cover": false,
-   "hidden": false,
-   "alsoOn": []
-  },
-  {
-   "category": "Skies & Stars",
-   "image": "images/facebook/ig-18122086259104442-6.jpg",
-   "project": "Skies & Stars 2",
-   "featured": false,
-   "cover": false,
-   "hidden": false,
-   "alsoOn": []
-  },
-  {
-   "category": "Skies & Stars",
-   "image": "images/facebook/ig-18122086259104442-8.jpg",
-   "project": "Skies & Stars 2",
-   "featured": false,
-   "cover": false,
-   "hidden": false,
-   "alsoOn": []
-  },
-  {
-   "category": "Skies & Stars",
-   "image": "images/facebook/ig-18122086259104442-10.jpg",
-   "project": "Skies & Stars 2",
-   "featured": false,
-   "cover": false,
-   "hidden": false,
-   "alsoOn": []
-  },
-  {
-   "category": "Skies & Stars",
-   "image": "images/facebook/ig-18122086259104442-12.jpg",
-   "project": "Skies & Stars 2",
-   "featured": false,
-   "cover": false,
-   "hidden": false,
-   "alsoOn": []
-  },
-  {
-   "category": "Skies & Stars",
-   "image": "images/facebook/ig-18122086259104442-14.jpg",
-   "project": "Skies & Stars 2",
-   "featured": false,
-   "cover": false,
-   "hidden": false,
-   "alsoOn": []
-  },
-  {
-   "category": "Skies & Stars",
-   "image": "images/facebook/ig-18122086259104442-15.jpg",
-   "project": "Skies & Stars 2",
-   "featured": false,
-   "cover": false,
-   "hidden": false,
-   "alsoOn": []
-  },
-  {
-   "category": "Corporate",
-   "image": "images/facebook/ig-18133472368685604-1.jpg",
-   "project": "Corporate 1",
-   "featured": false,
-   "cover": false,
-   "hidden": false,
-   "alsoOn": []
-  },
-  {
-   "category": "Corporate",
-   "image": "images/facebook/ig-18133472368685604-2.jpg",
-   "project": "Corporate 1",
-   "featured": false,
-   "cover": false,
-   "hidden": false,
-   "alsoOn": []
-  },
-  {
-   "category": "Corporate",
-   "image": "images/facebook/ig-18133472368685604-3.jpg",
-   "project": "Corporate 1",
-   "featured": false,
-   "cover": false,
-   "hidden": false,
-   "alsoOn": []
-  },
-  {
-   "category": "Corporate",
-   "image": "images/facebook/ig-18133472368685604-4.jpg",
-   "project": "Corporate 1",
-   "featured": false,
-   "cover": false,
-   "hidden": false,
-   "alsoOn": []
-  },
-  {
-   "category": "Corporate",
-   "image": "images/facebook/ig-18133472368685604-5.jpg",
-   "project": "Corporate 1",
-   "featured": false,
-   "cover": false,
-   "hidden": false,
-   "alsoOn": []
-  },
-  {
-   "category": "Corporate",
-   "image": "images/facebook/ig-18133472368685604-6.jpg",
-   "project": "Corporate 1",
-   "featured": false,
-   "cover": false,
-   "hidden": false,
-   "alsoOn": []
-  },
-  {
-   "category": "Corporate",
-   "image": "images/facebook/ig-18133472368685604-7.jpg",
-   "project": "Corporate 1",
-   "featured": false,
-   "cover": false,
-   "hidden": false,
-   "alsoOn": []
-  },
-  {
-   "category": "Illustrative Paintings",
-   "image": "images/facebook/ig-18027857714706408-1.jpg",
-   "project": "Illustrative Paintings 1",
-   "featured": false,
-   "cover": false,
-   "hidden": false,
-   "alsoOn": []
-  },
-  {
-   "category": "Illustrative Paintings",
-   "image": "images/facebook/ig-18027857714706408-2.jpg",
-   "project": "Illustrative Paintings 1",
-   "featured": false,
-   "cover": false,
-   "hidden": false,
-   "alsoOn": []
-  },
-  {
-   "category": "Illustrative Paintings",
-   "image": "images/facebook/ig-18027857714706408-3.jpg",
-   "project": "Illustrative Paintings 1",
-   "featured": false,
-   "cover": false,
-   "hidden": false,
-   "alsoOn": []
-  },
-  {
-   "category": "Illustrative Paintings",
-   "image": "images/facebook/ig-18027857714706408-4.jpg",
-   "project": "Illustrative Paintings 1",
-   "featured": false,
-   "cover": false,
-   "hidden": false,
-   "alsoOn": []
-  },
-  {
-   "category": "Under the Sea",
-   "alsoOn": [
-    "Medical"
-   ],
-   "image": "images/facebook/ig-18103721177657367-1.jpg",
-   "project": "Under the Sea room",
-   "featured": false,
-   "cover": false,
-   "hidden": false
-  },
-  {
-   "category": "Under the Sea",
-   "image": "images/facebook/ig-18103721177657367-2.jpg",
-   "project": "Under the Sea room",
-   "featured": false,
-   "cover": false,
-   "hidden": false,
-   "alsoOn": []
-  },
-  {
-   "category": "Under the Sea",
-   "image": "images/facebook/ig-18103721177657367-3.jpg",
-   "project": "Under the Sea room",
-   "featured": false,
-   "cover": false,
-   "hidden": false,
-   "alsoOn": []
-  },
-  {
-   "category": "Under the Sea",
-   "image": "images/facebook/ig-18103721177657367-4.jpg",
-   "project": "Under the Sea room",
-   "featured": false,
-   "cover": false,
-   "hidden": false,
-   "alsoOn": []
-  },
-  {
-   "category": "Under the Sea",
-   "image": "images/facebook/ig-18103721177657367-5.jpg",
-   "project": "Under the Sea room",
-   "featured": false,
-   "cover": false,
-   "hidden": false,
-   "alsoOn": []
-  },
-  {
-   "category": "Under the Sea",
-   "image": "images/facebook/ig-18103721177657367-6.jpg",
-   "project": "Under the Sea room",
-   "featured": false,
-   "cover": false,
-   "hidden": false,
-   "alsoOn": []
-  },
-  {
-   "category": "Skies & Stars",
-   "alsoOn": [
-    "Nurseries"
-   ],
-   "image": "images/facebook/ig-18128635645713833-1.jpg",
-   "project": "Skies & Stars 1",
-   "featured": false,
-   "cover": false,
-   "hidden": false
-  },
-  {
-   "category": "Skies & Stars",
-   "alsoOn": [
-    "Nurseries"
-   ],
-   "image": "images/facebook/ig-18128635645713833-2.jpg",
-   "project": "Skies & Stars 1",
-   "featured": false,
-   "cover": false,
-   "hidden": false
-  },
-  {
-   "category": "Animated Movie Characters",
-   "alsoOn": [
-    "Animated Movie Characters"
-   ],
-   "image": "images/facebook/ig-18450701542180231-1.jpg",
-   "project": "Animated Movie Characters 1",
-   "featured": false,
-   "cover": true,
-   "hidden": false
-  },
-  {
-   "category": "Animated Movie Characters",
-   "image": "images/facebook/ig-18450701542180231-2.jpg",
-   "project": "Animated Movie Characters 1",
-   "featured": false,
-   "cover": false,
-   "hidden": false,
-   "alsoOn": []
-  },
-  {
-   "category": "Nurseries",
-   "image": "images/work/nurseries/01.jpg",
-   "featured": false,
-   "cover": false,
-   "hidden": false,
-   "alsoOn": []
-  },
-  {
-   "category": "Nurseries",
-   "alsoOn": [
-    "Jungle & Safari"
-   ],
-   "image": "images/work/nurseries/03.jpg",
-   "featured": false,
-   "cover": false,
-   "hidden": false
-  },
-  {
-   "category": "Nurseries",
-   "image": "images/work/nurseries/05.jpg",
-   "featured": false,
-   "cover": false,
-   "hidden": false,
-   "alsoOn": []
-  },
-  {
-   "category": "Nurseries",
-   "alsoOn": [
-    "Nurseries"
-   ],
-   "image": "images/work/nurseries/09.jpg",
-   "project": "Nurseries 1",
-   "featured": false,
-   "cover": true,
-   "hidden": false
-  },
-  {
-   "category": "Superheroes",
-   "image": "images/work/superheroes/01.jpg",
-   "featured": false,
-   "cover": false,
-   "hidden": false,
-   "alsoOn": []
-  },
-  {
-   "category": "Superheroes",
-   "alsoOn": [
-    "Superheroes"
-   ],
-   "image": "images/work/superheroes/02.jpg",
-   "featured": false,
-   "cover": false,
-   "hidden": false
-  },
-  {
-   "category": "Superheroes",
-   "image": "images/work/superheroes/03.jpg",
-   "project": "Superheroes 1",
-   "featured": false,
-   "cover": false,
-   "hidden": false,
-   "alsoOn": []
-  },
-  {
-   "category": "Superheroes",
-   "image": "images/work/superheroes/05.jpg",
-   "project": "Superheroes 1",
-   "featured": false,
-   "cover": false,
-   "hidden": false,
-   "alsoOn": []
-  },
-  {
-   "category": "Superheroes",
-   "image": "images/work/superheroes/06.jpg",
-   "project": "Superheroes 1",
-   "featured": false,
-   "cover": false,
-   "hidden": false,
-   "alsoOn": []
-  },
-  {
-   "category": "Superheroes",
-   "image": "images/work/superheroes/07.jpg",
-   "project": "Superheroes 1",
-   "featured": false,
-   "cover": false,
-   "hidden": false,
-   "alsoOn": []
-  },
-  {
-   "category": "Superheroes",
-   "image": "images/work/superheroes/10.jpg",
-   "project": "Superheroes 1",
-   "featured": false,
-   "cover": false,
-   "hidden": false,
-   "alsoOn": []
-  },
-  {
-   "category": "Jungle & Safari",
-   "image": "images/work/jungle-and-safari/01.jpg",
-   "project": "Safari",
-   "featured": false,
-   "cover": false,
-   "hidden": false,
-   "alsoOn": []
-  },
-  {
-   "category": "Jungle & Safari",
-   "image": "images/work/jungle-and-safari/02.jpg",
-   "project": "Safari",
-   "featured": false,
-   "cover": true,
-   "hidden": false,
-   "alsoOn": []
-  },
-  {
-   "category": "Jungle & Safari",
-   "image": "images/work/jungle-and-safari/05.jpg",
-   "project": "Jungle & Safari 1",
-   "featured": false,
-   "cover": true,
-   "hidden": false,
-   "alsoOn": []
-  },
-  {
-   "category": "Jungle & Safari",
-   "alsoOn": [
-    "Medical"
-   ],
-   "image": "images/work/jungle-and-safari/06.jpg",
-   "project": "Jungle & Safari 2",
-   "featured": false,
-   "cover": false,
-   "hidden": false
-  },
-  {
-   "category": "Jungle & Safari",
-   "alsoOn": [
-    "Medical"
-   ],
-   "image": "images/work/jungle-and-safari/07.jpg",
-   "project": "Jungle & Safari 2",
-   "featured": false,
-   "cover": false,
-   "hidden": false
-  },
-  {
-   "category": "Sports",
-   "image": "images/work/sports/01.jpg",
-   "featured": false,
-   "cover": false,
-   "hidden": false,
-   "alsoOn": []
-  },
-  {
-   "category": "Sports",
-   "image": "images/work/sports/02.jpg",
-   "featured": false,
-   "cover": false,
-   "hidden": false,
-   "alsoOn": []
-  },
-  {
-   "category": "Sports",
-   "image": "images/work/sports/05.jpg",
-   "project": "Sports 2",
-   "featured": false,
-   "cover": false,
-   "hidden": false,
-   "alsoOn": []
-  },
-  {
-   "category": "Sports",
-   "image": "images/work/sports/07.jpg",
-   "project": "Sports 2",
-   "featured": false,
-   "cover": false,
-   "hidden": false,
-   "alsoOn": []
-  },
-  {
-   "category": "Sports",
-   "image": "images/work/sports/09.jpg",
-   "project": "Sports 1",
-   "featured": false,
-   "cover": false,
-   "hidden": false,
-   "alsoOn": []
-  },
-  {
-   "category": "Sports",
-   "image": "images/work/sports/10.jpg",
-   "featured": false,
-   "cover": false,
-   "hidden": false,
-   "alsoOn": []
-  },
-  {
-   "category": "Sports",
-   "image": "images/work/sports/11.jpg",
-   "featured": false,
-   "cover": false,
-   "hidden": false,
-   "alsoOn": []
-  },
-  {
-   "category": "Paris",
-   "image": "images/work/paris/01.jpg",
-   "project": "Paris 1",
-   "featured": false,
-   "cover": false,
-   "hidden": false,
-   "alsoOn": []
-  },
-  {
-   "category": "Paris",
-   "image": "images/work/paris/02.jpg",
-   "project": "Paris 1",
-   "featured": false,
-   "cover": false,
-   "hidden": false,
-   "alsoOn": []
-  },
-  {
-   "category": "Paris",
-   "image": "images/work/paris/04.jpg",
-   "featured": false,
-   "cover": false,
-   "hidden": false,
-   "alsoOn": []
-  },
-  {
-   "category": "Paris",
-   "image": "images/work/paris/09.jpg",
-   "project": "Paris 2",
-   "featured": false,
-   "cover": false,
-   "hidden": false,
-   "alsoOn": []
-  },
-  {
-   "category": "Paris",
-   "image": "images/work/paris/12.jpg",
-   "featured": false,
-   "cover": false,
-   "hidden": false,
-   "alsoOn": []
-  },
-  {
-   "category": "Under the Sea",
-   "image": "images/work/under-the-sea/01.jpg",
-   "project": "Under the Sea 1",
-   "featured": false,
-   "cover": false,
-   "hidden": false,
-   "alsoOn": []
-  },
-  {
-   "category": "Under the Sea",
-   "image": "images/work/under-the-sea/03.jpg",
-   "project": "Under the Sea 1",
-   "featured": false,
-   "cover": false,
-   "hidden": false,
-   "alsoOn": []
-  },
-  {
-   "category": "Under the Sea",
-   "image": "images/work/under-the-sea/04.jpg",
-   "project": "Under the Sea 1",
-   "featured": false,
-   "cover": false,
-   "hidden": false,
-   "alsoOn": []
-  },
-  {
-   "category": "Under the Sea",
-   "alsoOn": [
-    "Medical"
-   ],
-   "image": "images/work/under-the-sea/08.jpg",
-   "project": "Under the Sea 2",
-   "featured": false,
-   "cover": false,
-   "hidden": false
-  },
-  {
-   "category": "Under the Sea",
-   "image": "images/work/under-the-sea/10.jpg",
-   "project": "Under the Sea 2",
-   "featured": false,
-   "cover": false,
-   "hidden": false,
-   "alsoOn": []
-  },
-  {
-   "category": "Under the Sea",
-   "alsoOn": [
-    "Medical"
-   ],
-   "image": "images/work/under-the-sea/11.jpg",
-   "project": "Under the Sea 2",
-   "featured": false,
-   "cover": false,
-   "hidden": false
-  },
-  {
-   "category": "Animated Movie Characters",
-   "image": "images/work/disney-favorites/01.jpg",
-   "featured": false,
-   "cover": false,
-   "hidden": false,
-   "alsoOn": []
-  },
-  {
-   "category": "Illustrative Paintings",
-   "image": "images/work/disney-favorites/02.jpg",
-   "featured": false,
-   "cover": false,
-   "hidden": false,
-   "alsoOn": []
-  },
-  {
-   "category": "Stripes",
-   "image": "images/work/stripes/04.jpg",
-   "featured": false,
-   "cover": false,
-   "hidden": false,
-   "alsoOn": []
-  },
-  {
-   "category": "Stripes",
-   "image": "images/work/stripes/05.jpg",
-   "project": "Stripes 1",
-   "featured": false,
-   "cover": false,
-   "hidden": false,
-   "alsoOn": []
-  },
-  {
-   "category": "Stripes",
-   "image": "images/work/stripes/07.jpg",
-   "project": "Stripes 2",
-   "featured": false,
-   "cover": false,
-   "hidden": false,
-   "alsoOn": []
-  },
-  {
-   "category": "Stripes",
-   "image": "images/work/stripes/10.jpg",
-   "project": "Stripes 3",
-   "featured": false,
-   "cover": false,
-   "hidden": false,
-   "alsoOn": []
-  },
-  {
-   "category": "Schools",
-   "image": "images/work/schools/01.jpg",
-   "project": "Schools 1",
-   "featured": false,
-   "cover": false,
-   "hidden": false,
-   "alsoOn": []
-  },
-  {
-   "category": "Schools",
-   "alsoOn": [
-    "Literary Characters"
-   ],
-   "image": "images/work/schools/03.jpg",
-   "project": "Schools 2",
-   "featured": false,
-   "cover": false,
-   "hidden": false
-  },
-  {
-   "category": "Schools",
-   "alsoOn": [
-    "Literary Characters"
-   ],
-   "image": "images/work/schools/04.jpg",
-   "project": "Schools 2",
-   "featured": false,
-   "cover": false,
-   "hidden": false
-  },
-  {
-   "category": "Schools",
-   "alsoOn": [
-    "Literary Characters"
-   ],
-   "image": "images/work/schools/05.jpg",
-   "featured": false,
-   "cover": false,
-   "hidden": false
-  },
-  {
-   "category": "Literary Characters",
-   "alsoOn": [
-    "Schools"
-   ],
-   "image": "images/work/storybook-characters/05.jpg",
-   "featured": false,
-   "cover": false,
-   "hidden": false
-  },
-  {
-   "category": "Literary Characters",
-   "alsoOn": [
-    "Medical"
-   ],
-   "image": "images/work/storybook-characters/08.jpg",
-   "featured": false,
-   "cover": false,
-   "hidden": false
-  },
-  {
-   "category": "Literary Characters",
-   "alsoOn": [
-    "Medical"
-   ],
-   "image": "images/work/storybook-characters/10.jpg",
-   "featured": false,
-   "cover": false,
-   "hidden": false
-  },
-  {
-   "category": "Literary Characters",
-   "image": "images/work/storybook-characters/11.jpg",
-   "featured": false,
-   "cover": false,
-   "hidden": false,
-   "alsoOn": []
-  },
-  {
-   "category": "Literary Characters",
-   "alsoOn": [
-    "Animated Movie Characters"
-   ],
-   "image": "images/work/storybook-characters/12.jpg",
-   "featured": false,
-   "cover": false,
-   "hidden": false
-  },
-  {
-   "category": "Modern Murals",
-   "image": "images/work/modern-murals/01.jpg",
-   "featured": false,
-   "cover": false,
-   "hidden": false,
-   "alsoOn": []
-  },
-  {
-   "category": "Modern Murals",
-   "image": "images/work/modern-murals/02.jpg",
-   "featured": false,
-   "cover": true,
-   "hidden": false,
-   "alsoOn": []
-  },
-  {
-   "category": "Modern Murals",
-   "image": "images/work/modern-murals/03.jpg",
-   "featured": false,
-   "cover": false,
-   "hidden": false,
-   "alsoOn": []
-  },
-  {
-   "category": "Modern Murals",
-   "image": "images/work/modern-murals/04.jpg",
-   "featured": false,
-   "cover": false,
-   "hidden": false,
-   "alsoOn": []
-  },
-  {
-   "category": "Modern Murals",
-   "alsoOn": [
-    "Teen Rooms"
-   ],
-   "image": "images/work/modern-murals/05.jpg",
-   "featured": false,
-   "cover": false,
-   "hidden": false
-  },
-  {
-   "category": "Modern Murals",
-   "alsoOn": [
-    "Teen Rooms"
-   ],
-   "image": "images/work/modern-murals/12.jpg",
-   "project": "Modern Murals 1",
-   "featured": false,
-   "cover": false,
-   "hidden": false
-  },
-  {
-   "category": "Castles",
-   "alsoOn": [
-    "Medical"
-   ],
-   "image": "images/work/castles/01.jpg",
-   "project": "Castles 1",
-   "featured": false,
-   "cover": false,
-   "hidden": false
-  },
-  {
-   "category": "Castles",
-   "image": "images/work/castles/08.jpg",
-   "project": "Castles 1",
-   "featured": false,
-   "cover": false,
-   "hidden": false,
-   "alsoOn": []
-  },
-  {
-   "category": "Castles",
-   "image": "images/work/castles/09.jpg",
-   "project": "Castles 1",
-   "featured": false,
-   "cover": false,
-   "hidden": false,
-   "alsoOn": []
-  },
-  {
-   "category": "Castles",
-   "image": "images/work/castles/12.jpg",
-   "project": "Castles 1",
-   "featured": false,
-   "cover": true,
-   "hidden": false,
-   "alsoOn": []
-  },
-  {
-   "category": "Nurseries",
-   "image": "images/work/words-and-names/01.jpg",
-   "featured": false,
-   "cover": false,
-   "hidden": false,
-   "alsoOn": []
-  },
-  {
-   "category": "Literary Characters",
-   "alsoOn": [
-    "Schools"
-   ],
-   "image": "images/work/words-and-names/03.jpg",
-   "featured": false,
-   "cover": false,
-   "hidden": false
-  },
-  {
-   "category": "Literary Characters",
-   "alsoOn": [
-    "Schools"
-   ],
-   "image": "images/work/words-and-names/04.jpg",
-   "featured": false,
-   "cover": false,
-   "hidden": false
-  },
-  {
-   "category": "Words & Quotes",
-   "alsoOn": [
-    "Teen Rooms"
-   ],
-   "image": "images/work/words-and-names/06.jpg",
-   "featured": false,
-   "cover": false,
-   "hidden": false
-  },
-  {
-   "category": "Words & Quotes",
-   "alsoOn": [
-    "Nurseries"
-   ],
-   "image": "images/work/words-and-names/08.jpg",
-   "featured": false,
-   "cover": false,
-   "hidden": false
-  },
-  {
-   "category": "Words & Quotes",
-   "alsoOn": [
-    "Teen Rooms"
-   ],
-   "image": "images/work/words-and-names/09.jpg",
-   "project": "Words & Quotes 1",
-   "featured": false,
-   "cover": false,
-   "hidden": false
-  },
-  {
-   "category": "Teen Rooms",
-   "image": "images/work/words-and-names/11.jpg",
-   "featured": false,
-   "cover": true,
-   "hidden": false,
-   "alsoOn": []
-  },
-  {
-   "category": "Skies & Stars",
-   "alsoOn": [
-    "Teen Rooms"
-   ],
-   "image": "images/work/skies-and-stars/01.jpg",
-   "featured": false,
-   "cover": true,
-   "hidden": false
-  },
-  {
-   "category": "Skies & Stars",
-   "image": "images/work/skies-and-stars/02.jpg",
-   "featured": false,
-   "cover": false,
-   "hidden": false,
-   "alsoOn": []
-  },
-  {
-   "category": "Nurseries",
-   "image": "images/work/skies-and-stars/03.jpg",
-   "featured": false,
-   "cover": false,
-   "hidden": false,
-   "alsoOn": []
-  },
-  {
-   "category": "Schools",
-   "image": "images/work/skies-and-stars/04.jpg",
-   "featured": false,
-   "cover": false,
-   "hidden": false,
-   "alsoOn": []
-  },
-  {
-   "category": "Skies & Stars",
-   "image": "images/work/skies-and-stars/05.jpg",
-   "featured": false,
-   "cover": false,
-   "hidden": false,
-   "alsoOn": []
-  },
-  {
-   "category": "Skies & Stars",
-   "image": "images/work/skies-and-stars/06.jpg",
-   "featured": false,
-   "cover": false,
-   "hidden": false,
-   "alsoOn": []
-  },
-  {
-   "category": "Skies & Stars",
-   "image": "images/work/skies-and-stars/07.jpg",
-   "featured": false,
-   "cover": false,
-   "hidden": false,
-   "alsoOn": []
-  },
-  {
-   "category": "Skies & Stars",
-   "image": "images/work/skies-and-stars/08.jpg",
-   "featured": false,
-   "cover": false,
-   "hidden": false,
-   "alsoOn": []
-  },
-  {
-   "category": "Skies & Stars",
-   "image": "images/work/skies-and-stars/09.jpg",
-   "featured": false,
-   "cover": false,
-   "hidden": false,
-   "alsoOn": []
-  },
-  {
-   "category": "Skies & Stars",
-   "image": "images/work/skies-and-stars/11.jpg",
-   "featured": false,
-   "cover": false,
-   "hidden": false,
-   "alsoOn": []
-  },
-  {
-   "category": "Teen Rooms",
-   "image": "images/work/teen-rooms/02.jpg",
-   "featured": false,
-   "cover": false,
-   "hidden": false,
-   "alsoOn": []
-  },
-  {
-   "category": "Teen Rooms",
-   "image": "images/work/teen-rooms/04.jpg",
-   "featured": false,
-   "cover": false,
-   "hidden": false,
-   "alsoOn": []
-  },
-  {
-   "category": "Literary Characters",
-   "image": "images/work/dr-seuss/02.jpg",
-   "featured": false,
-   "cover": false,
-   "hidden": false,
-   "alsoOn": []
-  },
-  {
-   "category": "Literary Characters",
-   "image": "images/work/dr-seuss/03.jpg",
-   "project": "Literary Characters 1",
-   "featured": false,
-   "cover": false,
-   "hidden": false,
-   "alsoOn": []
-  },
-  {
-   "category": "Literary Characters",
-   "image": "images/work/dr-seuss/04.jpg",
-   "featured": false,
-   "cover": false,
-   "hidden": false,
-   "alsoOn": []
-  },
-  {
-   "category": "Literary Characters",
-   "image": "images/work/dr-seuss/07.jpg",
-   "project": "Literary Characters 1",
-   "featured": false,
-   "cover": false,
-   "hidden": false,
-   "alsoOn": []
-  },
-  {
-   "category": "Literary Characters",
-   "image": "images/work/dr-seuss/09.jpg",
-   "project": "Literary Characters 1",
-   "featured": false,
-   "cover": false,
-   "hidden": false,
-   "alsoOn": []
-  },
-  {
-   "category": "Literary Characters",
-   "image": "images/work/dr-seuss/10.jpg",
-   "featured": false,
-   "cover": false,
-   "hidden": false,
-   "alsoOn": []
-  },
-  {
-   "category": "Literary Characters",
-   "image": "images/work/dr-seuss/11.jpg",
-   "featured": false,
-   "cover": false,
-   "hidden": false,
-   "alsoOn": []
-  },
-  {
-   "category": "Literary Characters",
-   "alsoOn": [
-    "Schools"
-   ],
-   "image": "images/work/dr-seuss/12.jpg",
-   "featured": false,
-   "cover": false,
-   "hidden": false
-  },
-  {
-   "category": "Abstract Paintings",
-   "image": "images/work/abstract-paintings/01.jpg",
-   "featured": false,
-   "cover": false,
-   "hidden": false,
-   "alsoOn": []
-  },
-  {
-   "category": "Abstract Paintings",
-   "image": "images/work/abstract-paintings/02.jpg",
-   "featured": false,
-   "cover": false,
-   "hidden": false,
-   "alsoOn": []
-  },
-  {
-   "category": "Abstract Paintings",
-   "image": "images/work/abstract-paintings/03.jpg",
-   "featured": false,
-   "cover": false,
-   "hidden": false,
-   "alsoOn": []
-  },
-  {
-   "category": "Abstract Paintings",
-   "image": "images/work/abstract-paintings/04.jpg",
-   "project": "Abstract Paintings 1",
-   "featured": false,
-   "cover": false,
-   "hidden": false,
-   "alsoOn": []
-  },
-  {
-   "category": "Abstract Paintings",
-   "image": "images/work/abstract-paintings/06.jpg",
-   "featured": false,
-   "cover": false,
-   "hidden": false,
-   "alsoOn": []
-  },
-  {
-   "category": "Abstract Paintings",
-   "image": "images/work/abstract-paintings/07.jpg",
-   "featured": false,
-   "cover": false,
-   "hidden": false,
-   "alsoOn": []
-  },
-  {
-   "category": "Abstract Paintings",
-   "image": "images/work/abstract-paintings/10.jpg",
-   "featured": false,
-   "cover": false,
-   "hidden": false,
-   "alsoOn": []
-  },
-  {
-   "category": "Abstract Paintings",
-   "image": "images/work/abstract-paintings/11.jpg",
-   "featured": false,
-   "cover": false,
-   "hidden": false,
-   "alsoOn": []
-  }
- ]
+  "murals": [
+    {
+      "category": "Skies & Stars",
+      "image": "images/facebook/ig-18015730139775295-5.jpg",
+      "project": "Skies & Stars 4",
+      "featured": false,
+      "cover": false,
+      "hidden": false,
+      "alsoOn": []
+    },
+    {
+      "category": "Skies & Stars",
+      "image": "images/facebook/ig-18015730139775295-6.jpg",
+      "project": "Skies & Stars 4",
+      "featured": false,
+      "cover": false,
+      "hidden": false,
+      "alsoOn": []
+    },
+    {
+      "category": "Sports",
+      "image": "images/facebook/ig-18052884266483544-1.jpg",
+      "featured": false,
+      "cover": false,
+      "hidden": false,
+      "alsoOn": []
+    },
+    {
+      "category": "Skies & Stars",
+      "image": "images/facebook/ig-18015730139775295-5.jpg",
+      "project": "Skies & Stars 3",
+      "featured": false,
+      "cover": false,
+      "hidden": false,
+      "alsoOn": []
+    },
+    {
+      "category": "Skies & Stars",
+      "image": "images/facebook/ig-18015730139775295-6.jpg",
+      "project": "Skies & Stars 3",
+      "featured": false,
+      "cover": false,
+      "hidden": false,
+      "alsoOn": []
+    },
+    {
+      "category": "Skies & Stars",
+      "image": "images/facebook/ig-18127133593441264-1.jpg",
+      "featured": false,
+      "cover": false,
+      "hidden": false,
+      "alsoOn": []
+    },
+    {
+      "category": "Sports",
+      "image": "images/facebook/ig-18052884266483544-1.jpg",
+      "project": "Sports 3",
+      "featured": false,
+      "cover": false,
+      "hidden": false,
+      "alsoOn": []
+    },
+    {
+      "category": "Sports",
+      "image": "images/facebook/ig-18052884266483544-2.jpg",
+      "project": "Sports 3",
+      "featured": false,
+      "cover": false,
+      "hidden": false,
+      "alsoOn": []
+    },
+    {
+      "category": "Modern Murals",
+      "image": "images/facebook/ig-18104266367417592-3.jpg",
+      "featured": false,
+      "cover": false,
+      "hidden": false,
+      "alsoOn": []
+    },
+    {
+      "category": "Illustrative Paintings",
+      "image": "images/facebook/ig-18027857714706408-1.jpg",
+      "project": "Illustrative Paintings 2",
+      "featured": false,
+      "cover": false,
+      "hidden": false,
+      "alsoOn": []
+    },
+    {
+      "category": "Illustrative Paintings",
+      "image": "images/facebook/ig-18027857714706408-2.jpg",
+      "project": "Illustrative Paintings 2",
+      "featured": false,
+      "cover": true,
+      "hidden": false,
+      "alsoOn": []
+    },
+    {
+      "category": "Illustrative Paintings",
+      "image": "images/facebook/ig-18027857714706408-3.jpg",
+      "project": "Illustrative Paintings 2",
+      "featured": false,
+      "cover": false,
+      "hidden": false,
+      "alsoOn": []
+    },
+    {
+      "category": "Illustrative Paintings",
+      "image": "images/facebook/ig-18027857714706408-4.jpg",
+      "project": "Illustrative Paintings 2",
+      "featured": false,
+      "cover": false,
+      "hidden": false,
+      "alsoOn": []
+    },
+    {
+      "category": "Skies & Stars",
+      "image": "images/facebook/ig-18122086259104442-3.jpg",
+      "project": "Skies & Stars 2",
+      "featured": false,
+      "cover": false,
+      "hidden": false,
+      "alsoOn": []
+    },
+    {
+      "category": "Skies & Stars",
+      "image": "images/facebook/ig-18122086259104442-4.jpg",
+      "project": "Skies & Stars 2",
+      "featured": false,
+      "cover": false,
+      "hidden": false,
+      "alsoOn": []
+    },
+    {
+      "category": "Skies & Stars",
+      "image": "images/facebook/ig-18122086259104442-6.jpg",
+      "project": "Skies & Stars 2",
+      "featured": false,
+      "cover": false,
+      "hidden": false,
+      "alsoOn": []
+    },
+    {
+      "category": "Skies & Stars",
+      "image": "images/facebook/ig-18122086259104442-8.jpg",
+      "project": "Skies & Stars 2",
+      "featured": false,
+      "cover": false,
+      "hidden": false,
+      "alsoOn": []
+    },
+    {
+      "category": "Skies & Stars",
+      "image": "images/facebook/ig-18122086259104442-10.jpg",
+      "project": "Skies & Stars 2",
+      "featured": false,
+      "cover": false,
+      "hidden": false,
+      "alsoOn": []
+    },
+    {
+      "category": "Skies & Stars",
+      "image": "images/facebook/ig-18122086259104442-12.jpg",
+      "project": "Skies & Stars 2",
+      "featured": false,
+      "cover": false,
+      "hidden": false,
+      "alsoOn": []
+    },
+    {
+      "category": "Skies & Stars",
+      "image": "images/facebook/ig-18122086259104442-14.jpg",
+      "project": "Skies & Stars 2",
+      "featured": false,
+      "cover": false,
+      "hidden": false,
+      "alsoOn": []
+    },
+    {
+      "category": "Skies & Stars",
+      "image": "images/facebook/ig-18122086259104442-15.jpg",
+      "project": "Skies & Stars 2",
+      "featured": false,
+      "cover": false,
+      "hidden": false,
+      "alsoOn": []
+    },
+    {
+      "category": "Corporate",
+      "image": "images/facebook/ig-18133472368685604-1.jpg",
+      "project": "Corporate 1",
+      "featured": false,
+      "cover": false,
+      "hidden": false,
+      "alsoOn": []
+    },
+    {
+      "category": "Corporate",
+      "image": "images/facebook/ig-18133472368685604-2.jpg",
+      "project": "Corporate 1",
+      "featured": false,
+      "cover": false,
+      "hidden": false,
+      "alsoOn": []
+    },
+    {
+      "category": "Corporate",
+      "image": "images/facebook/ig-18133472368685604-3.jpg",
+      "project": "Corporate 1",
+      "featured": false,
+      "cover": false,
+      "hidden": false,
+      "alsoOn": []
+    },
+    {
+      "category": "Corporate",
+      "image": "images/facebook/ig-18133472368685604-4.jpg",
+      "project": "Corporate 1",
+      "featured": false,
+      "cover": false,
+      "hidden": false,
+      "alsoOn": []
+    },
+    {
+      "category": "Corporate",
+      "image": "images/facebook/ig-18133472368685604-5.jpg",
+      "project": "Corporate 1",
+      "featured": false,
+      "cover": false,
+      "hidden": false,
+      "alsoOn": []
+    },
+    {
+      "category": "Corporate",
+      "image": "images/facebook/ig-18133472368685604-6.jpg",
+      "project": "Corporate 1",
+      "featured": false,
+      "cover": false,
+      "hidden": false,
+      "alsoOn": []
+    },
+    {
+      "category": "Corporate",
+      "image": "images/facebook/ig-18133472368685604-7.jpg",
+      "project": "Corporate 1",
+      "featured": false,
+      "cover": false,
+      "hidden": false,
+      "alsoOn": []
+    },
+    {
+      "category": "Illustrative Paintings",
+      "image": "images/facebook/ig-18027857714706408-1.jpg",
+      "project": "Illustrative Paintings 1",
+      "featured": false,
+      "cover": false,
+      "hidden": false,
+      "alsoOn": []
+    },
+    {
+      "category": "Illustrative Paintings",
+      "image": "images/facebook/ig-18027857714706408-2.jpg",
+      "project": "Illustrative Paintings 1",
+      "featured": false,
+      "cover": false,
+      "hidden": false,
+      "alsoOn": []
+    },
+    {
+      "category": "Illustrative Paintings",
+      "image": "images/facebook/ig-18027857714706408-3.jpg",
+      "project": "Illustrative Paintings 1",
+      "featured": false,
+      "cover": false,
+      "hidden": false,
+      "alsoOn": []
+    },
+    {
+      "category": "Illustrative Paintings",
+      "image": "images/facebook/ig-18027857714706408-4.jpg",
+      "project": "Illustrative Paintings 1",
+      "featured": false,
+      "cover": false,
+      "hidden": false,
+      "alsoOn": []
+    },
+    {
+      "category": "Under the Sea",
+      "alsoOn": [
+        "Medical"
+      ],
+      "image": "images/facebook/ig-18103721177657367-1.jpg",
+      "project": "Under the Sea room",
+      "featured": false,
+      "cover": false,
+      "hidden": false
+    },
+    {
+      "category": "Under the Sea",
+      "image": "images/facebook/ig-18103721177657367-2.jpg",
+      "project": "Under the Sea room",
+      "featured": false,
+      "cover": false,
+      "hidden": false,
+      "alsoOn": []
+    },
+    {
+      "category": "Under the Sea",
+      "image": "images/facebook/ig-18103721177657367-3.jpg",
+      "project": "Under the Sea room",
+      "featured": false,
+      "cover": false,
+      "hidden": false,
+      "alsoOn": []
+    },
+    {
+      "category": "Under the Sea",
+      "image": "images/facebook/ig-18103721177657367-4.jpg",
+      "project": "Under the Sea room",
+      "featured": false,
+      "cover": false,
+      "hidden": false,
+      "alsoOn": []
+    },
+    {
+      "category": "Under the Sea",
+      "image": "images/facebook/ig-18103721177657367-5.jpg",
+      "project": "Under the Sea room",
+      "featured": false,
+      "cover": false,
+      "hidden": false,
+      "alsoOn": []
+    },
+    {
+      "category": "Under the Sea",
+      "image": "images/facebook/ig-18103721177657367-6.jpg",
+      "project": "Under the Sea room",
+      "featured": false,
+      "cover": false,
+      "hidden": false,
+      "alsoOn": []
+    },
+    {
+      "category": "Skies & Stars",
+      "alsoOn": [
+        "Nurseries"
+      ],
+      "image": "images/facebook/ig-18128635645713833-1.jpg",
+      "project": "Skies & Stars 1",
+      "featured": false,
+      "cover": false,
+      "hidden": false
+    },
+    {
+      "category": "Skies & Stars",
+      "alsoOn": [
+        "Nurseries"
+      ],
+      "image": "images/facebook/ig-18128635645713833-2.jpg",
+      "project": "Skies & Stars 1",
+      "featured": false,
+      "cover": false,
+      "hidden": false
+    },
+    {
+      "category": "Animated Movie Characters",
+      "alsoOn": [
+        "Animated Movie Characters"
+      ],
+      "image": "images/facebook/ig-18450701542180231-1.jpg",
+      "project": "Animated Movie Characters 1",
+      "featured": false,
+      "cover": true,
+      "hidden": false
+    },
+    {
+      "category": "Animated Movie Characters",
+      "image": "images/facebook/ig-18450701542180231-2.jpg",
+      "project": "Animated Movie Characters 1",
+      "featured": false,
+      "cover": false,
+      "hidden": false,
+      "alsoOn": []
+    },
+    {
+      "category": "Nurseries",
+      "image": "images/work/nurseries/01.jpg",
+      "featured": false,
+      "cover": false,
+      "hidden": false,
+      "alsoOn": []
+    },
+    {
+      "category": "Nurseries",
+      "alsoOn": [
+        "Jungle & Safari"
+      ],
+      "image": "images/work/nurseries/03.jpg",
+      "featured": false,
+      "cover": false,
+      "hidden": false
+    },
+    {
+      "category": "Nurseries",
+      "image": "images/work/nurseries/05.jpg",
+      "featured": false,
+      "cover": false,
+      "hidden": false,
+      "alsoOn": []
+    },
+    {
+      "category": "Nurseries",
+      "alsoOn": [
+        "Nurseries"
+      ],
+      "image": "images/work/nurseries/09.jpg",
+      "project": "Nurseries 1",
+      "featured": false,
+      "cover": true,
+      "hidden": false
+    },
+    {
+      "category": "Superheroes",
+      "image": "images/work/superheroes/01.jpg",
+      "featured": false,
+      "cover": false,
+      "hidden": false,
+      "alsoOn": []
+    },
+    {
+      "category": "Superheroes",
+      "alsoOn": [
+        "Superheroes"
+      ],
+      "image": "images/work/superheroes/02.jpg",
+      "featured": false,
+      "cover": false,
+      "hidden": false
+    },
+    {
+      "category": "Superheroes",
+      "image": "images/work/superheroes/03.jpg",
+      "project": "Superheroes 1",
+      "featured": false,
+      "cover": false,
+      "hidden": false,
+      "alsoOn": []
+    },
+    {
+      "category": "Superheroes",
+      "image": "images/work/superheroes/05.jpg",
+      "project": "Superheroes 1",
+      "featured": false,
+      "cover": false,
+      "hidden": false,
+      "alsoOn": []
+    },
+    {
+      "category": "Superheroes",
+      "image": "images/work/superheroes/06.jpg",
+      "project": "Superheroes 1",
+      "featured": false,
+      "cover": false,
+      "hidden": false,
+      "alsoOn": []
+    },
+    {
+      "category": "Superheroes",
+      "image": "images/work/superheroes/07.jpg",
+      "project": "Superheroes 1",
+      "featured": false,
+      "cover": false,
+      "hidden": false,
+      "alsoOn": []
+    },
+    {
+      "category": "Superheroes",
+      "image": "images/work/superheroes/10.jpg",
+      "project": "Superheroes 1",
+      "featured": false,
+      "cover": false,
+      "hidden": false,
+      "alsoOn": []
+    },
+    {
+      "category": "Jungle & Safari",
+      "image": "images/work/jungle-and-safari/01.jpg",
+      "project": "Safari",
+      "featured": false,
+      "cover": false,
+      "hidden": false,
+      "alsoOn": []
+    },
+    {
+      "category": "Jungle & Safari",
+      "image": "images/work/jungle-and-safari/02.jpg",
+      "project": "Safari",
+      "featured": false,
+      "cover": true,
+      "hidden": false,
+      "alsoOn": []
+    },
+    {
+      "category": "Jungle & Safari",
+      "image": "images/work/jungle-and-safari/05.jpg",
+      "project": "Jungle & Safari 1",
+      "featured": false,
+      "cover": true,
+      "hidden": false,
+      "alsoOn": []
+    },
+    {
+      "category": "Jungle & Safari",
+      "alsoOn": [
+        "Medical"
+      ],
+      "image": "images/work/jungle-and-safari/06.jpg",
+      "project": "Jungle & Safari 2",
+      "featured": false,
+      "cover": false,
+      "hidden": false
+    },
+    {
+      "category": "Jungle & Safari",
+      "alsoOn": [
+        "Medical"
+      ],
+      "image": "images/work/jungle-and-safari/07.jpg",
+      "project": "Jungle & Safari 2",
+      "featured": false,
+      "cover": false,
+      "hidden": false
+    },
+    {
+      "category": "Sports",
+      "image": "images/work/sports/01.jpg",
+      "featured": false,
+      "cover": false,
+      "hidden": false,
+      "alsoOn": []
+    },
+    {
+      "category": "Sports",
+      "image": "images/work/sports/02.jpg",
+      "featured": false,
+      "cover": false,
+      "hidden": false,
+      "alsoOn": []
+    },
+    {
+      "category": "Sports",
+      "image": "images/work/sports/05.jpg",
+      "project": "Sports 2",
+      "featured": false,
+      "cover": false,
+      "hidden": false,
+      "alsoOn": []
+    },
+    {
+      "category": "Sports",
+      "image": "images/work/sports/07.jpg",
+      "project": "Sports 2",
+      "featured": false,
+      "cover": false,
+      "hidden": false,
+      "alsoOn": []
+    },
+    {
+      "category": "Sports",
+      "image": "images/work/sports/09.jpg",
+      "project": "Sports 1",
+      "featured": false,
+      "cover": false,
+      "hidden": false,
+      "alsoOn": []
+    },
+    {
+      "category": "Sports",
+      "image": "images/work/sports/10.jpg",
+      "featured": false,
+      "cover": false,
+      "hidden": false,
+      "alsoOn": []
+    },
+    {
+      "category": "Sports",
+      "image": "images/work/sports/11.jpg",
+      "featured": false,
+      "cover": false,
+      "hidden": false,
+      "alsoOn": []
+    },
+    {
+      "category": "Paris",
+      "image": "images/work/paris/01.jpg",
+      "project": "Paris 1",
+      "featured": false,
+      "cover": false,
+      "hidden": false,
+      "alsoOn": []
+    },
+    {
+      "category": "Paris",
+      "image": "images/work/paris/02.jpg",
+      "project": "Paris 1",
+      "featured": false,
+      "cover": false,
+      "hidden": false,
+      "alsoOn": []
+    },
+    {
+      "category": "Paris",
+      "image": "images/work/paris/04.jpg",
+      "featured": false,
+      "cover": false,
+      "hidden": false,
+      "alsoOn": []
+    },
+    {
+      "category": "Paris",
+      "image": "images/work/paris/09.jpg",
+      "project": "Paris 2",
+      "featured": false,
+      "cover": false,
+      "hidden": false,
+      "alsoOn": []
+    },
+    {
+      "category": "Paris",
+      "image": "images/work/paris/12.jpg",
+      "featured": false,
+      "cover": false,
+      "hidden": false,
+      "alsoOn": []
+    },
+    {
+      "category": "Under the Sea",
+      "image": "images/work/under-the-sea/01.jpg",
+      "project": "Under the Sea 1",
+      "featured": false,
+      "cover": false,
+      "hidden": false,
+      "alsoOn": []
+    },
+    {
+      "category": "Under the Sea",
+      "image": "images/work/under-the-sea/03.jpg",
+      "project": "Under the Sea 1",
+      "featured": false,
+      "cover": false,
+      "hidden": false,
+      "alsoOn": []
+    },
+    {
+      "category": "Under the Sea",
+      "image": "images/work/under-the-sea/04.jpg",
+      "project": "Under the Sea 1",
+      "featured": false,
+      "cover": false,
+      "hidden": false,
+      "alsoOn": []
+    },
+    {
+      "category": "Under the Sea",
+      "alsoOn": [
+        "Medical"
+      ],
+      "image": "images/work/under-the-sea/08.jpg",
+      "project": "Under the Sea 2",
+      "featured": false,
+      "cover": false,
+      "hidden": false
+    },
+    {
+      "category": "Under the Sea",
+      "image": "images/work/under-the-sea/10.jpg",
+      "project": "Under the Sea 2",
+      "featured": false,
+      "cover": false,
+      "hidden": false,
+      "alsoOn": []
+    },
+    {
+      "category": "Under the Sea",
+      "alsoOn": [
+        "Medical"
+      ],
+      "image": "images/work/under-the-sea/11.jpg",
+      "project": "Under the Sea 2",
+      "featured": false,
+      "cover": false,
+      "hidden": false
+    },
+    {
+      "category": "Animated Movie Characters",
+      "image": "images/work/disney-favorites/01.jpg",
+      "featured": false,
+      "cover": false,
+      "hidden": false,
+      "alsoOn": []
+    },
+    {
+      "category": "Illustrative Paintings",
+      "image": "images/work/disney-favorites/02.jpg",
+      "featured": false,
+      "cover": false,
+      "hidden": false,
+      "alsoOn": []
+    },
+    {
+      "category": "Stripes",
+      "image": "images/work/stripes/04.jpg",
+      "featured": false,
+      "cover": false,
+      "hidden": false,
+      "alsoOn": []
+    },
+    {
+      "category": "Stripes",
+      "image": "images/work/stripes/05.jpg",
+      "project": "Stripes 1",
+      "featured": false,
+      "cover": false,
+      "hidden": false,
+      "alsoOn": []
+    },
+    {
+      "category": "Stripes",
+      "image": "images/work/stripes/07.jpg",
+      "project": "Stripes 2",
+      "featured": false,
+      "cover": false,
+      "hidden": false,
+      "alsoOn": []
+    },
+    {
+      "category": "Stripes",
+      "image": "images/work/stripes/10.jpg",
+      "project": "Stripes 3",
+      "featured": false,
+      "cover": false,
+      "hidden": false,
+      "alsoOn": []
+    },
+    {
+      "category": "Schools",
+      "image": "images/work/schools/01.jpg",
+      "project": "Schools 1",
+      "featured": false,
+      "cover": false,
+      "hidden": false,
+      "alsoOn": []
+    },
+    {
+      "category": "Schools",
+      "alsoOn": [
+        "Literary Characters"
+      ],
+      "image": "images/work/schools/03.jpg",
+      "project": "Schools 2",
+      "featured": false,
+      "cover": false,
+      "hidden": false
+    },
+    {
+      "category": "Schools",
+      "alsoOn": [
+        "Literary Characters"
+      ],
+      "image": "images/work/schools/04.jpg",
+      "project": "Schools 2",
+      "featured": false,
+      "cover": false,
+      "hidden": false
+    },
+    {
+      "category": "Schools",
+      "alsoOn": [
+        "Literary Characters"
+      ],
+      "image": "images/work/schools/05.jpg",
+      "featured": false,
+      "cover": false,
+      "hidden": false
+    },
+    {
+      "category": "Literary Characters",
+      "alsoOn": [
+        "Schools"
+      ],
+      "image": "images/work/storybook-characters/05.jpg",
+      "featured": false,
+      "cover": false,
+      "hidden": false
+    },
+    {
+      "category": "Literary Characters",
+      "alsoOn": [
+        "Medical"
+      ],
+      "image": "images/work/storybook-characters/08.jpg",
+      "featured": false,
+      "cover": false,
+      "hidden": false
+    },
+    {
+      "category": "Literary Characters",
+      "alsoOn": [
+        "Medical"
+      ],
+      "image": "images/work/storybook-characters/10.jpg",
+      "featured": false,
+      "cover": false,
+      "hidden": false
+    },
+    {
+      "category": "Literary Characters",
+      "image": "images/work/storybook-characters/11.jpg",
+      "featured": false,
+      "cover": false,
+      "hidden": false,
+      "alsoOn": []
+    },
+    {
+      "category": "Literary Characters",
+      "alsoOn": [
+        "Animated Movie Characters"
+      ],
+      "image": "images/work/storybook-characters/12.jpg",
+      "featured": false,
+      "cover": false,
+      "hidden": false
+    },
+    {
+      "category": "Modern Murals",
+      "image": "images/work/modern-murals/01.jpg",
+      "featured": false,
+      "cover": false,
+      "hidden": false,
+      "alsoOn": []
+    },
+    {
+      "category": "Modern Murals",
+      "image": "images/work/modern-murals/02.jpg",
+      "featured": false,
+      "cover": true,
+      "hidden": false,
+      "alsoOn": []
+    },
+    {
+      "category": "Modern Murals",
+      "image": "images/work/modern-murals/03.jpg",
+      "featured": false,
+      "cover": false,
+      "hidden": false,
+      "alsoOn": []
+    },
+    {
+      "category": "Modern Murals",
+      "image": "images/work/modern-murals/04.jpg",
+      "featured": false,
+      "cover": false,
+      "hidden": false,
+      "alsoOn": []
+    },
+    {
+      "category": "Modern Murals",
+      "alsoOn": [
+        "Teen Rooms"
+      ],
+      "image": "images/work/modern-murals/05.jpg",
+      "featured": false,
+      "cover": false,
+      "hidden": false
+    },
+    {
+      "category": "Modern Murals",
+      "alsoOn": [
+        "Teen Rooms"
+      ],
+      "image": "images/work/modern-murals/12.jpg",
+      "project": "Modern Murals 1",
+      "featured": false,
+      "cover": false,
+      "hidden": false
+    },
+    {
+      "category": "Castles",
+      "alsoOn": [
+        "Medical"
+      ],
+      "image": "images/work/castles/01.jpg",
+      "project": "Castles 1",
+      "featured": false,
+      "cover": false,
+      "hidden": false
+    },
+    {
+      "category": "Castles",
+      "image": "images/work/castles/08.jpg",
+      "project": "Castles 1",
+      "featured": false,
+      "cover": false,
+      "hidden": false,
+      "alsoOn": []
+    },
+    {
+      "category": "Castles",
+      "image": "images/work/castles/09.jpg",
+      "project": "Castles 1",
+      "featured": false,
+      "cover": false,
+      "hidden": false,
+      "alsoOn": []
+    },
+    {
+      "category": "Castles",
+      "image": "images/work/castles/12.jpg",
+      "project": "Castles 1",
+      "featured": false,
+      "cover": true,
+      "hidden": false,
+      "alsoOn": []
+    },
+    {
+      "category": "Nurseries",
+      "image": "images/work/words-and-names/01.jpg",
+      "featured": false,
+      "cover": false,
+      "hidden": false,
+      "alsoOn": []
+    },
+    {
+      "category": "Literary Characters",
+      "alsoOn": [
+        "Schools"
+      ],
+      "image": "images/work/words-and-names/03.jpg",
+      "featured": false,
+      "cover": false,
+      "hidden": false
+    },
+    {
+      "category": "Literary Characters",
+      "alsoOn": [
+        "Schools"
+      ],
+      "image": "images/work/words-and-names/04.jpg",
+      "featured": false,
+      "cover": false,
+      "hidden": false
+    },
+    {
+      "category": "Words & Quotes",
+      "alsoOn": [
+        "Teen Rooms"
+      ],
+      "image": "images/work/words-and-names/06.jpg",
+      "featured": false,
+      "cover": false,
+      "hidden": false
+    },
+    {
+      "category": "Words & Quotes",
+      "alsoOn": [
+        "Nurseries"
+      ],
+      "image": "images/work/words-and-names/08.jpg",
+      "featured": false,
+      "cover": false,
+      "hidden": false
+    },
+    {
+      "category": "Words & Quotes",
+      "alsoOn": [
+        "Teen Rooms"
+      ],
+      "image": "images/work/words-and-names/09.jpg",
+      "project": "Words & Quotes 1",
+      "featured": false,
+      "cover": false,
+      "hidden": false
+    },
+    {
+      "category": "Teen Rooms",
+      "image": "images/work/words-and-names/11.jpg",
+      "featured": false,
+      "cover": true,
+      "hidden": false,
+      "alsoOn": []
+    },
+    {
+      "category": "Skies & Stars",
+      "alsoOn": [
+        "Teen Rooms"
+      ],
+      "image": "images/work/skies-and-stars/01.jpg",
+      "featured": false,
+      "cover": true,
+      "hidden": false
+    },
+    {
+      "category": "Skies & Stars",
+      "image": "images/work/skies-and-stars/02.jpg",
+      "featured": false,
+      "cover": false,
+      "hidden": false,
+      "alsoOn": []
+    },
+    {
+      "category": "Nurseries",
+      "image": "images/work/skies-and-stars/03.jpg",
+      "featured": false,
+      "cover": false,
+      "hidden": false,
+      "alsoOn": []
+    },
+    {
+      "category": "Schools",
+      "image": "images/work/skies-and-stars/04.jpg",
+      "featured": false,
+      "cover": false,
+      "hidden": false,
+      "alsoOn": []
+    },
+    {
+      "category": "Skies & Stars",
+      "image": "images/work/skies-and-stars/05.jpg",
+      "featured": false,
+      "cover": false,
+      "hidden": false,
+      "alsoOn": []
+    },
+    {
+      "category": "Skies & Stars",
+      "image": "images/work/skies-and-stars/06.jpg",
+      "featured": false,
+      "cover": false,
+      "hidden": false,
+      "alsoOn": []
+    },
+    {
+      "category": "Skies & Stars",
+      "image": "images/work/skies-and-stars/07.jpg",
+      "featured": false,
+      "cover": false,
+      "hidden": false,
+      "alsoOn": []
+    },
+    {
+      "category": "Skies & Stars",
+      "image": "images/work/skies-and-stars/08.jpg",
+      "featured": false,
+      "cover": false,
+      "hidden": false,
+      "alsoOn": []
+    },
+    {
+      "category": "Skies & Stars",
+      "image": "images/work/skies-and-stars/09.jpg",
+      "featured": false,
+      "cover": false,
+      "hidden": false,
+      "alsoOn": []
+    },
+    {
+      "category": "Skies & Stars",
+      "image": "images/work/skies-and-stars/11.jpg",
+      "featured": false,
+      "cover": false,
+      "hidden": false,
+      "alsoOn": []
+    },
+    {
+      "category": "Teen Rooms",
+      "image": "images/work/teen-rooms/02.jpg",
+      "featured": false,
+      "cover": false,
+      "hidden": false,
+      "alsoOn": []
+    },
+    {
+      "category": "Teen Rooms",
+      "image": "images/work/teen-rooms/04.jpg",
+      "featured": false,
+      "cover": false,
+      "hidden": false,
+      "alsoOn": []
+    },
+    {
+      "category": "Literary Characters",
+      "image": "images/work/dr-seuss/02.jpg",
+      "featured": false,
+      "cover": false,
+      "hidden": false,
+      "alsoOn": []
+    },
+    {
+      "category": "Literary Characters",
+      "image": "images/work/dr-seuss/03.jpg",
+      "project": "Literary Characters 1",
+      "featured": false,
+      "cover": false,
+      "hidden": false,
+      "alsoOn": []
+    },
+    {
+      "category": "Literary Characters",
+      "image": "images/work/dr-seuss/04.jpg",
+      "featured": false,
+      "cover": false,
+      "hidden": false,
+      "alsoOn": []
+    },
+    {
+      "category": "Literary Characters",
+      "image": "images/work/dr-seuss/07.jpg",
+      "project": "Literary Characters 1",
+      "featured": false,
+      "cover": false,
+      "hidden": false,
+      "alsoOn": []
+    },
+    {
+      "category": "Literary Characters",
+      "image": "images/work/dr-seuss/09.jpg",
+      "project": "Literary Characters 1",
+      "featured": false,
+      "cover": false,
+      "hidden": false,
+      "alsoOn": []
+    },
+    {
+      "category": "Literary Characters",
+      "image": "images/work/dr-seuss/10.jpg",
+      "featured": false,
+      "cover": false,
+      "hidden": false,
+      "alsoOn": []
+    },
+    {
+      "category": "Literary Characters",
+      "image": "images/work/dr-seuss/11.jpg",
+      "featured": false,
+      "cover": false,
+      "hidden": false,
+      "alsoOn": []
+    },
+    {
+      "category": "Literary Characters",
+      "alsoOn": [
+        "Schools"
+      ],
+      "image": "images/work/dr-seuss/12.jpg",
+      "featured": false,
+      "cover": false,
+      "hidden": false
+    },
+    {
+      "category": "Abstract Paintings",
+      "image": "images/work/abstract-paintings/01.jpg",
+      "featured": false,
+      "cover": false,
+      "hidden": false,
+      "alsoOn": []
+    },
+    {
+      "category": "Abstract Paintings",
+      "image": "images/work/abstract-paintings/02.jpg",
+      "featured": false,
+      "cover": false,
+      "hidden": false,
+      "alsoOn": []
+    },
+    {
+      "category": "Abstract Paintings",
+      "image": "images/work/abstract-paintings/03.jpg",
+      "featured": false,
+      "cover": false,
+      "hidden": false,
+      "alsoOn": []
+    },
+    {
+      "category": "Abstract Paintings",
+      "image": "images/work/abstract-paintings/04.jpg",
+      "project": "Abstract Paintings 1",
+      "featured": false,
+      "cover": false,
+      "hidden": false,
+      "alsoOn": []
+    },
+    {
+      "category": "Abstract Paintings",
+      "image": "images/work/abstract-paintings/06.jpg",
+      "featured": false,
+      "cover": false,
+      "hidden": false,
+      "alsoOn": []
+    },
+    {
+      "category": "Abstract Paintings",
+      "image": "images/work/abstract-paintings/07.jpg",
+      "featured": false,
+      "cover": false,
+      "hidden": false,
+      "alsoOn": []
+    },
+    {
+      "category": "Abstract Paintings",
+      "image": "images/work/abstract-paintings/10.jpg",
+      "featured": false,
+      "cover": false,
+      "hidden": false,
+      "alsoOn": []
+    },
+    {
+      "category": "Abstract Paintings",
+      "image": "images/work/abstract-paintings/11.jpg",
+      "featured": false,
+      "cover": false,
+      "hidden": false,
+      "alsoOn": []
+    }
+  ]
 }
