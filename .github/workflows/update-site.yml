@@ -62,11 +62,17 @@ jobs:
       - name: Move sorted new photos into the gallery
         run: python tools/sort_inbox.py
 
+      - name: List photos that came off the site in "Removed photos"
+        run: python tools/keep_removed.py
+
       - name: Make light web copies of new photos
         run: python tools/make_web_images.py
 
       - name: Make the category pages
         run: python tools/make_pages.py
+
+      - name: Check the lists (stops here if a post is doubled or a photo has no file)
+        run: python tools/check_content.py
 
       - name: Save the changes
         id: save
