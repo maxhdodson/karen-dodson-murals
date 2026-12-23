@@ -588,6 +588,11 @@ function dress(doc, slug, cat, shown) {
         change({ t: "off", image: m.image, cat }, `Off ${cat}`); show(true);
       };
       piece.dataset.set = JSON.stringify(set);
+      const img = piece.querySelector("img"), z = sizes[m.image];      // hold the photo's space while it loads, so nothing jumps
+      if (z && !img.complete) {
+        img.style.setProperty("aspect-ratio", `${z.w} / ${z.h}`, "important");
+        img.addEventListener("load", () => img.style.removeProperty("aspect-ratio"), { once: true });
+      }
     }
   } else {
     for (const a of doc.querySelectorAll(".cover")) {
