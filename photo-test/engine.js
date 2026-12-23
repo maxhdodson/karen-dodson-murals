@@ -17,6 +17,8 @@ export const pagesOf = (m) => [m.category, ...(Array.isArray(m.alsoOn) ? m.alsoO
 export const onPage = (m, cat) => !m.hidden && pagesOf(m).includes(cat);
 export const photosOn = (s, cat) => s.murals.filter((m) => m && m.image && onPage(m, cat));
 export const count = (s, cat) => photosOn(s, cat).length;
+/** The big photo at the top of the home page. It doesn't have to be on any page. */
+export const topPhoto = (s) => s.site.topPhoto || (s.murals.find((m) => m.featured && !m.hidden) || s.murals.find((m) => !m.hidden))?.image || "";
 /** The Instagram post a photo came from; photos of one post are one mural. */
 export const postId = (image) => (/\/((?:ig-)?\d+(?:_\d+)?)-\d+\.\w+$/.exec(image) || [])[1] || "";
 const order = (image) => Number((/-(\d+)\.\w+$/.exec(image) || [])[1] || 0);
@@ -58,10 +60,8 @@ function takeOut(s, image) {
 }
 
 function hang(s, image, cat, extra = {}) {
-  // The site uses the first photo in the list as the main photo when none is chosen. New photos go first, so hold on
-  // to the main photo she has now.
-  const main = s.murals.find((m) => !m.hidden);
-  if (main && !s.murals.some((m) => m.featured && !m.hidden)) main.featured = true;
+  // With no main photo chosen the site uses the first in the list. New photos go first, so hold on to the one she has now.
+  if (!s.site.topPhoto && topPhoto(s)) s.site.topPhoto = topPhoto(s);
   const id = postId(image);
   const kin = id ? s.murals.filter((m) => m.category === cat && !m.hidden && postId(m.image) === id) : [];
   const m = { category: cat, image, featured: false, cover: false, hidden: false, alsoOn: [], ...extra };
@@ -109,6 +109,7 @@ export function apply(s, op) {
         return true;
       }
       const { image, title, caption, project } = at.rec;
+      if (!s.site.topPhoto && topPhoto(s) === image) s.site.topPhoto = image;      // off the page, still at the top of the home page
       s.murals.splice(at.i, 1);
       s.removed.unshift({ image, category: op.cat, from: "site", at: op.at || "", ...(title && { title }), ...(caption && { caption }), ...(project && { project }) });
       return true;
@@ -133,8 +134,8 @@ export function apply(s, op) {
       return true;
     }
     case "home": {                                   // the big photo on the home page
-      if (!at || at.where !== "murals" || (at.rec.featured && s.murals.filter((m) => m.featured).length === 1)) return false;
-      for (const m of s.murals) m.featured = m.image === op.image;
+      if (!at || s.site.topPhoto === op.image) return false;
+      s.site.topPhoto = op.image;
       return true;
     }
     case "cover": {
@@ -161,7 +162,7 @@ export function apply(s, op) {
 /** The step that undoes `op`, worked out before it is applied. */
 export function undoOf(s, op) {
   if (op.t === "site") return { t: "site", set: Object.fromEntries(Object.keys(op.set).map((k) => [k, s.site[k] ?? ""])) };
-  if (op.t === "home") { const was = s.murals.find((m) => m.featured); return was ? { t: "home", image: was.image } : null; }
+  if (op.t === "home") { const image = topPhoto(s); return image ? { t: "home", image } : null; }
   if (op.t === "cover") { const was = s.murals.find((m) => m.category === op.cat && m.cover); return was ? { t: "cover", image: was.image, cat: op.cat } : null; }
   if (op.t === "add") return { t: "off", image: op.image, cat: op.cat };
   const at = find(s, op.image);

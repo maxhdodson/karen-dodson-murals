@@ -24,6 +24,9 @@ main { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; }
 .grey { color: var(--grey); }
 .test-note { padding: .35rem 1rem; text-align: center; font-size: .82rem; background: #e6e0d3; color: #3b372f; }
 
+.hint { display: flex; align-items: center; justify-content: center; gap: .9rem; padding: .6rem 1rem; background: #e3ebe6; color: #1f3a2f; line-height: 1.3; }
+.hint .btn { min-height: 44px; background: var(--yes); border-color: var(--yes); color: #fff; }
+
 /* Buttons */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 48px; padding: .6rem 1.35rem; border: 1px solid var(--ink); border-radius: 999px;
   background: var(--ink); color: var(--wall); font-weight: 500; line-height: 1.2; text-decoration: none; cursor: pointer; transition: transform .12s, background .2s; }
@@ -57,6 +60,11 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round
 .card { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; will-change: transform; }
 .card figure { position: relative; margin: 0; max-width: 100%; max-height: 100%; min-width: 120px; min-height: 120px; display: flex; background: var(--wall-2); box-shadow: 0 1px 2px rgba(28,27,25,.18), 0 14px 34px -14px rgba(28,27,25,.45); overflow: hidden; }
 .card img { max-width: 100cqw; max-height: 100cqh; object-fit: contain; pointer-events: none; -webkit-user-drag: none; }
+.soon { display: none; }
+.coming { width: min(100%, 420px); aspect-ratio: 4 / 5; }
+.coming img { opacity: 0; position: absolute; }
+.coming .soon { display: grid; place-items: center; width: 100%; color: var(--grey); animation: later .2s .7s both; }
+@keyframes later { from { opacity: 0; } }
 .card.top { cursor: grab; z-index: 2; }
 .card.top:active { cursor: grabbing; }
 .card.next { transform: scale(.94) translateY(10px); opacity: .55; }
@@ -145,7 +153,7 @@ body.tidy { background: #2c3945; color: #eef1f3; }
 .picked span { flex: 1; max-width: 16rem; line-height: 1.2; }
 .picked .btn { min-height: 48px; padding: 0 1rem; white-space: nowrap; }
 .picked .btn:disabled { opacity: .4; }
-#order { max-width: 11rem; min-height: 44px; padding: 0 .7rem; border: 1px solid #b9b2a7; border-radius: 999px; background: var(--wall); color: inherit; font: inherit; font-size: .95rem; }
+#order { max-width: 11rem; min-height: 44px; padding: 0 .7rem; border: 1px solid #b9b2a7; border-radius: 999px; background: var(--wall); color: inherit; font: inherit; font-size: 16px; }   /* 16px: smaller makes an iPhone zoom in */
 .center { display: flex; justify-content: center; margin-top: 1.4rem; }
 .form { display: grid; gap: 1.1rem; margin-top: 1.2rem; }
 .form label:not(.btn) { display: grid; gap: .3rem; font-weight: 500; }
