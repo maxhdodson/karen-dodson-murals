@@ -5438,6 +5438,21 @@
   "bytes": 100479,
   "web": []
  },
+ "images/uploads/modern-swirl-mural-top.jpg": {
+  "w": 2400,
+  "h": 1590,
+  "bytes": 946645,
+  "web": [
+   [
+    "images/web/uploads/modern-swirl-mural-top-1200.jpg",
+    1200
+   ],
+   [
+    "images/web/uploads/modern-swirl-mural-top-2000.jpg",
+    2000
+   ]
+  ]
+ },
  "images/work/abstract-paintings/01.jpg": {
   "w": 2015,
   "h": 1495,
