@@ -517,7 +517,7 @@ const FRAME_CSS = `
   .bin{position:absolute;top:10px;right:10px;z-index:3;width:48px;height:48px;display:grid;place-items:center;border-radius:50%;background:rgba(28,27,25,.78);color:#fff;border:0;padding:0;cursor:pointer}
   .bin:hover{background:#8c4038}.bin:focus-visible{outline:2px solid #fff;outline-offset:2px}.bin svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
   body .piece .count{right:auto;left:.6rem}body .piece{cursor:pointer}
-  .pw{position:relative;min-width:0}.pw.gone{opacity:0;transform:scale(.92);transition:opacity .22s,transform .22s}
+  .pw{position:relative;min-width:0}body .pw .piece{width:100%}.pw.gone{opacity:0;transform:scale(.92);transition:opacity .22s,transform .22s}
   @media (max-width:899px){.pw .bin{right:calc(10px - var(--gut))}body .piece .count{left:calc(.6rem - var(--gut))}}
   body .cover{position:relative}.alert{position:absolute;top:-9px;right:-9px;z-index:3;min-width:32px;height:32px;padding:0 8px;border-radius:99px;display:grid;place-items:center;background:#c4281f;color:#fff;font:600 15px/1 "Instrument Sans",sans-serif;box-shadow:0 0 0 3px #fbfaf7}
   .swap{position:absolute;right:12px;bottom:12px;z-index:3;min-height:46px;padding:0 18px;border:0;border-radius:99px;background:rgba(28,27,25,.8);color:#fff;font:500 15px "Instrument Sans",sans-serif;cursor:pointer}
