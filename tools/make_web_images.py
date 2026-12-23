@@ -28,8 +28,13 @@ EXTS = {".jpg", ".jpeg", ".png", ".webp"}
 
 
 def originals():
+    # Photos she said no to before are only looked at in the photo app: no copies until she puts one back.
+    listed = ROOT / "content/removed.json"
+    before = {r["image"] for r in json.loads(listed.read_text(encoding="utf-8"))["photos"] if r.get("from") == "before"} if listed.exists() else set()
     for p in sorted(IMAGES.rglob("*")):
         rel = p.relative_to(IMAGES)
+        if posix(p) in before:
+            continue
         if p.is_file() and p.suffix.lower() in EXTS and rel.parts[0] not in SKIP_DIRS:
             yield p
 

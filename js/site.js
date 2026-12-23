@@ -179,11 +179,11 @@
   }
 
   if (!pageCat) {
-    // Home: the featured photo at the top, then one cover per category (one per group).
-    const hero = murals.find((m) => m.featured) || murals[0];
+    // Home: her top photo, on a page or not (Max, 23 Dec 2026), then one cover per category (one per group).
+    const hero = murals.find((m) => m.image === site.topPhoto) || (site.topPhoto ? { image: site.topPhoto, title: "" } : murals.find((m) => m.featured) || murals[0]);
     if (hero) {
       setPic($("hero-photo"), hero.image, 0);   // always full width
-      $("hero-photo").alt = hero.title || hero.category;
+      $("hero-photo").alt = hero.title || hero.category || site.name;
       tintForTitle($("hero-photo"));
     }
     const done = new Set();

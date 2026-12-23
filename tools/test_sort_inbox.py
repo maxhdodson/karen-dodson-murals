@@ -1,8 +1,10 @@
-"""python tools/test_sort_inbox.py   Sorting never deletes a photo file; what isn't used is listed in "Removed photos"."""
+"""python tools/test_sort_inbox.py   Also tests check_content.py. Sorting never deletes a photo file; what isn't used is listed in "Removed photos"."""
 import json, subprocess, sys, tempfile, shutil
 from pathlib import Path
 
 here = Path(__file__).resolve().parent
+sys.path.insert(0, str(here))
+from check_content import problems  # noqa: E402
 with tempfile.TemporaryDirectory() as d:
     root = Path(d); (root / "tools").mkdir(); (root / "content").mkdir(); (root / "images/facebook").mkdir(parents=True)
     for f in ("sort_inbox.py", "keep_removed.py"):
@@ -28,4 +30,7 @@ with tempfile.TemporaryDirectory() as d:
     assert site == [P(1, 1), P(1, 2)] and wait == [P(3, 1), P(3, 2)], (site, wait)
     assert sorted(gone) == sorted([P(1, 3), P(2, 1), P(2, 2), P(2, 3), P(3, 3)]), gone
     assert sorted(site + wait + gone) == sorted(files), "a photo is missing from, or in two of, the three lists"
+    assert problems(root) == []
+    q = r("inbox.json"); w("inbox.json", {"posts": q["posts"] * 2}); assert len(problems(root)) == 3   # the post, and its two photos
+    w("inbox.json", q); (root / P(1, 1)).unlink(); (root / P(3, 1)).unlink(); assert len(problems(root)) == 2
 print("ok: no file deleted, every photo is on the site, waiting or in Removed photos")
