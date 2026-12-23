@@ -163,7 +163,7 @@ function drawSave() {
   const el = $("#save"), n = queue.length, go = '<button class="btn" data-send>Put on my site</button>';
   const say = {
     waiting: [`<span>${plural(n, "change")} not on your site yet</span>${go}`],
-    "waiting-unsafe": [`<span>${n === 1 ? "1 change isn't" : `${n} changes aren't`} on your website yet. Press “Put on my site” first.</span>${go}`],
+    "waiting-unsafe": [`<span>${n === 1 ? "1 change isn't" : `${n} changes aren't`} on your website yet. Press “Put on my site” before you close this.</span>${go}`],
     sending: ["<span>Saving…</span>"],
     sent: ["<span>Saved. Your website will show it in a minute or two.</span>"],
     live: ["<span>Your changes are on your website now.</span>", "good"],
@@ -176,7 +176,7 @@ function drawSave() {
   el.hidden = !say;
   el.className = `save ${say?.[1] || ""}`;
   el.innerHTML = say?.[0] || "";
-  if (status === "waiting") hint("save", "Your photos go on your website when you press “Put on my site”.");
+  if (status === "waiting") hint("save", "Press “Put on my site” when you're done. If you forget, your changes go on your website by themselves after a couple of minutes.");
 }
 $("#save").addEventListener("click", (e) => { if (e.target.closest("[data-send]")) send(); });
 
