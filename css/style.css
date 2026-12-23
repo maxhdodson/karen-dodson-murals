@@ -56,7 +56,7 @@ h2 { font-size: clamp(1.9rem, 6vw, 2.9rem); line-height: 1.1; }
   font-size: .78rem; text-transform: uppercase; letter-spacing: .14em; text-decoration: none; color: var(--grey);
 }
 @media (max-width: 420px) { .top { gap: .6rem; } .top nav { gap: .6rem; } .top nav a { font-size: .75rem; letter-spacing: 0; } .top-name { font-size: 1rem; letter-spacing: 0; } }
-@media (max-width: 350px) { .top-name { white-space: normal; line-height: 1.15; max-width: 7.5em; } }
+@media (max-width: 374px) { .top { gap: .4rem; } .top nav { gap: .4rem; } .top-name { white-space: normal; line-height: 1.15; max-width: 7em; font-size: .95rem; } }
 .top nav a:hover { color: var(--ink); }
 
 /* Opening: one work hung large, the name beside it like a wall text */
