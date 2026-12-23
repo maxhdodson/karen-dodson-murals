@@ -1,0 +1,33 @@
+{
+ "page": {
+  "Restaurants": ["a mural in a restaurant", "a mural of food or drinks on a restaurant wall", "a cafe or bar with a painted wall"],
+  "Animated Movie Characters": ["a mural of animated movie characters", "a painting of a Disney or Pixar cartoon character", "a cartoon character painted on a wall"],
+  "Nurseries": ["a mural in a baby nursery", "a painted wall behind a crib", "a baby's room with a mural"],
+  "Modern Murals": ["a modern abstract mural on a wall", "a contemporary geometric wall mural in a living room", "a modern design painted on a wall"],
+  "Superheroes": ["a mural of superheroes", "Spider-Man or Batman painted on a wall", "a Marvel or DC comic book mural"],
+  "Words & Quotes": ["a wall painted with words or a quote", "hand lettering on a wall", "a painted inspirational quote"],
+  "Skies & Stars": ["a ceiling painted with sky and clouds", "a mural of stars, planets and outer space", "a night sky mural"],
+  "Literary Characters": ["a mural of characters from a children's book", "a storybook illustration painted on a wall", "a mural from a classic children's story"],
+  "Under the Sea": ["an underwater ocean mural with fish", "a mural of mermaids, whales or coral", "an under the sea mural"],
+  "Schools": ["a mural in a school hallway", "a school mascot painted on a wall", "a painted mural in a classroom or library"],
+  "Castles": ["a mural of a castle", "a fairy tale castle painted on a wall", "a princess castle mural"],
+  "Teen Rooms": ["a mural in a teenager's bedroom", "a trendy painted wall in a teen's room", "graffiti style mural in a bedroom"],
+  "Abstract Paintings": ["an abstract painting on canvas", "abstract art on a canvas", "a framed abstract painting"],
+  "Illustrative Paintings": ["an illustrative painting on canvas", "a portrait or animal painted on canvas", "a canvas painting of a character"],
+  "Corporate": ["a mural in an office", "a company logo painted on a wall", "a mural in a business or store"],
+  "Jungle & Safari": ["a jungle mural with animals", "a mural of safari animals such as lions, elephants and giraffes", "a mural of monkeys and trees"],
+  "Sports": ["a sports mural", "a mural of football, basketball or baseball", "a sports team logo painted on a wall"],
+  "Flowers": ["a mural of flowers", "a floral mural on a wall", "painted roses and blossoms on a wall"],
+  "Landscapes": ["a landscape mural", "a mural of mountains, trees or a beach", "a scenic view painted on a wall"],
+  "Stripes": ["a wall painted with stripes", "painted stripes on a bedroom wall", "striped walls"],
+  "Paris": ["a mural of Paris", "the Eiffel Tower painted on a wall", "a French street scene mural"],
+  "Sculptures": ["a sculpture", "a three-dimensional sculpted artwork", "a painted statue"]
+ },
+ "people": {"yes": ["a photo with a person in it", "a woman standing next to a mural", "people posing in front of a wall", "a child in front of a mural"], "no": ["a photo of a wall with no people", "an empty room with a mural", "a close-up of a painted wall"]},
+ "glare": {"yes": ["a photo with a bright flash reflection on the wall", "camera flash glare on a painting", "a wall washed out by light glare"], "no": ["an evenly lit photo of a wall", "a painting photographed without reflections"]},
+ "dark": {"yes": ["a dark, underexposed photo", "a photo taken in a dim room"], "no": ["a well lit photo", "a bright, clear photo"]},
+ "blur": {"yes": ["a blurry, out of focus photo", "a photo with motion blur"], "no": ["a sharp, in focus photo", "a crisp, detailed photo"]},
+ "grain": {"yes": ["a grainy, noisy photo", "a low quality photo from an old phone"], "no": ["a clean photo without noise", "a high quality photo"]},
+ "cut": {"yes": ["a mural that is cut off at the edge of the photo", "a badly cropped photo of a mural", "furniture blocking a mural"], "no": ["a photo showing the whole mural", "a complete view of a painted wall"]},
+ "view": {"whole": ["a photo of a whole room with a mural"], "close": ["a close-up detail of a mural"], "progress": ["a mural that is not finished yet, with paint cans and ladders", "an artist painting a wall"], "notart": ["a photo with no artwork in it", "a screenshot or a flyer with text", "a collage of several photos"]}
+}

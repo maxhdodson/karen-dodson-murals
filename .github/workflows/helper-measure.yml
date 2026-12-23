@@ -1,0 +1,20 @@
+# Measuring only, on this branch: looks at the photos and keeps the numbers as a download. Changes nothing, uses no keys.
+name: Measure the photo helper
+on:
+  push:
+    branches: [photo-helper]
+    paths: ["tools/helper/look.py", "tools/helper/prompts.json", ".github/workflows/helper-measure.yml"]
+permissions:
+  contents: read
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q pillow numpy sentencepiece protobuf "transformers>=4.50,<5" torch torchvision --extra-index-url https://download.pytorch.org/whl/cpu
+      - run: python tools/helper/look.py look.npz
+      - uses: actions/upload-artifact@v4
+        with: { name: look, path: look.npz, retention-days: 14 }
