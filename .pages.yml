@@ -53,14 +53,10 @@ content:
             options:
               media: allphotos
           - name: project
-            label: Group with other photos of this mural
-            description: "Give every photo of the same mural the same name, for example 'Nemo room'. The site shows the one highest in this list, and visitors use the arrows to see the rest. Leave it blank for a photo on its own. To show the whole group on another page, add that page to every photo in the group."
+            label: Keep next to other photos of this mural
+            description: "Give every photo of the same mural the same name, for example 'Nemo room'. They stand next to each other on the page. Leave it blank for a photo on its own."
             type: string
             required: false
-          - name: featured
-            label: Use as the big photo on the home page
-            description: "Turn this on for one photo only. If more than one is on, the highest one in the list is used."
-            type: boolean
           - name: cover
             label: Use as the picture for its main page on the home page
             description: "The home page shows one picture for each page (Nurseries, Castles…). Turn this on for one photo per page."
@@ -154,6 +150,7 @@ content:
       - { name: where, label: "My town and state", description: "For example: Frisco, Texas", type: string }
       - { name: note, label: Short line under my name, description: "A few words on what you paint. For example: Murals & paintings", type: string }
       - { name: bio, label: About me, description: "Leave an empty line between paragraphs.", type: text }
+      - { name: topPhoto, label: Main photo, description: "The big one at the top of the home page. It can be a photo that isn't on any page.", type: image, options: { media: allphotos } }
       - { name: photoOfKaren, label: Photo of me, type: image, options: { media: allphotos } }
       - { name: email, label: Email, description: "Where people's messages go.", type: string }
       - { name: phone, label: Phone, type: string }

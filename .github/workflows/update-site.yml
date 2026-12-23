@@ -71,6 +71,9 @@ jobs:
       - name: Make the category pages
         run: python tools/make_pages.py
 
+      - name: Check the lists (stops here if a post is doubled or a photo has no file)
+        run: python tools/check_content.py
+
       - name: Save the changes
         id: save
         run: |
