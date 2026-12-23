@@ -38,7 +38,7 @@ const live = {
 };
 const demo = {
   async load() {
-    const from = config.many || `${SITE}content/`;
+    const from = config.content || `${SITE}content/`;
     this.files = memory.get("demo", null) || Object.fromEntries(await Promise.all(CONTENT.map(async (n) => {
       const r = await fetch(`${["groups", "images"].includes(n) ? `${SITE}content/` : from}${n}.json`);
       return [n, r.ok && /json/.test(r.headers.get("content-type") || "") ? await r.text() : "{}"];
@@ -81,12 +81,29 @@ function change(op, say) {
   if (say) toast(say, true);
   return true;
 }
+/** Several changes as one: one Undo takes them all back. */
+function changeAll(ops, say) {
+  const many = [];
+  for (const op of ops) {
+    op.at = today();
+    const back = E.undoOf(S, op);
+    if (E.apply(S, op)) { queue.push(op); many.push({ op, back }); }
+  }
+  if (!many.length) return 0;
+  undos.push({ many }); kept(); toast(say(many.length), true);
+  return many.length;
+}
 function undo() {
   const last = undos.pop();
   if (!last) return;
-  const i = queue.lastIndexOf(last.op);
-  if (i >= sending && i >= 0 && i === queue.length - 1) { queue.pop(); rebuild(); }        // not sent yet: just forget it
-  else if (last.back) { last.back.at = last.op.at; E.apply(S, last.back); queue.push(last.back); }
+  let forgot = false;
+  for (const { op, back } of [...(last.many || [last])].reverse()) {
+    const i = queue.lastIndexOf(op);
+    if (i >= sending && i >= 0 && i === queue.length - 1) { queue.pop(); forgot = true; continue; }      // not sent yet: just forget it
+    if (forgot) { rebuild(); forgot = false; }
+    if (back) { back.at = op.at; E.apply(S, back); queue.push(back); }
+  }
+  if (forgot) rebuild();
   kept(); toast("");
 }
 let quiet;
@@ -114,6 +131,7 @@ async function send(leaving) {
     status = r.saved ? "sent" : "";
     if (r.saved) watch(r.saved, Date.now());
     if (queue.length) kept(); else drawSave();
+    if (queue.length && ops.length === 500) send();        // a big batch: the rest goes right after
   } catch (e) {
     sending = 0;
     status = e.status === 401 ? "signed-out" : e.status === 403 ? "no-access" : e.status ? "trouble" : "no-signal";
@@ -212,8 +230,8 @@ sheet.addEventListener("close", () => { if (sheet.open) return; const f = closed
 sheet.addEventListener("click", (e) => { if (e.target === sheet) sheet.close(); });
 
 const mark = (n) => (n > E.LIMIT ? `<span class="mark" role="img" aria-label="Over ${E.LIMIT} photos">${n}</span>` : "");
-/** Big page buttons. Resolves to the page she picked, or null if she closed it. `first` = [[page, why]] goes on top. */
-function pickPage(image, title, first = [], leaveOut = []) {
+/** Big page buttons. `each` adds a button on top that resolves to true. Resolves to the page she picked, or null if she closed it. `first` = [[page, why]] goes on top. */
+function pickPage(image, title, first = [], leaveOut = [], each = "") {
   return new Promise((done) => {
     const used = memory.get("used", []);
     const why = Object.fromEntries([...first].reverse());
@@ -224,9 +242,10 @@ function pickPage(image, title, first = [], leaveOut = []) {
       return `<button class="cat ${big ? "first" : ""}" data-c="${esc(c)}">${esc(c)}<small>${big ? why[c] || "Last one you used" : n ? plural(n, "photo") : "No photos yet"}</small>${mark(n)}</button>`;
     };
     openSheet(`<header>${pic(image)}<h2>${esc(title)}</h2><button class="close" aria-label="Close">×</button></header>
-      <div class="body"><div class="cats">${top.map((c, i) => btn(c, i === 0)).join("")}${rest.map((c) => btn(c)).join("")}</div></div>`, () => done(null));
+      <div class="body"><div class="cats">${each ? `<button class="cat first" data-each>${esc(each)}</button>` : ""}${top.map((c, i) => btn(c, i === 0 && !each)).join("")}${rest.map((c) => btn(c)).join("")}</div></div>`, () => done(null));
     sheet.querySelectorAll(".cat").forEach((b) => {
       b.onclick = () => {
+        if ("each" in b.dataset) { closed = null; sheet.close(); return done(true); }
         memory.set("used", [b.dataset.c, ...used.filter((c) => c !== b.dataset.c)].slice(0, 6));
         closed = null; sheet.close(); done(b.dataset.c);
       };
@@ -318,16 +337,23 @@ const swipeHtml = (top, words) => `<section class="swipe"><div class="swipe-top"
 
 /* ---------- Screens ---------- */
 const view = $("#view");
-const later = [];                                          // photos she put off, for this visit
+const later = memory.get("later", []);                     // photos she put off, on this device
+let order = "new";                                         // which new photos come first: new, old, fresh, later or a year
 const sorted = [];                                         // which side each new photo went, for Undo
 let lastPage = null;                                       // {post, cat}
 const screens = {
   new() {
     const list = () => {
-      const w = E.waiting(S);
+      const day = (p) => p.post.posted || "", year = /^\d{4}$/.test(order);
+      let w = E.waiting(S);
+      if (year) w = w.filter((p) => day(p).startsWith(order));
+      if (order === "later") return w.filter((p) => later.includes(p.image));
+      if (order === "fresh") return w.filter((p) => !later.includes(p.image));
+      if (order === "old") w = w.map((p, i) => [p, i]).sort(([a, i], [b, j]) => day(a).localeCompare(day(b)) || i - j).map(([p]) => p);
       return [...w.filter((p) => !later.includes(p.image)), ...later.map((i) => w.find((p) => p.image === i)).filter(Boolean)];
     };
     const step = () => { if (!sorted.length || !undos.length) return 0; undo(); return sorted.pop(); };
+    if (!list().length && order !== "new") order = "new";
     if (!list().length) {
       const n = E.putBackable(S).length;
       view.innerHTML = `<div class="empty"><h1>All your new photos are sorted</h1><p class="grey">New Instagram posts show up here the next morning.</p><div class="row"><a class="btn" href="#site">See my website</a>${sorted.length ? '<button class="btn quiet" data-undo>Undo the last one</button>' : ""}</div>${n ? `<a class="link" href="#removed">Removed photos (${n})</a>` : ""}</div>`;
@@ -335,27 +361,37 @@ const screens = {
       return;
     }
     const words = { yes: "Keep", no: "Don't use" };
-    view.innerHTML = swipeHtml('<h1>New photos</h1><p class="grey" id="left"></p>', words);
+    view.innerHTML = swipeHtml('<div><h1>New photos</h1><p class="grey" id="left"></p></div><select id="order" aria-label="Which photos first"></select>', words);
+    let before = null;                                       // the mural of the last photo she decided on
+    const options = () => {
+      const w = E.waiting(S), years = {}, put = w.filter((p) => later.includes(p.image)).length;
+      for (const p of w) { const y = (p.post.posted || "").slice(0, 4); if (y) years[y] = (years[y] || 0) + 1; }
+      const o = [["new", "Newest first"], ["old", "Oldest first"], ...Object.keys(years).sort().reverse().map((y) => [y, `${y} (${years[y]})`]),
+        ...(put ? [["fresh", "Not looked at yet"], ["later", `Saved for later (${put})`]] : [])];
+      $("#order").innerHTML = o.map(([v, t]) => `<option value="${v}" ${v === order ? "selected" : ""}>${t}</option>`).join("");
+    };
+    $("#order").onchange = (e) => { order = e.target.value; show(true); };
     swiper(view, {
       words, step, end: () => show(true), peek: () => list().slice(0, 5).map((p) => p.image),
       async yes(image) {
         const p = list().find((q) => q.image === image), id = E.postId(image), first = [];
-        if (id && lastPage?.post === id) first.push([lastPage.cat, "Same as the last photo of this post"]);
+        if (id && lastPage?.post === id) first.push([lastPage.cat, "Same as the last one"]);
         const kin = id && S.murals.find((m) => !m.hidden && E.postId(m.image) === id);
-        if (kin) first.push([kin.category, "Where the rest of this post is"]);
+        if (kin) first.push([kin.category, "Where the rest of this mural is"]);
         if (p?.post.suggested) first.push([p.post.suggested, "A guess from your #tag"]);
         const cat = await pickPage(image, "Which page?", first);
         if (!cat) return false;
         lastPage = { post: id, cat };
-        change({ t: "keep", image, cat }); sorted.push(1);
+        change({ t: "keep", image, cat }); sorted.push(1); before = id;
         return true;
       },
-      async no(image) { change({ t: "no", image }); sorted.push(-1); return true; },
+      async no(image) { change({ t: "no", image }); sorted.push(-1); before = E.postId(image); return true; },
       drawn() {
         const all = list(), p = all[0], day = niceDate(p.post.posted);
-        $("#left").textContent = `${all.length} left`;
-        $(".about-card", view).innerHTML = `<span>${p.of > 1 ? `Photo ${p.n} of ${p.of} from` : "From"} your post${day ? ` of ${day}` : ""}</span><button class="link" id="later">Later</button>`;
-        $("#later").onclick = () => { const i = later.indexOf(p.image); if (i >= 0) later.splice(i, 1); later.push(p.image); show(true); };
+        const same = before && before === E.postId(p.image);
+        $("#left").textContent = `${all.length} left`; options();
+        $(".about-card", view).innerHTML = `<span>${same ? "Same mural as the last one" : `From your post${day ? ` of ${day}` : ""}`}${p.of > 1 ? ` · ${same ? `${plural(p.of, "photo")} left of it` : plural(p.of, "photo")}` : ""}</span><button class="link" id="later">Later</button>`;
+        $("#later").onclick = () => { const i = later.indexOf(p.image); if (i >= 0) later.splice(i, 1); later.push(p.image); memory.set("later", later.filter((x) => E.find(S, x)?.where === "posts")); show(true); };
         $(".undo", view).disabled = !sorted.length;
       },
     });
@@ -414,15 +450,38 @@ const screens = {
     const now = pages.find((c) => E.slug(c) === slug) || (slug === "no-page" ? "none" : "");
     const list = all.filter((r) => !now || (now === "none" ? !pages.includes(r.category) : r.category === now));
     const chip = (s, name, on) => `<button data-s="${s}" aria-pressed="${!!on}">${esc(name)}</button>`;
-    view.innerHTML = `<div class="page"><a class="back" href="#more">← More</a><h1>Removed photos</h1><p class="grey">${all.length ? "Nothing is deleted. Tap a photo to put it back." : "When you take a photo off, it comes here. Nothing is deleted."}</p>
-      ${all.length ? `<div class="chips">${chip("", "All", !now)}${pages.map((c) => chip(E.slug(c), c, c === now)).join("")}${none ? chip("no-page", "No page", now === "none") : ""}</div>` : ""}
-      <div class="grid"></div><p class="center"><button class="btn quiet" hidden>Show more</button></p></div>`;
+    view.innerHTML = `<div class="page"><a class="back" href="#more">← More</a><h1>Removed photos</h1><p class="grey">${all.length ? "Nothing is deleted. Tap a photo to put it back, or choose several." : "When you take a photo off, it comes here. Nothing is deleted."}</p>
+      ${all.length ? `<div class="chips">${chip("", "All", !now)}${pages.map((c) => chip(E.slug(c), c, c === now)).join("")}${none ? chip("no-page", "No page", now === "none") : ""}</div>
+      <p><button class="btn quiet" data-several>Choose several</button></p>` : ""}
+      <div class="grid"></div><p class="center"><button class="btn quiet" hidden>Show more</button></p></div>
+      <div class="picked" hidden><span role="status"></span><button class="btn quiet" data-all>Choose all ${list.length}</button><button class="btn" data-back>Put back</button></div>`;
+    const images = list.map((r) => r.image), chosen = new Set(), bar = $(".picked", view), grid = $(".grid", view);
+    let several = false;
+    const mark = () => {
+      grid.querySelectorAll("button").forEach((b) => (several ? b.setAttribute("aria-pressed", chosen.has(b.dataset.i)) : b.removeAttribute("aria-pressed")));
+      bar.hidden = !several; $("span", bar).textContent = chosen.size ? `${chosen.size} chosen` : "Tap the photos you want";
+      $("[data-all]", bar).textContent = chosen.size === images.length ? "Choose none" : `Choose all ${images.length}`;
+      $("[data-back]", bar).disabled = !chosen.size;
+      const b = $("[data-several]", view); if (b) b.textContent = several ? "Cancel" : "Choose several";
+    };
+    if (list.length) $("[data-several]", view).onclick = () => { several = !several; chosen.clear(); mark(); };
+    $("[data-all]", bar).onclick = () => { const all = chosen.size === images.length; chosen.clear(); if (!all) images.forEach((i) => chosen.add(i)); mark(); };
+    $("[data-back]", bar).onclick = async () => {
+      const page = Object.fromEntries(list.filter((r) => pages.includes(r.category)).map((r) => [r.image, r.category]));
+      const mine = images.filter((i) => chosen.has(i)), known = mine.filter((i) => page[i]), was = new Set(known.map((i) => page[i]));
+      const cat = await pickPage(mine[0], `Put ${plural(mine.length, "photo")} back on`, was.size === 1 && known.length === mine.length ? [[[...was][0], "Where they were"]] : [], [],
+        was.size > 1 || (known.length && known.length < mine.length) ? `The page each one was on${known.length < mine.length ? ` (${known.length} of ${mine.length})` : ""}` : "");
+      if (!cat) return;
+      const ops = (cat === true ? known : mine).map((image) => ({ t: "keep", image, cat: cat === true ? page[image] : cat }));
+      if (changeAll(ops.reverse(), (n) => `${plural(n, "photo")} back${cat === true ? "" : ` on ${cat}`}`)) show(true);
+    };
     view.querySelectorAll(".chips button").forEach((b) => { b.onclick = () => go(b.dataset.s ? `removed/${b.dataset.s}` : "removed"); });
-    fill($(".grid", view), $(".center button", view), list.map((r) => r.image), async (image) => {
+    fill(grid, $(".center button", view), images, async (image) => {
+      if (several) { if (!chosen.delete(image)) chosen.add(image); return mark(); }
       const was = all.find((r) => r.image === image).category;
       const cat = await pickPage(image, "Put it back on", cats().includes(was) ? [[was, "Where it was"]] : []);
       if (cat && change({ t: "keep", image, cat }, `Back on ${cat}`)) show(true);
-    });
+    }, null, () => several && mark());
   },
 
   home() {
@@ -485,11 +544,11 @@ const screens = {
   },
 };
 
-function fill(grid, more, images, tap, now) {
+function fill(grid, more, images, tap, now, added) {
   let shown = 0;
   const next = () => {
     grid.insertAdjacentHTML("beforeend", images.slice(shown, shown + 60).map((i, k) => `<button data-i="${esc(i)}" ${i === now ? 'class="on-now" data-now="Now"' : ""} aria-label="Photo ${shown + k + 1}${i === now ? ", the one you have now" : ""}">${pic(i, 'loading="lazy"')}</button>`).join(""));
-    shown += 60; more.hidden = shown >= images.length;
+    shown += 60; more.hidden = shown >= images.length; added?.();
   };
   more.onclick = next; next();
   grid.onclick = (e) => { const b = e.target.closest("button"); if (b) tap(b.dataset.i); };
@@ -516,9 +575,9 @@ async function pageHtml(slug) {
 const FRAME_CSS = `
   .bin{position:absolute;top:10px;right:10px;z-index:3;width:48px;height:48px;display:grid;place-items:center;border-radius:50%;background:rgba(28,27,25,.78);color:#fff;border:0;padding:0;cursor:pointer}
   .bin:hover{background:#8c4038}.bin:focus-visible{outline:2px solid #fff;outline-offset:2px}.bin svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-  body .piece .count{right:auto;left:.6rem}body .piece{cursor:pointer}
+  body .piece{cursor:pointer}
   .pw{position:relative;min-width:0}body .pw .piece{width:100%}.pw.gone{opacity:0;transform:scale(.92);transition:opacity .22s,transform .22s}
-  @media (max-width:899px){.pw .bin{right:calc(10px - var(--gut))}body .piece .count{left:calc(.6rem - var(--gut))}}
+  @media (max-width:899px){.pw .bin{right:calc(10px - var(--gut))}}
   body .cover{position:relative}.alert{position:absolute;top:-9px;right:-9px;z-index:3;min-width:32px;height:32px;padding:0 8px;border-radius:99px;display:grid;place-items:center;background:#c4281f;color:#fff;font:600 15px/1 "Instrument Sans",sans-serif;box-shadow:0 0 0 3px #fbfaf7}
   .swap{position:absolute;right:12px;bottom:12px;z-index:3;min-height:46px;padding:0 18px;border:0;border-radius:99px;background:rgba(28,27,25,.8);color:#fff;font:500 15px "Instrument Sans",sans-serif;cursor:pointer}
   .about-photo{position:relative}`;
@@ -576,18 +635,16 @@ function dress(doc, slug, cat, shown) {
   for (const img of doc.images) if (mine[decodeURI(img.src).replace(SITE, "")] || (img.complete && !img.naturalWidth && img.src.startsWith(SITE + "images/"))) missing(img);
   if (cat) {
     for (const piece of [...doc.querySelectorAll(".piece")]) {
-      const m = shown[Number(piece.dataset.i)], box = doc.createElement("div"), name = String(m.project || "").trim();
-      const set = (name ? shown.filter((x) => E.onPage(x, cat) && String(x.project || "").trim() === name) : [m]).map((x) => x.image);
+      const m = shown[Number(piece.dataset.i)], box = doc.createElement("div");
       const bin = doc.createElement("button");
       box.className = "pw"; piece.before(box); box.append(piece, bin);
       bin.className = "bin"; bin.type = "button"; bin.innerHTML = BIN;
-      bin.setAttribute("aria-label", set.length > 1 ? `Take photos of this mural off ${cat}` : `Take this photo off ${cat}`);
+      bin.setAttribute("aria-label", `Take this photo off ${cat}`);
       bin.onclick = async () => {
-        if (set.length > 1) return setSheet(set, cat);
         box.classList.add("gone"); await wait(220);
         change({ t: "off", image: m.image, cat }, `Off ${cat}`); show(true);
       };
-      piece.dataset.set = JSON.stringify(set);
+      piece.dataset.image = m.image;
       const img = piece.querySelector("img"), z = sizes[m.image];      // hold the photo's space while it loads, so nothing jumps
       if (z && !img.complete) {
         img.style.setProperty("aspect-ratio", `${z.w} / ${z.h}`, "important");
@@ -608,7 +665,7 @@ function dress(doc, slug, cat, shown) {
   }
   doc.addEventListener("click", (e) => {
     const piece = e.target.closest?.(".piece");
-    if (piece) { e.preventDefault(); e.stopImmediatePropagation(); const set = JSON.parse(piece.dataset.set); return set.length > 1 ? setSheet(set, cat) : photoSheet(set[0], cat); }
+    if (piece) { e.preventDefault(); e.stopImmediatePropagation(); return photoSheet(piece.dataset.image, cat); }
     const a = e.target.closest?.("a");
     if (!a) return;
     if (!a.href.startsWith(SITE)) { if (/^http/.test(a.href)) { a.target = "_blank"; a.rel = "noopener"; } return; }
@@ -635,17 +692,6 @@ function photoSheet(image, cat) {
     sheet.close();
     const did = a === "off" ? change({ t: "off", image, cat }, `Off ${cat}`) : a === "cover" ? change({ t: "cover", image, cat }, `That's the picture for ${cat} now`) : change({ t: "home", image }, "That's your main photo now");
     if (did) show(true); else toast("It already is");
-  };
-}
-function setSheet(images, cat) {
-  openSheet(`<header><h2>${plural(images.length, "photo")} of this mural</h2><button class="close" aria-label="Close">×</button></header><div class="body"><div class="set">${images.map((i) =>
-    `<figure data-i="${esc(i)}">${pic(i)}<button class="bin" aria-label="Take this photo off ${esc(cat)}">${BIN}</button></figure>`).join("")}</div></div>`);
-  $(".set", sheet).onclick = (e) => {
-    const f = e.target.closest("figure"); if (!f) return;
-    if (!e.target.closest(".bin")) return photoSheet(f.dataset.i, cat);
-    const left = images.filter((i) => i !== f.dataset.i);
-    change({ t: "off", image: f.dataset.i, cat }, `Off ${cat}`); show(true);
-    if (left.length > 1) setSheet(left, cat); else sheet.close();
   };
 }
 

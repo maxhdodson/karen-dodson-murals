@@ -136,6 +136,15 @@ body.tidy { background: #2c3945; color: #eef1f3; }
 .grid button { position: relative; padding: 0; border: 0; background: var(--wall-2); aspect-ratio: 1; overflow: hidden; }
 .grid img { width: 100%; height: 100%; object-fit: cover; }
 .grid .on-now::after { content: attr(data-now); position: absolute; left: 0; right: 0; bottom: 0; padding: .25rem; background: rgba(28,27,25,.8); color: #fff; font-size: .82rem; }
+.grid button[aria-pressed]::before { content: ""; position: absolute; z-index: 1; top: 6px; right: 6px; width: 28px; height: 28px; border: 2px solid #fff; border-radius: 50%; background: rgba(28,27,25,.45); }
+.grid button[aria-pressed="true"]::before { content: "✓"; display: grid; place-items: center; background: var(--yes); color: #fff; font: 700 1rem/1 var(--text); }
+.grid button[aria-pressed="true"] img { opacity: .55; }
+.picked { position: sticky; bottom: 0; z-index: 3; display: flex; align-items: center; justify-content: center; gap: .6rem; padding: .7rem 1rem; background: var(--wall); border-top: 1px solid var(--line); }
+.picked[hidden] { display: none; }
+.picked span { flex: 1; max-width: 16rem; line-height: 1.2; }
+.picked .btn { min-height: 48px; padding: 0 1rem; white-space: nowrap; }
+.picked .btn:disabled { opacity: .4; }
+#order { max-width: 11rem; min-height: 44px; padding: 0 .7rem; border: 1px solid #b9b2a7; border-radius: 999px; background: var(--wall); color: inherit; font: inherit; font-size: .95rem; }
 .center { display: flex; justify-content: center; margin-top: 1.4rem; }
 .form { display: grid; gap: 1.1rem; margin-top: 1.2rem; }
 .form label:not(.btn) { display: grid; gap: .3rem; font-weight: 500; }
@@ -168,10 +177,5 @@ body.tidy { background: #2c3945; color: #eef1f3; }
 .acts { display: grid; gap: .6rem; }
 .acts .btn { width: 100%; }
 .big { max-width: 100%; max-height: 36dvh; margin: 0 auto 1rem; }
-.set { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; margin-bottom: 1rem; }
-.set figure { position: relative; margin: 0; cursor: pointer; }
-.set img { width: 100%; aspect-ratio: 1; object-fit: cover; background: var(--wall-2); }
-.bin { position: absolute; top: 8px; right: 8px; width: 48px; height: 48px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: rgba(28,27,25,.78); color: #fff; }
-.bin svg { width: 23px; height: 23px; }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; } }
