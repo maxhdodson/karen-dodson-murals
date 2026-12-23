@@ -127,7 +127,10 @@ async function send(leaving) {
     queue = queue.slice(sending); sending = 0;
     memory.set("queue", queue); memory.set("base", base);
     rebuild();
-    if (r.skipped?.length) toast(`${plural(r.skipped.length, "change")} couldn't be saved. Please check those photos.`);
+    if (r.skipped?.length) {
+      const where = [...new Set(r.skipped.map((x) => ops.find((o) => o.image === x.image && o.cat)?.cat).filter(Boolean))].join(", ");
+      toast(`${plural(r.skipped.length, "change")} didn't save${where ? ` (${where})` : ""}. Please make ${r.skipped.length === 1 ? "it" : "them"} again.`);
+    }
     status = "sent";
     if (r.saved) watch(r.saved, Date.now());
     else setTimeout(() => { if (status === "sent") { status = ""; drawSave(); } }, 12000);      // it had already arrived, only the answer got lost
@@ -157,14 +160,14 @@ document.addEventListener("visibilitychange", () => {
 });
 
 function drawSave() {
-  const el = $("#save"), n = queue.length, go = '<button class="btn" data-send>Put these on my site</button>';
+  const el = $("#save"), n = queue.length, go = '<button class="btn" data-send>Put on my site</button>';
   const say = {
     waiting: [`<span>${plural(n, "change")} not on your site yet</span>${go}`],
-    "waiting-unsafe": [`<span>${plural(n, "change")} not saved yet. Press the button before you close this.</span>${go}`],
+    "waiting-unsafe": [`<span>${n === 1 ? "1 change isn't" : `${n} changes aren't`} on your website yet. Press “Put on my site” first.</span>${go}`],
     sending: ["<span>Saving…</span>"],
     sent: ["<span>Saved. Your website will show it in a minute or two.</span>"],
     live: ["<span>Your changes are on your website now.</span>", "good"],
-    slow: ["<span>Saved. Your website is taking longer than usual to update.</span>"],
+    slow: ["<span>Saved. Your website is taking longer than usual to update. You don't have to do anything.</span>"],
     "no-signal": ["<span>No signal. Your choices are safe on this device and will go up when you're back online.</span>", "bad"],
     trouble: ['<span>That didn\'t save. Your choices are safe on this device.</span><button class="btn" data-send>Try again</button>', "bad"],
     "signed-out": [`<span>Please sign in again. Your choices are safe on this device.</span><a class="btn" href="${esc(config.signIn)}">Sign in</a>`, "bad"],
@@ -173,7 +176,7 @@ function drawSave() {
   el.hidden = !say;
   el.className = `save ${say?.[1] || ""}`;
   el.innerHTML = say?.[0] || "";
-  if (status === "waiting") hint("save", "Your photos go on your website when you press the button below.");
+  if (status === "waiting") hint("save", "Your photos go on your website when you press “Put on my site”.");
 }
 $("#save").addEventListener("click", (e) => { if (e.target.closest("[data-send]")) send(); });
 
@@ -262,7 +265,7 @@ function pickPage(image, title, first = [], leaveOut = [], each = "") {
     const rest = cats().filter((c) => !top.includes(c) && !leaveOut.includes(c)).sort((a, b) => a.localeCompare(b));
     const btn = (c, big) => {
       const n = E.count(S, c);
-      return `<button class="cat ${big ? "first" : ""}" data-c="${esc(c)}">${esc(c)}<small>${big ? why[c] || "Last one you used" : n ? plural(n, "photo") : "No photos yet"}</small>${mark(n)}</button>`;
+      return `<button class="cat ${big ? "first" : ""}" data-c="${esc(c)}">${esc(c)}<small>${big ? why[c] || "The last page you used" : n ? plural(n, "photo") : "No photos yet"}</small>${mark(n)}</button>`;
     };
     openSheet(`<header>${pic(image)}<h2>${esc(title)}</h2><button class="close" aria-label="Close">×</button></header>
       <div class="body"><div class="cats">${each ? `<button class="cat first" data-each>${esc(each)}</button>` : ""}${top.map((c, i) => btn(c, i === 0 && !each)).join("")}${rest.map((c) => btn(c)).join("")}</div></div>`, () => done(null));
@@ -401,10 +404,10 @@ const screens = {
       words, step, end: () => show(true), peek: () => list().slice(0, 5).map((p) => p.image),
       async yes(image) {
         const p = list().find((q) => q.image === image), id = E.postId(image), first = [];
-        if (id && lastPage?.post === id) first.push([lastPage.cat, "Same as the last one"]);
+        if (id && lastPage?.post === id) first.push([lastPage.cat, "Same page as the last photo"]);
         const kin = id && S.murals.find((m) => !m.hidden && E.postId(m.image) === id);
-        if (kin) first.push([kin.category, "Where the rest of this post is"]);
-        if (p?.post.suggested) first.push([p.post.suggested, "A guess from your #tag"]);
+        if (kin) first.push([kin.category, "The rest of this post is here"]);
+        if (p?.post.suggested) first.push([p.post.suggested, "A guess from your hashtag"]);
         const cat = await pickPage(image, "Which page?", first);
         if (!cat) return false;
         lastPage = { post: id, cat };
@@ -415,8 +418,8 @@ const screens = {
       drawn() {
         const all = list(), p = all[0], day = niceDate(p.post.posted);
         const same = before && before === E.postId(p.image);
-        $("#left").textContent = `${all.length} left`; options();
-        $(".about-card", view).innerHTML = `<span>${same ? "Same post as the last one" : `From your post${day ? ` of ${day}` : ""}`}${p.of > 1 ? ` · ${same ? `${plural(p.of, "photo")} left of it` : plural(p.of, "photo")}` : ""}</span><button class="link" id="later">Later</button>`;
+        $("#left").textContent = `${all.length} to sort`; options();
+        $(".about-card", view).innerHTML = `<span>${same ? "Same post as the last photo" : `From your post${day ? ` of ${day}` : ""}`}${same ? ` · ${p.of} left` : p.of > 1 ? ` · ${plural(p.of, "photo")}` : ""}</span><button class="link" id="later">Later</button>`;
         $("#later").onclick = () => { const i = later.indexOf(p.image); if (i >= 0) later.splice(i, 1); later.push(p.image); memory.set("later", later.filter((x) => E.find(S, x)?.where === "posts")); show(true); };
         $(".undo", view).disabled = !sorted.length;
       },
@@ -428,11 +431,11 @@ const screens = {
     const pile = cat ? E.photosOn(S, cat).map((m) => m.image) : [];
     if (!pile.length) return go(cat ? `site/${slug}` : "site");
     document.body.classList.add("tidy");
-    const words = { yes: "Stays", no: "Take off" }, done = [];
+    const words = { yes: "Keep", no: "Take off" }, done = [];
     const step = () => { if (!done.length) return 0; const d = done.pop(); if (d < 0) undo(); return d; };
     const finish = () => {
       const n = E.count(S, cat), off = done.filter((d) => d < 0).length, over = n > E.LIMIT;
-      view.innerHTML = `<div class="empty"><h1>${over ? `${plural(n - E.LIMIT, "photo")} to go` : "This page is done"}</h1>
+      view.innerHTML = `<div class="empty"><h1>${over ? `Still ${n - E.LIMIT} too many` : "This page is done"}</h1>
         <p class="grey">${esc(cat)} has ${plural(n, "photo")} now. ${off ? `You took off ${off}.` : "You kept them all."}</p>
         <div class="row">${over ? '<button class="btn" data-again>Go through them again</button>' : ""}<a class="btn ${over ? "quiet" : ""}" href="#site/${slug}">Back to the page</a><button class="btn quiet" data-undo>Undo the last one</button></div></div>`;
       const again = $("[data-again]", view); if (again) again.onclick = () => show(true);
@@ -446,7 +449,7 @@ const screens = {
         async no(image) { change({ t: "off", image, cat }); done.push(-1); return true; },
         drawn() {
           const n = E.count(S, cat), at = E.find(S, pile[done.length]);
-          $("#left").innerHTML = n > E.LIMIT ? `${n} photos, ${n - E.LIMIT} to go` : plural(n, "photo");
+          $("#left").innerHTML = n > E.LIMIT ? `${n} photos, ${n - E.LIMIT} too many` : plural(n, "photo");
           const also = at?.where === "murals" ? E.pagesOf(at.rec).filter((c) => c !== cat) : [];
           $(".about-card", view).textContent = `${done.length + 1} of ${pile.length}${also.length ? ` · Also on ${also.join(", ")}` : ""}`;
           $(".undo", view).disabled = !done.length;
@@ -479,7 +482,7 @@ const screens = {
     const list = all.filter((r) => !now || now === "before" || (now === "none" ? !pages.includes(r.category) : r.category === now));
     const chip = (s, name, on) => `<button data-s="${s}" aria-pressed="${!!on}">${esc(name)}</button>`;
     view.innerHTML = `<div class="page"><a class="back" href="#more">← More</a><h1>Removed photos</h1><p class="grey">${every.length ? "Nothing is deleted. Tap a photo to put it back, or choose several." : "When you take a photo off, it comes here. Nothing is deleted."}</p>
-      ${every.length ? `<div class="chips">${chip("", "All", !now)}${before.length ? chip("before", `You said no to these before (${before.length})`, now === "before") : ""}${now0 ? "" : pages.map((c) => chip(E.slug(c), c, c === now)).join("")}${!now0 && none ? chip("no-page", "No page", now === "none") : ""}</div>
+      ${every.length ? `<div class="chips">${chip("", "All", !now)}${before.length ? chip("before", `You left these out before (${before.length})`, now === "before") : ""}${now0 ? "" : pages.map((c) => chip(E.slug(c), c, c === now)).join("")}${!now0 && none ? chip("no-page", "Others", now === "none") : ""}</div>
       <p class="several"><button class="btn quiet" data-several>Choose several</button></p>` : ""}
       <div class="grid"></div><p class="center"><button class="btn quiet" hidden>Show more</button></p></div>
       <div class="picked" hidden><span role="status"></span><button class="btn quiet" data-all>Choose all ${list.length}</button><button class="btn" data-back>Put back</button></div>`;
@@ -497,17 +500,17 @@ const screens = {
     $("[data-back]", bar).onclick = async () => {
       const page = Object.fromEntries(list.filter((r) => pages.includes(r.category)).map((r) => [r.image, r.category]));
       const mine = images.filter((i) => chosen.has(i)), known = mine.filter((i) => page[i]), was = new Set(known.map((i) => page[i]));
-      const cat = await pickPage(mine[0], `Put ${plural(mine.length, "photo")} back on`, was.size === 1 && known.length === mine.length ? [[[...was][0], now0 ? "Where the rest of the post went" : "Where they were"]] : [], [],
-        was.size > 1 || (known.length && known.length < mine.length) ? `${now0 ? "Where the rest of each post went" : "The page each one was on"}${known.length < mine.length ? ` (${known.length} of ${mine.length})` : ""}` : "");
+      const cat = await pickPage(mine[0], `Put ${plural(mine.length, "photo")} back on which page?`, was.size === 1 && known.length === mine.length ? [[[...was][0], now0 ? "With the rest of its post" : "The page they were on"]] : [], [],
+        was.size > 1 || (known.length && known.length < mine.length) ? `${now0 ? "Each with the rest of its post" : "The page each one was on"}${known.length < mine.length ? ` (we know it for ${known.length} of ${mine.length})` : ""}` : "");
       if (!cat) return;
       const ops = (cat === true ? known : mine).map((image) => ({ t: "keep", image, cat: cat === true ? page[image] : cat }));
-      if (changeAll(ops.reverse(), (n) => `${plural(n, "photo")} back${cat === true ? "" : ` on ${cat}`}`)) show(true);
+      if (changeAll(ops.reverse(), (n) => (cat === true && n < mine.length ? `${n === 1 ? "1 photo is" : `${n} photos are`} back. The other ${mine.length - n} still need a page.` : `${plural(n, "photo")} back${cat === true ? "" : ` on ${cat}`}`))) show(true);
     };
     view.querySelectorAll(".chips button").forEach((b) => { b.onclick = () => go(b.dataset.s ? `removed/${b.dataset.s}` : "removed"); });
     fill(grid, $(".center button", view), images, async (image) => {
       if (several) { if (!chosen.delete(image)) chosen.add(image); return mark(); }
       const was = all.find((r) => r.image === image).category;
-      const cat = await pickPage(image, "Put it back on", cats().includes(was) ? [[was, now0 ? "Where the rest of the post went" : "Where it was"]] : []);
+      const cat = await pickPage(image, "Put it back on which page?", cats().includes(was) ? [[was, now0 ? "With the rest of its post" : "The page it was on"]] : []);
       if (cat && change({ t: "keep", image, cat }, `Back on ${cat}`)) show(true);
     }, null, () => several && mark());
   },
@@ -634,7 +637,7 @@ async function drawSite(slug = "", keepPlace) {
   if (!$(".site", view)) view.innerHTML = '<div class="site"><div class="site-bar"></div></div>';
   const box = $(".site", view);
   $(".site-bar", box).innerHTML = cat
-    ? `<p><b>${esc(cat)}</b><br>${n > E.LIMIT ? `<span class="over">${n} photos, ${n - E.LIMIT} to go</span>` : `<span class="grey">${plural(n, "photo")}</span>`}</p><a class="btn" href="#tidy/${slug}">Sort this page</a>`
+    ? `<p><b>${esc(cat)}</b><br>${n > E.LIMIT ? `<span class="over">${n} photos, ${n - E.LIMIT} too many</span>` : `<span class="grey">${plural(n, "photo")}</span>`}</p><a class="btn" href="#tidy/${slug}">Sort this page</a>`
     : '<p><b>My website</b><br><span class="grey">Tap a page to change its photos</span></p>';
   const before = $("iframe", box);
   const frame = document.createElement("iframe");
@@ -670,7 +673,7 @@ function dress(doc, slug, cat, shown) {
       bin.setAttribute("aria-label", `Take this photo off ${cat}`);
       bin.onclick = async () => {
         box.classList.add("gone"); await wait(220);
-        change({ t: "off", image: m.image, cat }, `Off ${cat}`); show(true);
+        change({ t: "off", image: m.image, cat }, `Taken off ${cat}`); show(true);
       };
       piece.dataset.image = m.image;
       const img = piece.querySelector("img"), z = sizes[m.image];      // hold the photo's space while it loads, so nothing jumps
@@ -713,13 +716,13 @@ function photoSheet(image, cat) {
   $(".acts", sheet).onclick = async (e) => {
     const a = e.target.dataset.a; if (!a) return;
     if (a === "also") {
-      const to = await pickPage(image, "Show it on", [], E.pagesOf(m));
+      const to = await pickPage(image, "Show it on which page?", [], E.pagesOf(m));
       if (to && change({ t: "keep", image, cat: to }, `Also on ${to}`)) show(true);
       return;
     }
     sheet.close();
-    const did = a === "off" ? change({ t: "off", image, cat }, `Off ${cat}`) : a === "cover" ? change({ t: "cover", image, cat }, `That's the picture for ${cat} now`) : change({ t: "home", image }, "That's your main photo now");
-    if (did) show(true); else toast("It already is");
+    const did = a === "off" ? change({ t: "off", image, cat }, `Taken off ${cat}`) : a === "cover" ? change({ t: "cover", image, cat }, `That's the picture for ${cat} now`) : change({ t: "home", image }, "That's your main photo now");
+    if (did) show(true); else toast(a === "cover" ? "It's this page's picture already" : "It's your main photo already");
   };
 }
 
@@ -736,7 +739,7 @@ function show(again) {
   if (!again) { toast(""); if (sheet.open) sheet.close(); }
   (Object.hasOwn(screens, name) ? screens[name] : screens.new)(arg, again);
   view.scrollTop = again ? top : 0;
-  if ($(".pile", view) && name !== "tidy") hint("swipe", "Swipe right to keep a photo, left to skip it. Or use the buttons.");
+  if ($(".pile", view) && name !== "tidy") hint("swipe", "Swipe right to keep a photo, left if you don't want it. Or use the buttons.");
   if (name === "site" && arg) hint("bin", "Tap the trash can to take a photo off this page. You can always put it back.");
   if (!again) view.focus({ preventScroll: true });
 }
