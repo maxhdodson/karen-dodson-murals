@@ -37,7 +37,7 @@ content:
             type: select
             required: true
             options:
-              values: ["Nurseries", "Superheroes", "Jungle & Safari", "Sports", "Paris", "Under the Sea", "Animated Movie Characters", "Stripes", "Schools", "Literary Characters", "Modern Murals", "Castles", "Words & Quotes", "Skies & Stars", "Teen Rooms", "Abstract Paintings", "Illustrative Paintings", "Restaurants", "Corporate", "Medical", "Sculptures", "Landscapes"]
+              values: ["Nurseries", "Superheroes", "Jungle & Safari", "Sports", "Paris", "Under the Sea", "Animated Movie Characters", "Stripes", "Schools", "Literary Characters", "Modern Murals", "Castles", "Words & Quotes", "Skies & Stars", "Teen Rooms", "Abstract Paintings", "Illustrative Paintings", "Restaurants", "Corporate", "Flowers", "Sculptures", "Landscapes"]
           - name: alsoOn
             label: Also show it on these pages
             description: "Pick more pages for this photo, if you like. Leave it empty and it shows only on its main page."
@@ -45,7 +45,7 @@ content:
             required: false
             options:
               multiple: true
-              values: ["Nurseries", "Superheroes", "Jungle & Safari", "Sports", "Paris", "Under the Sea", "Animated Movie Characters", "Stripes", "Schools", "Literary Characters", "Modern Murals", "Castles", "Words & Quotes", "Skies & Stars", "Teen Rooms", "Abstract Paintings", "Illustrative Paintings", "Restaurants", "Corporate", "Medical", "Sculptures", "Landscapes"]
+              values: ["Nurseries", "Superheroes", "Jungle & Safari", "Sports", "Paris", "Under the Sea", "Animated Movie Characters", "Stripes", "Schools", "Literary Characters", "Modern Murals", "Castles", "Words & Quotes", "Skies & Stars", "Teen Rooms", "Abstract Paintings", "Illustrative Paintings", "Restaurants", "Corporate", "Flowers", "Sculptures", "Landscapes"]
           - name: image
             label: Photo
             type: image
@@ -125,7 +125,7 @@ content:
                 - "Illustrative Paintings"
                 - "Restaurants"
                 - "Corporate"
-                - "Medical"
+                - "Flowers"
                 - "Sculptures"
                 - "Landscapes"
                 - { value: "Don't add", label: "Don't use this post (takes the whole post off this list)" }
@@ -176,6 +176,6 @@ content:
             label: Page it suggests
             type: select
             options:
-              values: ["Nurseries", "Superheroes", "Jungle & Safari", "Sports", "Paris", "Under the Sea", "Animated Movie Characters", "Stripes", "Schools", "Literary Characters", "Modern Murals", "Castles", "Words & Quotes", "Skies & Stars", "Teen Rooms", "Abstract Paintings", "Illustrative Paintings", "Restaurants", "Corporate", "Medical", "Sculptures", "Landscapes"]
+              values: ["Nurseries", "Superheroes", "Jungle & Safari", "Sports", "Paris", "Under the Sea", "Animated Movie Characters", "Stripes", "Schools", "Literary Characters", "Modern Murals", "Castles", "Words & Quotes", "Skies & Stars", "Teen Rooms", "Abstract Paintings", "Illustrative Paintings", "Restaurants", "Corporate", "Flowers", "Sculptures", "Landscapes"]
       - { name: googleAnalyticsId, label: "For Max: Google Analytics ID", description: "Leave this alone.", type: string }
       - { name: web3formsKey, label: "For Max: contact form ID", description: "Leave this alone.", type: string }

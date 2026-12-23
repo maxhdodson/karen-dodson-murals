@@ -27,7 +27,7 @@
     "Corporate",
     "Jungle & Safari",
     "Sports",
-    "Medical",
+    "Flowers",
     "Landscapes",
     "Stripes",
     "Paris",
@@ -167,12 +167,16 @@
       "category": "Corporate"
     },
     {
-      "tag": "medical",
-      "category": "Medical"
+      "tag": "flowers",
+      "category": "Flowers"
     },
     {
-      "tag": "hospital",
-      "category": "Medical"
+      "tag": "flower",
+      "category": "Flowers"
+    },
+    {
+      "tag": "floral",
+      "category": "Flowers"
     },
     {
       "tag": "sculpture",

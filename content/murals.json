@@ -207,9 +207,7 @@
     },
     {
       "category": "Under the Sea",
-      "alsoOn": [
-        "Medical"
-      ],
+      "alsoOn": [],
       "image": "images/facebook/ig-18103721177657367-1.jpg",
       "project": "Under the Sea room",
       "featured": false,
@@ -414,9 +412,7 @@
     },
     {
       "category": "Jungle & Safari",
-      "alsoOn": [
-        "Medical"
-      ],
+      "alsoOn": [],
       "image": "images/work/jungle-and-safari/06.jpg",
       "project": "Jungle & Safari 2",
       "featured": false,
@@ -425,9 +421,7 @@
     },
     {
       "category": "Jungle & Safari",
-      "alsoOn": [
-        "Medical"
-      ],
+      "alsoOn": [],
       "image": "images/work/jungle-and-safari/07.jpg",
       "project": "Jungle & Safari 2",
       "featured": false,
@@ -556,9 +550,7 @@
     },
     {
       "category": "Under the Sea",
-      "alsoOn": [
-        "Medical"
-      ],
+      "alsoOn": [],
       "image": "images/work/under-the-sea/08.jpg",
       "project": "Under the Sea 2",
       "featured": false,
@@ -576,9 +568,7 @@
     },
     {
       "category": "Under the Sea",
-      "alsoOn": [
-        "Medical"
-      ],
+      "alsoOn": [],
       "image": "images/work/under-the-sea/11.jpg",
       "project": "Under the Sea 2",
       "featured": false,
@@ -689,9 +679,7 @@
     },
     {
       "category": "Literary Characters",
-      "alsoOn": [
-        "Medical"
-      ],
+      "alsoOn": [],
       "image": "images/work/storybook-characters/08.jpg",
       "featured": false,
       "cover": false,
@@ -699,9 +687,7 @@
     },
     {
       "category": "Literary Characters",
-      "alsoOn": [
-        "Medical"
-      ],
+      "alsoOn": [],
       "image": "images/work/storybook-characters/10.jpg",
       "featured": false,
       "cover": false,
@@ -780,9 +766,7 @@
     },
     {
       "category": "Castles",
-      "alsoOn": [
-        "Medical"
-      ],
+      "alsoOn": [],
       "image": "images/work/castles/01.jpg",
       "project": "Castles 1",
       "featured": false,

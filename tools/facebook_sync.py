@@ -282,6 +282,9 @@ class SitePhotos:
             self.paths += p.get("photos") or []
         for p in inbox.get("photos", []):
             self.paths.append(p.get("image"))
+        # Photos she took off or said no to: the same picture in a new post doesn't come back.
+        for r in read_json(ROOT / "content/removed.json", {}).get("photos", []):
+            self.paths.append(r.get("image"))
         self.paths = list(dict.fromkeys(p for p in self.paths if p and (ROOT / p).exists()))
         self.loaded = None
 

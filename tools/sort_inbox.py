@@ -7,10 +7,10 @@ single category"). Each item has the post's photos, one category and one "Show o
   - a category picked AND "Show on site" on  -> every photo still in the item is added to the top of
                                                 content/murals.json, in the post's order; the first one becomes
                                                 the category's cover if she ticked Cover
-  - "Don't add"                               -> the item is removed and its downloaded photo files deleted
+  - "Don't add"                               -> the item is removed; its photos go to "Removed photos"
   - anything else ("To sort", or Show off)    -> stays in the list for later
-Photos she removed from an item before publishing are deleted too (the item's hidden "downloaded" list
-remembers every file the sync saved for that post).
+No photo file is deleted here (Max, 23 Dec 2026: nothing is lost): tools/keep_removed.py runs next and lists every
+photo that is no longer in use in content/removed.json, where she can put it back. The two editors can share one post.
 An older inbox with one item per photo ({"photos": [...]}) is regrouped by post first.
 The GitHub Action runs this after every save and each morning.
 """
@@ -50,14 +50,6 @@ def group_old_inbox(photos):
     return posts
 
 
-def delete_files(paths):
-    for rel in paths:
-        if str(rel).startswith("images/facebook/"):
-            f = ROOT / rel
-            if f.is_file():
-                f.unlink()
-
-
 def main():
     inbox_path, murals_path = ROOT / "content/inbox.json", ROOT / "content/murals.json"
     inbox = read_json(inbox_path, {"posts": []})
@@ -79,11 +71,9 @@ def main():
         cat = post.get("category")
         photos = [p for p in (post.get("photos") or []) if p]
         if cat == DONT_ADD:
-            delete_files(set(post.get("downloaded") or []) | set(photos))
             dropped += 1
         elif cat in cats and post.get("show") and photos:
             publish.append((post, photos))
-            delete_files(set(post.get("downloaded") or []) - set(photos))   # photos she took out
         else:
             keep.append(post)
 
