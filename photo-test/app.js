@@ -67,7 +67,7 @@ function state(files, ops) {
 let base = null, S = null, sizes = {}, groups = [];
 let queue = memory.get("queue", []);
 let sending = 0;                       // how many of the first changes in the queue are on their way
-const undos = [];                      // [{op, back}] newest last; only for this visit
+const undos = [];                      // [{many: [{op, back}]}] newest last; only for this visit
 const cats = () => S.site.categories || [];
 
 function rebuild() { S = state(base, queue); }
@@ -76,10 +76,11 @@ function change(op, say) {
   const back = E.undoOf(S, op);
   if (!E.apply(S, op)) return false;
   queue.push(op);
-  undos.push({ op, back });
+  const did = { many: [{ op, back }] };
+  undos.push(did);
   kept();
-  if (say) toast(say, true);
-  return true;
+  if (say) toast(say, did);
+  return did;
 }
 /** Several changes as one: one Undo takes them all back. */
 function changeAll(ops, say) {
@@ -90,21 +91,27 @@ function changeAll(ops, say) {
     if (E.apply(S, op)) { queue.push(op); many.push({ op, back }); }
   }
   if (!many.length) return 0;
-  undos.push({ many }); kept(); toast(say(many.length), true);
+  const did = { many };
+  undos.push(did); kept(); toast(say(many.length), did);
   return many.length;
 }
-function undo() {
-  const last = undos.pop();
-  if (!last) return;
+/** Takes back one choice, also when she has made others since. False if she changed the same photo again after it: then it stays. */
+function undo(did) {
+  const at = undos.indexOf(did);
+  if (at < 0) return false;
+  const mine = new Set(did.many.map(({ op }) => op.image).filter(Boolean));
+  if (undos.slice(at + 1).some((u) => u.many.some(({ op }) => mine.has(op.image)))) return false;
+  undos.splice(at, 1);
   let forgot = false;
-  for (const { op, back } of [...(last.many || [last])].reverse()) {
+  for (const { op, back } of [...did.many].reverse()) {
     const i = queue.lastIndexOf(op);
-    if (i >= sending && i >= 0 && i === queue.length - 1) { queue.pop(); forgot = true; continue; }      // not sent yet: just forget it
+    if (i >= sending && i >= 0) { queue.splice(i, 1); forgot = true; continue; }      // not sent yet: just forget it
     if (forgot) { rebuild(); forgot = false; }
     if (back) { back.at = op.at; E.apply(S, back); queue.push(back); }
   }
   if (forgot) rebuild();
   kept(); toast("");
+  return true;
 }
 let quiet;
 function kept() {
@@ -159,10 +166,12 @@ document.addEventListener("visibilitychange", () => {
   else if (base && Date.now() - loadedAt > 300000) load().catch(() => {});
 });
 
+let firstSave = 0;                     // the first change ever: the bar explains itself until her next choice
 function drawSave() {
   const el = $("#save"), n = queue.length, go = '<button class="btn" data-send>Put on my site</button>';
+  if (status === "waiting" && !memory.get("hint-save", false)) { memory.set("hint-save", true); firstSave = n; }
   const say = {
-    waiting: [`<span>${plural(n, "change")} not on your site yet</span>${go}`],
+    waiting: [`<span>${firstSave === n ? "Press this when you're done. If you forget, it goes up by itself." : `${plural(n, "change")} not on your site yet`}</span>${go}`],
     "waiting-unsafe": [`<span>${n === 1 ? "1 change isn't" : `${n} changes aren't`} on your website yet. Press “Put on my site” before you close this.</span>${go}`],
     sending: ["<span>Saving…</span>"],
     sent: ["<span>Saved. Your website will show it in a minute or two.</span>"],
@@ -176,18 +185,18 @@ function drawSave() {
   el.hidden = !say;
   el.className = `save ${say?.[1] || ""}`;
   el.innerHTML = say?.[0] || "";
-  if (status === "waiting") hint("save", "Press “Put on my site” when you're done. If you forget, your changes go on your website by themselves after a couple of minutes.");
 }
 $("#save").addEventListener("click", (e) => { if (e.target.closest("[data-send]")) send(); });
 
 let toastTimer;
-function toast(text, canUndo) {
+const CHANGED = "You changed that photo again after that, so it stays as it is.";
+function toast(text, did) {
   const t = $("#toast");
   clearTimeout(toastTimer);
   t.classList.toggle("on", !!text);
   if (!text) return;
-  t.innerHTML = `<span>${esc(text)}</span>${canUndo ? "<button>Undo</button>" : ""}`;
-  if (canUndo) $("button", t).onclick = () => { undo(); show(true); };
+  t.innerHTML = `<span>${esc(text)}</span>${did ? "<button>Undo</button>" : ""}`;
+  if (did) $("button", t).onclick = () => { if (undo(did)) show(true); else toast(CHANGED); };
   toastTimer = setTimeout(() => t.classList.remove("on"), 7000);
 }
 
@@ -291,9 +300,13 @@ function swiper(el, { words, peek, yes, no, step, drawn, end }) {
     const d = document.createElement("div");
     d.className = `card ${cls}`; d.dataset.image = image;
     d.innerHTML = `<figure class="coming">${pic(image, 'draggable="false"')}<span class="soon">Getting your photo…</span><span class="wash"></span><span class="stamp yes">${words.yes}</span><span class="stamp no">${words.no}</span></figure>`;
-    const img = $("img", d), here = () => img.naturalWidth && $("figure", d).classList.remove("coming");
+    const img = $("img", d), here = () => { if (img.naturalWidth) { $("figure", d).classList.remove("coming"); ready(); } };
     img.addEventListener("load", here); if (img.complete) here();
     return d;
+  };
+  const ready = () => {                                      // Keep and the other one look ready only when she can see the photo
+    const no = !card || !!$(".coming", card);
+    el.querySelectorAll(".choice").forEach((b) => { b.classList.toggle("not-yet", no); b.setAttribute("aria-disabled", no); });
   };
   const place = (dx, dy = 0) => {
     x = dx;
@@ -311,7 +324,7 @@ function swiper(el, { words, peek, yes, no, step, drawn, end }) {
     if (!a) return false;
     if (b) pile.append(make(b, "next"));
     if (old?.dataset.image === a) { old.className = "card top"; old.style.cssText = ""; card = old; } else card = make(a, "top");
-    pile.append(card);
+    pile.append(card); ready();
     if (from) { place(from); card.offsetWidth; ease(); place(0); }
     for (const m of more) new Image().src = url(m);        // the next ones are ready before she gets to them
     return true;
@@ -323,7 +336,7 @@ function swiper(el, { words, peek, yes, no, step, drawn, end }) {
     ease(); place(dir > 0 ? Math.max(x, 120) : Math.min(x, -120));
     if (!(await (dir > 0 ? yes : no)(image))) { ease(); place(0); busy = false; return; }
     card.className = "card top fly";
-    if ($("#hint")?.dataset.name === "swipe") { $("#hint").remove(); drawSave(); }       // she has got it
+    if ($("#hint")?.dataset.name === "swipe") { $("#hint").remove(); }       // she has got it
     if (still.matches) card.style.opacity = 0; else place(dir * (innerWidth * .6 + card.offsetWidth / 2));
     await wait(260);
     busy = false; x = 0;
@@ -368,7 +381,7 @@ const swipeHtml = (top, words) => `<section class="swipe"><div class="swipe-top"
 const view = $("#view");
 const later = memory.get("later", []);                     // photos she put off, on this device
 let order = "new";                                         // which new photos come first: new, old, fresh, later or a year
-const sorted = [];                                         // which side each new photo went, for Undo
+const sorted = [];                                         // [{dir, did}] her choices on this screen, for its Undo
 let lastPage = null;                                       // {post, cat}
 const screens = {
   new() {
@@ -381,7 +394,13 @@ const screens = {
       if (order === "old") w = w.map((p, i) => [p, i]).sort(([a, i], [b, j]) => day(a).localeCompare(day(b)) || i - j).map(([p]) => p);
       return [...w.filter((p) => !later.includes(p.image)), ...later.map((i) => w.find((p) => p.image === i)).filter(Boolean)];
     };
-    const step = () => { if (!sorted.length || !undos.length) return 0; undo(); return sorted.pop(); };
+    const step = () => {
+      const last = sorted.pop();
+      if (!last) return 0;
+      if (undo(last.did)) return last.dir;
+      toast(CHANGED); $(".undo", view)?.toggleAttribute("disabled", !sorted.length);
+      return 0;
+    };
     if (!list().length && order !== "new") order = "new";
     if (!list().length) {
       const n = E.putBackable(S).length;
@@ -411,10 +430,10 @@ const screens = {
         const cat = await pickPage(image, "Which page?", first);
         if (!cat) return false;
         lastPage = { post: id, cat };
-        change({ t: "keep", image, cat }); sorted.push(1); before = id;
+        sorted.push({ dir: 1, did: change({ t: "keep", image, cat }) }); before = id;
         return true;
       },
-      async no(image) { change({ t: "no", image }); sorted.push(-1); before = E.postId(image); return true; },
+      async no(image) { sorted.push({ dir: -1, did: change({ t: "no", image }) }); before = E.postId(image); return true; },
       drawn() {
         const all = list(), p = all[0], day = niceDate(p.post.posted);
         const same = before && before === E.postId(p.image);
@@ -432,9 +451,9 @@ const screens = {
     if (!pile.length) return go(cat ? `site/${slug}` : "site");
     document.body.classList.add("tidy");
     const words = { yes: "Keep", no: "Take off" }, done = [];
-    const step = () => { if (!done.length) return 0; const d = done.pop(); if (d < 0) undo(); return d; };
+    const step = () => { if (!done.length) return 0; const d = done.pop(); if (d.did) undo(d.did); return d.dir; };
     const finish = () => {
-      const n = E.count(S, cat), off = done.filter((d) => d < 0).length, over = n > E.LIMIT;
+      const n = E.count(S, cat), off = done.filter((d) => d.dir < 0).length, over = n > E.LIMIT;
       view.innerHTML = `<div class="empty"><h1>${over ? `Still ${n - E.LIMIT} too many` : "This page is done"}</h1>
         <p class="grey">${esc(cat)} has ${plural(n, "photo")} now. ${off ? `You took off ${off}.` : "You kept them all."}</p>
         <div class="row">${over ? '<button class="btn" data-again>Go through them again</button>' : ""}<a class="btn ${over ? "quiet" : ""}" href="#site/${slug}">Back to the page</a><button class="btn quiet" data-undo>Undo the last one</button></div></div>`;
@@ -445,8 +464,8 @@ const screens = {
       view.innerHTML = swipeHtml(`<div><h1>${esc(cat)}</h1><p class="grey" id="left"></p></div><a class="btn quiet" href="#site/${slug}">Done</a>`, words);
       swiper(view, {
         words, step, end: finish, peek: () => pile.slice(done.length, done.length + 5),
-        async yes() { done.push(1); return true; },
-        async no(image) { change({ t: "off", image, cat }); done.push(-1); return true; },
+        async yes() { done.push({ dir: 1 }); return true; },
+        async no(image) { done.push({ dir: -1, did: change({ t: "off", image, cat }) }); return true; },
         drawn() {
           const n = E.count(S, cat), at = E.find(S, pile[done.length]);
           $("#left").innerHTML = n > E.LIMIT ? `${n} photos, ${n - E.LIMIT} too many` : plural(n, "photo");
@@ -637,7 +656,7 @@ async function drawSite(slug = "", keepPlace) {
   if (!$(".site", view)) view.innerHTML = '<div class="site"><div class="site-bar"></div></div>';
   const box = $(".site", view);
   $(".site-bar", box).innerHTML = cat
-    ? `<p><b>${esc(cat)}</b><br>${n > E.LIMIT ? `<span class="over">${n} photos, ${n - E.LIMIT} too many</span>` : `<span class="grey">${plural(n, "photo")}</span>`}</p><a class="btn" href="#tidy/${slug}">Sort this page</a>`
+    ? `<p><b>${esc(cat)}</b><br>${n > E.LIMIT ? `<span class="over">${n} photos, ${n - E.LIMIT} more than the ${E.LIMIT} that fit</span>` : `<span class="grey">${plural(n, "photo")}</span>`}</p><a class="btn" href="#tidy/${slug}">Sort this page</a>`
     : '<p><b>My website</b><br><span class="grey">Tap a page to change its photos</span></p>';
   const before = $("iframe", box);
   const frame = document.createElement("iframe");
@@ -744,6 +763,9 @@ function show(again) {
   if (!again) view.focus({ preventScroll: true });
 }
 addEventListener("hashchange", () => show());
+// The focus ring is for the keyboard: after a touch it would make the first page look chosen.
+addEventListener("pointerdown", () => document.documentElement.classList.add("by-touch"), true);
+addEventListener("keydown", (e) => { if (!["Shift", "Control", "Alt", "Meta"].includes(e.key)) document.documentElement.classList.remove("by-touch"); }, true);
 
 let loadedAt = 0;
 function use(files) {
