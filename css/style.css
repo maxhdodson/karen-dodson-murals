@@ -272,4 +272,5 @@ h2 { font-size: clamp(1.9rem, 6vw, 2.9rem); line-height: 1.1; }
   color: #fff; font-weight: 400; font-size: clamp(3rem, 12vw, 9rem); line-height: .95;
   background: rgba(0,0,0,var(--hero-tint, .32));   /* tint set per photo by tintForTitle() in site.js; .32 if it can't measure */
   pointer-events: none;
+  text-shadow: 0 0 .5em rgba(5,10,22,.55), 0 .02em .12em rgba(5,10,22,.45);   /* keeps the name readable where it crosses light paint */
 }
