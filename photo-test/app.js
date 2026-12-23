@@ -452,7 +452,7 @@ const screens = {
     const chip = (s, name, on) => `<button data-s="${s}" aria-pressed="${!!on}">${esc(name)}</button>`;
     view.innerHTML = `<div class="page"><a class="back" href="#more">← More</a><h1>Removed photos</h1><p class="grey">${all.length ? "Nothing is deleted. Tap a photo to put it back, or choose several." : "When you take a photo off, it comes here. Nothing is deleted."}</p>
       ${all.length ? `<div class="chips">${chip("", "All", !now)}${pages.map((c) => chip(E.slug(c), c, c === now)).join("")}${none ? chip("no-page", "No page", now === "none") : ""}</div>
-      <p><button class="btn quiet" data-several>Choose several</button></p>` : ""}
+      <p class="several"><button class="btn quiet" data-several>Choose several</button></p>` : ""}
       <div class="grid"></div><p class="center"><button class="btn quiet" hidden>Show more</button></p></div>
       <div class="picked" hidden><span role="status"></span><button class="btn quiet" data-all>Choose all ${list.length}</button><button class="btn" data-back>Put back</button></div>`;
     const images = list.map((r) => r.image), chosen = new Set(), bar = $(".picked", view), grid = $(".grid", view);

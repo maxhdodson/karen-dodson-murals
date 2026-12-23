@@ -139,6 +139,7 @@ body.tidy { background: #2c3945; color: #eef1f3; }
 .grid button[aria-pressed]::before { content: ""; position: absolute; z-index: 1; top: 6px; right: 6px; width: 28px; height: 28px; border: 2px solid #fff; border-radius: 50%; background: rgba(28,27,25,.45); }
 .grid button[aria-pressed="true"]::before { content: "✓"; display: grid; place-items: center; background: var(--yes); color: #fff; font: 700 1rem/1 var(--text); }
 .grid button[aria-pressed="true"] img { opacity: .55; }
+.several { margin: 0 0 1rem; }
 .picked { position: sticky; bottom: 0; z-index: 3; display: flex; align-items: center; justify-content: center; gap: .6rem; padding: .7rem 1rem; background: var(--wall); border-top: 1px solid var(--line); }
 .picked[hidden] { display: none; }
 .picked span { flex: 1; max-width: 16rem; line-height: 1.2; }
