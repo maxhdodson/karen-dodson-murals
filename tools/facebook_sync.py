@@ -389,6 +389,7 @@ def main():
     inbox_path = ROOT / "content/inbox.json"
     inbox = read_json(inbox_path, {"posts": []})
 
+    waiting = {p.get("link") for p in inbox.get("posts", []) + inbox.get("photos", [])}
     new_rows, new_known, to_add = [], [], []
     counts = {"added": 0, "copy": 0, "video": 0, "start": 0, "same": 0, "same_photos": 0, "later": 0}
     # oldest first, so a post and its Facebook copy meet in the right order
@@ -398,6 +399,10 @@ def main():
             continue
         rec = {"source": post["source"], "id": post["id"], "time": post["time"], "key": caption_key(post["caption"])}
         if any(k["id"] == rec["id"] for k in known + new_known):
+            continue
+        if post["link"] and post["link"] in waiting:   # in "New photos" already, but never noted: note it, add nothing
+            counts["copy"] += 1
+            new_known.append(rec)
             continue
         if any(same_post(rec, k) for k in known + new_known):
             counts["copy"] += 1           # the same post seen before through the other source

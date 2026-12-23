@@ -745,6 +745,14 @@
     },
     {
       "category": "Modern Murals",
+      "image": "images/uploads/modern-swirl-mural-top.jpg",
+      "featured": true,
+      "cover": false,
+      "hidden": false,
+      "alsoOn": []
+    },
+    {
+      "category": "Modern Murals",
       "alsoOn": [
         "Teen Rooms"
       ],
