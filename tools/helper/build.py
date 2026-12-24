@@ -17,8 +17,8 @@ Xt=X[I];mu=Y.mean(0);A=np.linalg.solve(Xt@Xt.T+np.eye(len(Xt)),Y-mu);F=X@Xt.T@A+
 n={k:tuple(v) for k,v in json.load(open('tools/helper/notes.json',encoding='utf-8')).items()}
 for k,v in Qm.items():
     L=max(v['w'],v['h'])
-    if L<650:n[k]=(3,'Too small for the big view')
-    elif L<900 and k not in n:n[k]=(2,'Too small for the big view')
+    if L<650:n[k]=(3,'Too small to show big')
+    elif L<900 and k not in n:n[k]=(2,'Too small to show big')
 # --- strength
 Xc=z['clip'].astype(np.float32);g=lambda a,k:np.max(Xc@z['clip_text'][[tx.index(p) for p in P[a][k]]].T,1);sd=lambda v:(v-v.mean())/v.std()
 g2=lambda k:np.max(X@z['siglip2_text'][[tx.index(p) for p in P['view'][k]]].T,1);st=.35*sd(g('view','whole')-g('view','close'))-.6*sd(g2('notart'))+.5*sd(np.array([Qm[k]['power'] for k in im])**.5)+.7*sd(g('dark','no')-g('dark','yes'))+.5*sd(g('cut','no')-g('cut','yes'));st=st.argsort().argsort()/(len(st)-1)*70+30
