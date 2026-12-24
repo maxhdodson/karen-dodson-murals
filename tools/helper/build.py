@@ -25,7 +25,8 @@ g2=lambda k:np.max(X@z['siglip2_text'][[tx.index(p) for p in P['view'][k]]].T,1)
 di=z['dino'].astype(np.float32);sim=di@di.T;np.fill_diagonal(sim,0);c=di-di.mean(0);v=c@np.linalg.svd(c,full_matrices=False)[2][:32].T;v=np.round(v/np.abs(v).max(1,keepdims=True)*127).astype(np.int8)
 out={}
 for i,k in enumerate(im):
-    l,t=n.get(k,(1,''));e={'c':[cats[x] for x in of[i] if cats[x] in OK] if cats[of[i][0]] in OK else [],'s':int(max(0,st[i]-{1:0,2:15,3:40}[l])),'l':l,'v':base64.b64encode(v[i].tobytes()).decode()}
+    l,t=n.get(k,(1,''));e={'c':[cats[of[i][0]]] if cats[of[i][0]] in OK and F[i][of[i][0]]-F[i][of[i][1]]>.2 else [],  # clearly ahead of the next page: right 81% of the time, for 48% of the photos
+       's':int(max(0,st[i]-{1:0,2:15,3:40}[l])),'l':l,'v':base64.b64encode(v[i].tobytes()).decode()}
     if t:e['n']=t
     a=[im[j] for j in np.where(sim[i]>.91)[0]]
     if a:e['a']=a
